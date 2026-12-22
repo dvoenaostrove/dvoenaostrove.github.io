@@ -36,6 +36,8 @@ h2{font-size:26px;line-height:1.1;margin:0 0 6px;font-weight:800}
 .tour .price{font-size:26px;font-weight:800}
 .tour .per{display:block;font-size:13px;color:var(--mute);font-weight:400}
 .tour a.go{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none}
+.seen{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.empty{color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin:0 0 18px}
 .ask{margin:30px 0 0;background:var(--deep);color:#fff;padding:28px 0}
 .ask h2{color:#fff}.ask p{margin:0 0 16px;color:#cfe6ee}
@@ -54,23 +56,11 @@ a:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 <p>Вылет: Лиссабон, Порту. Отобрали лучшее на эту неделю.</p>
 </div></header>
 <section class="sec wrap"><h2>Лучшие туры недели</h2>
-<p class="note">Цены на 22.12.2026, меняются каждый день — актуальная цена на сайте туроператора.</p>
-<article class="tour"><div class="dest">Мадейра на выходные</div><h3>Suite Hotel Jardins d&#x27;Ajuda 4*</h3>
-<ul><li>✈️ Вылет: Лиссабон</li><li>📅 15–17 января</li><li>🍽 Завтраки</li></ul>
-<div class="row"><div class="price">от 142 €<span class="per">с человека</span></div>
-<a class="go" href="https://www.logitravel.pt/viagem/hotel/?hotel=8067&amp;campaign=134" rel="sponsored noopener">Смотреть тур</a></div></article>
-<article class="tour"><div class="dest">Мадейра на выходные</div><h3>Muthu Raga Madeira</h3>
-<ul><li>✈️ Вылет: Лиссабон</li><li>📅 15–17 января</li><li>🍽 Завтраки</li></ul>
-<div class="row"><div class="price">от 159 €<span class="per">с человека</span></div>
-<a class="go" href="https://www.logitravel.pt/viagem/hotel/?hotel=107391&amp;campaign=134" rel="sponsored noopener">Смотреть тур</a></div></article>
-<article class="tour"><div class="dest">Мадейра на выходные</div><h3>Pestana Grand Premium Ocean Resort</h3>
-<ul><li>✈️ Вылет: Лиссабон</li><li>📅 15–17 января</li><li>🍽 Полупансион</li></ul>
-<div class="row"><div class="price">от 254 €<span class="per">с человека</span></div>
-<a class="go" href="https://www.logitravel.pt/viagem/hotel/?hotel=106960&amp;campaign=134" rel="sponsored noopener">Смотреть тур</a></div></article>
-<article class="tour"><div class="dest">Мадейра на выходные</div><h3>Pestana Royal All Inclusive</h3>
-<ul><li>✈️ Вылет: Лиссабон</li><li>📅 15–17 января</li><li>🍽 Всё включено</li></ul>
-<div class="row"><div class="price">от 272 €<span class="per">с человека</span></div>
-<a class="go" href="https://www.logitravel.pt/viagem/hotel/?hotel=2732464&amp;campaign=134" rel="sponsored noopener">Смотреть тур</a></div></article>
+<p class="note">Обновляем каждый день. Цена меняется — актуальная всегда на сайте туроператора.</p>
+<div id="tours"><p class="empty">Загружаем свежие туры…</p></div>
+<noscript><p class="empty">Включите JavaScript, чтобы увидеть туры.</p></noscript>
+<script src="app.js"></script>
+<script>renderCountry("pt", document.getElementById("tours"));</script>
 </section>
 <section class="ask"><div class="wrap"><h2>Не нашли то, что нравится?</h2>
 <p>Посмотрите все варианты или напишите нам — подберём тур под ваши даты и бюджет.</p>

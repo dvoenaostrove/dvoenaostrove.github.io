@@ -36,6 +36,8 @@ h2{font-size:26px;line-height:1.1;margin:0 0 6px;font-weight:800}
 .tour .price{font-size:26px;font-weight:800}
 .tour .per{display:block;font-size:13px;color:var(--mute);font-weight:400}
 .tour a.go{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none}
+.seen{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.empty{color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin:0 0 18px}
 .ask{margin:30px 0 0;background:var(--deep);color:#fff;padding:28px 0}
 .ask h2{color:#fff}.ask p{margin:0 0 16px;color:#cfe6ee}
@@ -54,15 +56,11 @@ a:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
 <p>Вылет: Варшава, Катовице, Краков, Гданьск. Отобрали лучшее на эту неделю.</p>
 </div></header>
 <section class="sec wrap"><h2>Лучшие туры недели</h2>
-<p class="note">Цены на 22.12.2026, меняются каждый день — актуальная цена на сайте туроператора.</p>
-<article class="tour"><div class="dest">Мальта</div><h3>The Topaz</h3>
-<ul><li>✈️ Вылет: Варшава</li><li>📅 13–20 января</li><li>🍽 7 ночей</li></ul>
-<div class="row"><div class="price">≈ 188 €<span class="per">с человека (1 598 zł за двоих)</span></div>
-<a class="go" href="https://www.wakacje.pl/oferty/malta/wyspa-malta/bugibba/the-topaz-1172989.html?od-2027-01-13,7-dni,wlasne,z-warszawy" rel="sponsored noopener">Смотреть тур</a></div></article>
-<article class="tour"><div class="dest">Турция, Алания</div><h3>Sette Serenity</h3>
-<ul><li>✈️ Вылет: Катовице, Варшава</li><li>📅 9–16 января</li><li>🍽 Всё включено</li></ul>
-<div class="row"><div class="price">≈ 305 €<span class="per">с человека (2 590 zł за двоих)</span></div>
-<a class="go" href="https://www.wakacje.pl/oferty/turcja/riwiera-turecka/alanya/sette-serenity-682823.html?od-2027-01-09,7-dni,all-inclusive,z-katowic" rel="sponsored noopener">Смотреть тур</a></div></article>
+<p class="note">Обновляем каждый день. Цена меняется — актуальная всегда на сайте туроператора.</p>
+<div id="tours"><p class="empty">Загружаем свежие туры…</p></div>
+<noscript><p class="empty">Включите JavaScript, чтобы увидеть туры.</p></noscript>
+<script src="app.js"></script>
+<script>renderCountry("pl", document.getElementById("tours"));</script>
 </section>
 <section class="ask"><div class="wrap"><h2>Не нашли то, что нравится?</h2>
 <p>Посмотрите все варианты или напишите нам — подберём тур под ваши даты и бюджет.</p>
