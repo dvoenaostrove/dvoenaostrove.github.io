@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-22",
+ "tours": [
+  {
+   "country": "other",
+   "dest": "Египет, Марса-Алам",
+   "dest_uk": "Єгипет, Марса-Алам",
+   "hotel": "Coral Hills Resort Marsa Alam 4*",
+   "dep": "Женева",
+   "dep_uk": "Женева",
+   "dates": "17–24 января",
+   "dates_uk": "17–24 січня",
+   "food": "Всё включено",
+   "food_uk": "Все включено",
+   "price": "421 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 421,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FCoral-Hills-Resort-Marsa-Alam%2F296595%2Foffer%2F%3FstartDate%3D2027-01-17%26endDate%3D2027-01-24%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DGVA",
+   "start": "2027-01-17"
+  },
+  {
+   "country": "de",
+   "dest": "Тунис, Джерба",
+   "dest_uk": "Туніс, Джерба",
+   "hotel": "Sentido Djerba Beach 4*",
+   "dep": "Франкфурт",
+   "dep_uk": "Франкфурт",
+   "dates": "16–23 января",
+   "dates_uk": "16–23 січня",
+   "food": "Полупансион",
+   "food_uk": "Напівпансіон",
+   "price": "460 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 460,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FSentido-Djerba-Beach%2F3954%2Foffer%2F%3FstartDate%3D2027-01-16%26endDate%3D2027-01-23%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DFRA",
+   "start": "2027-01-16"
+  },
+  {
+   "country": "de",
+   "dest": "Мадейра",
+   "dest_uk": "Мадейра",
+   "hotel": "Santa Cruz Village Hotel 4*",
+   "dep": "Штутгарт",
+   "dep_uk": "Штутгарт",
+   "dates": "26 января – 2 февраля",
+   "dates_uk": "26 січня – 2 лютого",
+   "food": "Завтраки",
+   "food_uk": "Сніданки",
+   "price": "541 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 541,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FSanta-Cruz-Village-Hotel%2F2218%2Foffer%2F%3FstartDate%3D2027-01-26%26endDate%3D2027-02-02%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DSTR",
+   "start": "2027-01-26"
+  }
+ ]
+}
