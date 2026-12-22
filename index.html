@@ -3,119 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Двое на острове — всё для поездки</title>
-<meta name="claude:search" content="Мобильная страница-витрина «Двое на острове»: крупные кнопки для поиска пакетных туров по стране вылета и для услуг на Мадейре — аренда машины, трансфер, экскурсии, eSIM. Похожа на страницу «ссылка в профиле» для блогера, в морских синих тонах с иллюстрацией острова.">
+<title>Двое на острове — всё для поездки на Мадейру и горящие туры</title>
+<meta name="description" content="Горящие туры из Германии, Англии, Польши, Португалии, Канады и США, а также машина, трансфер, экскурсии и eSIM на Мадейре — в одном месте.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#061a26);--ink:light-dark(#0c2230,#e8f3f7);--sea:#0a6e8f;--deep:light-dark(#073f56,#04293a);--coral:#ff5a4e;--card:light-dark(#eef7fa,#0d2b3a);--mute:light-dark(#4a6370,#9db6c1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+h1{font-size:38px;line-height:1.05;margin:0 0 8px;font-weight:800}
 h2{font-size:26px;line-height:1.1;margin:0 0 6px;font-weight:800}
 .sub{color:var(--mute);margin:0 0 18px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
-.hero{background:var(--sea);color:#fff;position:relative;overflow:hidden}
-.hero svg{display:block;width:100%;height:auto}
-.hero .txt{padding:6px 0 26px}
-.hero h1{font-size:40px;line-height:1.05;margin:0 0 8px;font-weight:800}
-.hero p{margin:0 0 18px;font-size:17px;opacity:.92}
-.tg{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;background:var(--coral);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
-.tg:focus-visible,.btn:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
-</style>
-<header class="hero">
-<svg viewBox="0 0 640 300" role="img" aria-label="Скалистый остров в океане на закате">
-<rect width="640" height="300" fill="#0a6e8f"/>
-<circle cx="470" cy="118" r="54" fill="#ffd34d"/>
-<path d="M0 170 L70 120 L130 135 L200 70 L260 95 L320 40 L380 90 L430 80 L500 130 L560 115 L640 160 L640 300 L0 300Z" fill="#0f5a3c"/>
-<path d="M0 190 L90 150 L170 165 L250 120 L330 150 L400 130 L480 165 L560 150 L640 185 L640 300 L0 300Z" fill="#1d7a4c"/>
-<path d="M150 205 q20-28 40 0 q20-28 40 0" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
-<rect y="215" width="640" height="85" fill="#064d66"/>
-<path d="M0 232 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5fd0e8" stroke-width="3" opacity=".7"/>
-<path d="M0 258 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5fd0e8" stroke-width="3" opacity=".45"/>
-<path d="M300 236 l40 0 l-6 12 l-28 0z" fill="#fff"/><path d="M318 236 l0 -34 l16 30z" fill="#fff"/>
-</svg>
-<div class="wrap txt">
-<h1>Двое на острове</h1>
-<p>Всё для поездки в одном месте: туры из вашей страны, машина, трансфер и экскурсии на Мадейре.</p>
-<a class="tg" href="https://t.me/goryashie_dvoenaostrove">Горящие туры каждый день — в Telegram</a>
-</div>
-</header>
-
-<style>
-.sec{padding:30px 0 6px}
+.top{background:var(--sea);color:#fff;padding:18px 0 26px}
+.top a.back{display:inline-block;margin-bottom:14px;text-decoration:none;opacity:.9;font-size:15px}
+.top p{margin:0;opacity:.92;font-size:17px}
+.tg{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--coral);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:0 16px;text-align:center}
+.sec{padding:28px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.btn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:84px;padding:14px 16px;border-radius:16px;background:var(--card);text-decoration:none;border:2px solid transparent;transition:border-color .15s}
+.btn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:84px;padding:14px 16px;border-radius:16px;background:var(--card);text-decoration:none;border:2px solid transparent}
 .btn:hover{border-color:var(--sea)}
 .btn b{font-size:18px;line-height:1.2}
 .btn span{font-size:14px;color:var(--mute)}
 .btn.wide{grid-column:1/-1;background:var(--deep);color:#fff}
 .btn.wide span{color:#cfe6ee}
-</style>
-<section class="sec wrap" id="tours">
-<h2>Откуда летите?</h2>
-<p class="sub">Выберите страну — откроются туры с перелётом и отелем из ближайших к вам городов.</p>
-<div class="grid" id="countries"></div>
-</section>
-
-<section class="sec wrap" id="madeira">
-<h2>Уже едете на Мадейру?</h2>
-<p class="sub">То, чем пользуемся сами, живя на острове.</p>
-<div class="grid" id="services"></div>
-</section>
-
-<style>
+.tour{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+.tour .dest{font-size:14px;color:var(--sea);font-weight:700}
+.tour h3{margin:2px 0 8px;font-size:20px;line-height:1.2}
+.tour ul{list-style:none;margin:0 0 12px;padding:0;font-size:15px;color:var(--mute)}
+.tour .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tour .price{font-size:26px;font-weight:800}
+.tour .per{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.tour a.go{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none}
+.note{font-size:13px;color:var(--mute);margin:0 0 18px}
 .ask{margin:30px 0 0;background:var(--deep);color:#fff;padding:28px 0}
-.ask h2{color:#fff}
-.ask p{margin:0 0 16px;color:#cfe6ee}
-.foot{padding:22px 0 34px;font-size:13px;color:var(--mute)}
-.foot p{margin:0 0 6px}
+.ask h2{color:#fff}.ask p{margin:0 0 16px;color:#cfe6ee}
+.stack{display:grid;gap:12px}
+.ghost{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:10px 16px;border-radius:14px;border:2px solid #5fd0e8;color:#fff;text-decoration:none;font-weight:700}
+.ghost span{font-weight:400;font-size:14px;color:#cfe6ee}
+.foot{padding:22px 0 34px;font-size:13px;color:var(--mute)}.foot p{margin:0 0 6px}
+a:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<section class="ask">
-<div class="wrap">
-<h2>Не нашли свой тур?</h2>
+</head>
+<body>
+<header style="background:var(--sea);color:#fff;overflow:hidden">
+<svg viewBox="0 0 640 300" role="img" aria-label="Скалистый остров в океане" style="display:block;width:100%;height:auto">
+<rect width="640" height="300" fill="#0a6e8f"/><circle cx="470" cy="118" r="54" fill="#ffd34d"/>
+<path d="M0 170 L70 120 L130 135 L200 70 L260 95 L320 40 L380 90 L430 80 L500 130 L560 115 L640 160 L640 300 L0 300Z" fill="#0f5a3c"/>
+<path d="M0 190 L90 150 L170 165 L250 120 L330 150 L400 130 L480 165 L560 150 L640 185 L640 300 L0 300Z" fill="#1d7a4c"/>
+<rect y="215" width="640" height="85" fill="#064d66"/>
+<path d="M0 232 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5fd0e8" stroke-width="3" opacity=".7"/>
+<path d="M0 258 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5fd0e8" stroke-width="3" opacity=".45"/>
+<path d="M300 236 l40 0 l-6 12 l-28 0z" fill="#fff"/><path d="M318 236 l0 -34 l16 30z" fill="#fff"/>
+</svg>
+<div class="wrap" style="padding:6px 18px 26px">
+<h1>Двое на острове</h1>
+<p style="margin:0 0 18px;font-size:17px;opacity:.92">Всё для поездки в одном месте: туры из вашей страны, машина, трансфер и экскурсии на Мадейре.</p>
+<a class="tg" href="https://t.me/goryashie_dvoenaostrove">Горящие туры каждый день — в Telegram</a>
+</div></header>
+<section class="sec wrap"><h2>Откуда летите?</h2><p class="sub">Выберите страну — покажем лучшие туры недели из ближайших к вам городов.</p><div class="grid"><a class="btn" href="de.html" rel="sponsored noopener"><b>Германия</b><span>Франкфурт, Мюнхен, Берлин, Дюссельдорф</span></a><a class="btn" href="uk.html" rel="sponsored noopener"><b>Англия</b><span>Лондон, Манчестер, Бирмингем, Бристоль</span></a><a class="btn" href="pl.html" rel="sponsored noopener"><b>Польша</b><span>Варшава, Катовице, Краков, Гданьск</span></a><a class="btn" href="pt.html" rel="sponsored noopener"><b>Португалия</b><span>Лиссабон, Порту</span></a><a class="btn" href="ca.html" rel="sponsored noopener"><b>Канада</b><span>Торонто, Монреаль</span></a><a class="btn" href="us.html" rel="sponsored noopener"><b>США</b><span>Нью-Йорк, Бостон, Майами</span></a><a class="btn wide" href="https://aviasales.tpx.li/5Q9Lb6QA?erid=2VtzqwBRJVE" rel="sponsored noopener"><b>Другая страна</b><span>Авиабилеты из любого города мира</span></a></div></section><section class="sec wrap"><h2>Уже едете на Мадейру?</h2><p class="sub">То, чем пользуемся сами, живя на острове.</p><div class="grid"><a class="btn" href="https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe" rel="sponsored noopener"><b>Машина</b><span>Аренда без переплат</span></a><a class="btn" href="https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL" rel="sponsored noopener"><b>Трансфер</b><span>Такси из аэропорта заранее</span></a><a class="btn" href="https://www.viator.com/Madeira/d5392-ttd?pid=P00337599&amp;mcid=42383&amp;medium=link&amp;campaign=site" rel="sponsored noopener"><b>Экскурсии</b><span>Яхты, дельфины, левады</span></a><a class="btn" href="https://getyourguide.tpx.li/QVJkOwy2?erid=2VtzqvVPdsv" rel="sponsored noopener"><b>Ещё экскурсии</b><span>GetYourGuide</span></a><a class="btn wide" href="https://airalo.tpx.li/3yz2uCuh?erid=2VtzqvpfUYQ" rel="sponsored noopener"><b>Интернет</b><span>eSIM для Португалии</span></a></div></section><section class="ask"><div class="wrap"><h2>Не нашли свой тур?</h2>
 <p>Напишите в комментариях в канале, откуда летите, сколько вас и какой бюджет — подберём и опубликуем.</p>
-<a class="tg" href="https://t.me/goryashie_dvoenaostrove">Написать в Telegram</a>
-</div>
-</section>
-
-<footer class="foot wrap">
-<p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a></p>
+<a class="tg" href="https://t.me/goryashie_dvoenaostrove">Написать в Telegram</a></div></section><footer class="foot wrap">
+<p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Горящие туры | Двое на острове</a></p>
 <p>Ссылки на этой странице партнёрские: если вы что-то купите, мы получим небольшую комиссию, цена для вас не меняется.</p>
-<p id="ads"></p>
+<p>Реклама. Discover Car Hire Ltd., ИНН LV40103690968; GetYourGuide Deutschland GmbH, ИНН DE276456081; IT Travel LP, ИНН SL024264; Airgsm Pte Ltd, ИНН 201836421Z.</p>
 </footer>
-
-<script>
-{
-const countries=[
- ["Германия","Франкфурт, Мюнхен, Берлин, Дюссельдорф","https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=hub&ued=https%3A%2F%2Fwww.tui.com%2Flast-minute%2F"],
- ["Англия","Лондон, Манчестер, Бирмингем, Бристоль","https://www.thomascook.com/holidays/january/"],
- ["Польша","Варшава, Катовице, Краков, Гданьск","https://www.wakacje.pl/last-minute/"],
- ["Португалия","Лиссабон, Порту","https://www.logitravel.pt/viagem/europa/portugal/madeira/fim-de-semana/"],
- ["Канада","Торонто, Монреаль","https://expedia.com/affiliate/KKEiKcP"],
- ["США","Нью-Йорк, Бостон, Майами","https://expedia.com/affiliate/Bkok4Ro"],
- ["Другая страна","Авиабилеты из любого города мира","https://aviasales.tpx.li/5Q9Lb6QA?erid=2VtzqwBRJVE",1]
-];
-const services=[
- ["Машина","Аренда без переплат","https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe"],
- ["Трансфер","Такси из аэропорта заранее","https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL"],
- ["Экскурсии","Яхты, дельфины, левады","https://www.viator.com/Madeira/d5392-ttd?pid=P00337599&mcid=42383&medium=link&campaign=hub"],
- ["Ещё экскурсии","GetYourGuide","https://getyourguide.tpx.li/QVJkOwy2?erid=2VtzqvVPdsv"],
- ["Интернет","eSIM для Португалии","https://airalo.tpx.li/3yz2uCuh?erid=2VtzqvpfUYQ",1]
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const card=([t,s,u,w])=>`<a class="btn${w?' wide':''}" href="${esc(u)}" rel="sponsored noopener"><b>${esc(t)}</b><span>${esc(s)}</span></a>`;
-document.getElementById('countries').innerHTML=countries.map(card).join('');
-document.getElementById('services').innerHTML=services.map(card).join('');
-document.getElementById('ads').textContent="Реклама. Discover Car Hire Ltd., ИНН LV40103690968; GetYourGuide Deutschland GmbH, ИНН DE276456081; IT Travel LP, ИНН SL024264; Airgsm Pte Ltd, ИНН 201836421Z.";
-}
-</script>
 </body>
 </html>
