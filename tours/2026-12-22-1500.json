@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-22",
+ "tours": [
+  {
+   "country": "de",
+   "dest": "Лансароте",
+   "dest_uk": "Лансароте",
+   "hotel": "Sands Beach Resort 4*",
+   "dep": "Штутгарт",
+   "dep_uk": "Штутгарт",
+   "dates": "17 – 24 января",
+   "dates_uk": "17 – 24 січня",
+   "food": "Без питания",
+   "food_uk": "Без харчування",
+   "price": "531 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 531,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FSands-Beach-Resort%2F49087%2Foffer%2F%3FstartDate%3D2027-01-17%26endDate%3D2027-01-24%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DSTR",
+   "start": "2027-01-17"
+  },
+  {
+   "country": "other",
+   "dest": "Египет, Сахль-Хашиш",
+   "dest_uk": "Єгипет, Сахль-Хашиш",
+   "hotel": "AJIRA Resort Sahl Hasheesh 4*",
+   "dep": "Цюрих",
+   "dep_uk": "Цюрих",
+   "dates": "9 – 16 января",
+   "dates_uk": "9 – 16 січня",
+   "food": "Завтраки",
+   "food_uk": "Сніданки",
+   "price": "452 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 452,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FAJIRA-Resort-Sahl-Hasheesh%2F1366661%2Foffer%2F%3FstartDate%3D2027-01-09%26endDate%3D2027-01-16%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DZRH",
+   "start": "2027-01-09"
+  },
+  {
+   "country": "pl",
+   "dest": "Мадейра",
+   "dest_uk": "Мадейра",
+   "hotel": "Calamar 3*",
+   "dep": "Катовице",
+   "dep_uk": "Катовіце",
+   "dates": "9 – 17 января",
+   "dates_uk": "9 – 17 січня",
+   "food": "Завтраки",
+   "food_uk": "Сніданки",
+   "price": "1829 zł",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 430,
+   "url": "https://www.wakacje.pl/oferty/portugalia/madera/sao-vicente/calamar-729122.html?od-2027-01-09,7-dni,BB,z-katowic",
+   "start": "2027-01-09"
+  }
+ ]
+}
