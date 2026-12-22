@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-22",
+ "tours": [
+  {
+   "country": "pt",
+   "dest": "Мадейра (Машику)",
+   "dest_uk": "Мадейра (Машіку)",
+   "hotel": "Baía Madeira Hotel – Ocean Beachfront",
+   "dep": "Лиссабон",
+   "dep_uk": "Лісабон",
+   "dates": "13 – 15 февраля, День влюблённых",
+   "dates_uk": "13 – 15 лютого, День закоханих",
+   "food": "Завтраки",
+   "food_uk": "Сніданки",
+   "price": "от 134 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 134,
+   "url": "https://www.logitravel.pt/viagem/europa/portugal/machico/voo-hotel/",
+   "start": "2027-02-13"
+  }
+ ]
+}
