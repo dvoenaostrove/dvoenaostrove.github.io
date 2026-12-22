@@ -1,111 +1,305 @@
-/* Двое на острове: загрузка свежих туров из папки tours/ */
+/* Двое на острове: туры, подбор, чек-лист, перевод на украинский */
 (function () {
   var REPO = "dvoenaostrove/dvoenaostrove.github.io";
   var DAYS = 21;
-  var FROM = { de: "из Германии", uk: "из Англии", pl: "из Польши", pt: "из Португалии", ca: "из Канады", us: "из США", other: "" };
+  var LANG = window.LANG || "ru";
+  var BASE = window.BASE || "";
+  var UK = LANG === "uk";
+
+  /* ---------- запоминаем язык ---------- */
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("[data-setlang]");
+    if (a) store("dn_lang", a.getAttribute("data-setlang"));
+  });
+  if (!UK && BASE === "" && !store("dn_lang")) {
+    var nl = (navigator.language || "").toLowerCase();
+    if (nl.indexOf("uk") === 0) { store("dn_lang", "uk"); location.replace("ua/" + location.pathname.split("/").pop()); return; }
+  }
+  if (!UK && store("dn_lang") === "uk" && BASE === "") {
+    location.replace("ua/" + location.pathname.split("/").pop()); return;
+  }
+
+  /* ---------- тексты интерфейса ---------- */
+  var TX = {
+    ru: { from: { de: "из Германии", uk: "из Англии", pl: "из Польши", pt: "из Португалии", ca: "из Канады", us: "из США", other: "" },
+      dep: "Вылет: ", look: "Смотреть тур", price: "Цена на ", changes: ", меняется каждый день", from_: "вылет ",
+      empty: "Свежие туры отсюда появятся в ближайшие дни. А пока загляните в поиск ниже или напишите нам — подберём.",
+      cheapFrom: "от ", sheetH: "Тур открылся в новой вкладке", sheetP: "Что ещё пригодится в поездке:",
+      kit: [["Трансфер из аэропорта", "kiwitaxi"], ["Машина", "car"], ["Экскурсии", "tours"], ["Интернет eSIM", "esim"]],
+      allTrip: "Собрать всю поездку по шагам", close: "Закрыть" },
+    uk: { from: { de: "з Німеччини", uk: "з Англії", pl: "з Польщі", pt: "з Португалії", ca: "з Канади", us: "зі США", other: "" },
+      dep: "Виліт: ", look: "Дивитися тур", price: "Ціна на ", changes: ", змінюється щодня", from_: "виліт ",
+      empty: "Свіжі тури звідси з'являться найближчими днями. А поки зазирніть у пошук нижче або напишіть нам — підберемо.",
+      cheapFrom: "від ", sheetH: "Тур відкрився в новій вкладці", sheetP: "Що ще знадобиться в подорожі:",
+      kit: [["Трансфер з аеропорту", "kiwitaxi"], ["Авто", "car"], ["Екскурсії", "tours"], ["Інтернет eSIM", "esim"]],
+      allTrip: "Зібрати всю подорож крок за кроком", close: "Закрити" }
+  }[LANG];
+  var LINKS = {
+    kiwitaxi: "https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL",
+    car: "https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe",
+    tours: "https://getyourguide.tpx.li/QVJkOwy2?erid=2VtzqvVPdsv",
+    toursMad: "https://www.viator.com/Madeira/d5392-ttd?pid=P00337599&mcid=42383&medium=link&campaign=site",
+    esim: "https://airalo.tpx.li/3yz2uCuh?erid=2VtzqvpfUYQ"
+  };
   var FLAG = { de: "🇩🇪", uk: "🇬🇧", pl: "🇵🇱", pt: "🇵🇹", ca: "🇨🇦", us: "🇺🇸", other: "🌍" };
 
+  /* ---------- перевод полей тура на украинский ---------- */
+  var DICT = [
+    ["января", "січня"], ["февраля", "лютого"], ["марта", "березня"], ["апреля", "квітня"], ["мая", "травня"], ["июня", "червня"],
+    ["июля", "липня"], ["августа", "серпня"], ["сентября", "вересня"], ["октября", "жовтня"], ["ноября", "листопада"], ["декабря", "грудня"],
+    ["Всё включено", "Все включено"], ["Все включено", "Все включено"], ["Завтраки", "Сніданки"], ["Без питания", "Без харчування"],
+    ["Полупансион", "Напівпансіон"], ["Полный пансион", "Повний пансіон"], ["ночей", "ночей"], ["ночи", "ночі"],
+    ["даты — на сайте", "дати — на сайті"], ["с человека", "з людини"], ["за двоих", "за двох"], ["на выходные", "на вихідні"],
+    ["Египет", "Єгипет"], ["Тунис", "Туніс"], ["Турция", "Туреччина"], ["Алания", "Аланія"], ["Анталья", "Анталія"], ["Фуэртевентура", "Фуертевентура"],
+    ["Гран-Канария", "Гран-Канарія"], ["Канары", "Канари"], ["Кипр", "Кіпр"], ["Доминикана", "Домінікана"], ["Греция", "Греція"],
+    ["Испания", "Іспанія"], ["Португалия", "Португалія"], ["Италия", "Італія"], ["Таиланд", "Таїланд"], ["Мальдивы", "Мальдіви"],
+    ["Азоры", "Азори"], ["Иордания", "Йорданія"], ["ОАЭ", "ОАЕ"], ["Хорватия", "Хорватія"], ["Шарм-эль-Шейх", "Шарм-ель-Шейх"],
+    ["Марса-Алам", "Марса-Алам"], ["Кёльн", "Кельн"], ["Берлин", "Берлін"], ["Бристоль", "Брістоль"], ["Катовице", "Катовіце"],
+    ["Лиссабон", "Лісабон"], ["Базель", "Базель"], ["Мюнстер", "Мюнстер"], ["Ганновер", "Ганновер"], ["Нюрнберг", "Нюрнберг"],
+    ["Майами", "Маямі"], ["Бирмингем", "Бірмінгем"], ["Гданьск", "Гданськ"], ["Краков", "Краків"], ["Вена", "Відень"], ["Цюрих", "Цюрих"],
+    ["от ", "від "]
+  ];
+  function tr(s) {
+    if (!UK || !s) return s || "";
+    DICT.forEach(function (p) { s = s.split(p[0]).join(p[1]); });
+    return s;
+  }
+  function f(t, k) { return UK && t[k + "_uk"] ? t[k + "_uk"] : tr(t[k]); }
+
+  /* ---------- загрузка туров ---------- */
   function iso(d) { return d.toISOString().slice(0, 10); }
   function minDate() { var d = new Date(); d.setDate(d.getDate() - DAYS); return iso(d); }
-
   function listFiles() {
     return fetch("https://api.github.com/repos/" + REPO + "/contents/tours", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (a) {
         var min = minDate();
-        return a.map(function (f) { return f.name; })
+        return a.map(function (x) { return x.name; })
           .filter(function (n) { return /^\d{4}-\d{2}-\d{2}.*\.json$/.test(n) && n.slice(0, 10) >= min; });
       })
       .catch(function () {
-        // запасной путь: по одному файлу на день
         var out = [], d = new Date();
         for (var i = 0; i < DAYS; i++) { out.push(iso(d) + ".json"); d.setDate(d.getDate() - 1); }
         return out;
       });
   }
-
+  var cache = null;
   function load() {
-    return listFiles().then(function (names) {
+    if (cache) return cache;
+    cache = listFiles().then(function (names) {
       names.sort().reverse();
       return Promise.all(names.map(function (n) {
-        return fetch("tours/" + n, { cache: "no-cache" })
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .catch(function () { return null; });
+        return fetch(BASE + "tours/" + n, { cache: "no-cache" })
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       })).then(function (files) {
         var today = iso(new Date()), seen = {}, out = [];
-        files.forEach(function (f, i) {
-          if (!f || !f.tours) return;
-          f.tours.forEach(function (t) {
+        files.forEach(function (fl, i) {
+          if (!fl || !fl.tours) return;
+          fl.tours.forEach(function (t) {
             var until = t.until || t.start;
             if (!t.url || !/^https:\/\//.test(t.url)) return;
             if (until && until < today) return;
             if (seen[t.url]) return;
             seen[t.url] = 1;
-            t._added = f.date || names[i].slice(0, 10);
-            t._order = out.length;
+            t._added = fl.date || names[i].slice(0, 10);
             out.push(t);
           });
         });
         return out;
       });
     });
+    return cache;
   }
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
-  }
-
-  function card(t, showCountry) {
+  /* ---------- карточка тура ---------- */
+  function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+  function card(t, showFrom) {
     var a = el("article", "tour");
-    var dest = (showCountry ? (FLAG[t.country] || "") + " " : "") + t.dest +
-      (showCountry && FROM[t.country] ? " · вылет " + FROM[t.country] : "");
+    var dest = (showFrom ? (FLAG[t.country] || "") + " " : "") + f(t, "dest") +
+      (showFrom && TX.from[t.country] ? " · " + TX.from_ + TX.from[t.country] : "");
     a.appendChild(el("div", "dest", dest));
     a.appendChild(el("h3", null, t.hotel));
     var ul = el("ul");
-    if (t.dep) ul.appendChild(el("li", null, "✈️ Вылет: " + t.dep));
-    if (t.dates) ul.appendChild(el("li", null, "📅 " + t.dates));
-    if (t.food) ul.appendChild(el("li", null, "🍽 " + t.food));
+    if (t.dep) ul.appendChild(el("li", null, "✈️ " + TX.dep + f(t, "dep")));
+    if (t.dates) ul.appendChild(el("li", null, "📅 " + f(t, "dates")));
+    if (t.food) ul.appendChild(el("li", null, "🍽 " + f(t, "food")));
     a.appendChild(ul);
     var row = el("div", "row");
-    var p = el("div", "price", t.price);
-    p.appendChild(el("span", "per", t.per || ""));
+    var p = el("div", "price", tr(t.price));
+    p.appendChild(el("span", "per", f(t, "per")));
     row.appendChild(p);
-    var go = el("a", "go", "Смотреть тур");
-    go.href = t.url; go.rel = "sponsored noopener";
+    var go = el("a", "go", TX.look);
+    go.href = t.url; go.rel = "sponsored noopener"; go.target = "_blank";
+    go.setAttribute("data-mad", /Мадейр/.test(t.dest || "") ? "1" : "0");
     row.appendChild(go);
     a.appendChild(row);
-    var d = t._added ? t._added.split("-").reverse().join(".") : "";
-    if (d) a.appendChild(el("p", "seen", "Цена на " + d + ", меняется каждый день"));
+    if (t._added) a.appendChild(el("p", "seen", TX.price + t._added.split("-").reverse().join(".") + TX.changes));
     return a;
   }
+  function fill(box, list, showFrom) {
+    box.textContent = "";
+    list.forEach(function (t) { box.appendChild(card(t, showFrom)); });
+  }
+  function byPrice(a, b) { return (a.eur || 9e9) - (b.eur || 9e9); }
 
-  window.renderCountry = function (code, box) {
-    load().then(function (all) {
-      var list = all.filter(function (t) { return t.country === code; })
-        .sort(function (x, y) { return (x.eur || 9e9) - (y.eur || 9e9); })
-        .slice(0, 8);
-      box.textContent = "";
-      if (!list.length) {
-        box.appendChild(el("p", "empty", "Свежие туры отсюда появятся в ближайшие дни. А пока загляните в поиск ниже или напишите нам — подберём."));
-        return;
-      }
-      list.forEach(function (t) { box.appendChild(card(t, false)); });
+  /* ---------- окно «что ещё пригодится» после клика по туру ---------- */
+  function sheet(isMad) {
+    if (document.querySelector(".sheet-bg")) return;
+    var bg = el("div", "sheet-bg"), s = el("div", "sheet");
+    s.setAttribute("role", "dialog"); s.setAttribute("aria-modal", "true");
+    var x = el("button", "x", "×"); x.setAttribute("aria-label", TX.close);
+    s.appendChild(x);
+    s.appendChild(el("h2", null, TX.sheetH));
+    s.appendChild(el("p", "sub", TX.sheetP));
+    var g = el("div", "grid");
+    TX.kit.forEach(function (k) {
+      var a = el("a", "btn"); a.href = (k[1] === "tours" && isMad) ? LINKS.toursMad : LINKS[k[1]];
+      a.rel = "sponsored noopener"; a.target = "_blank";
+      a.appendChild(el("b", null, k[0])); g.appendChild(a);
     });
-  };
+    s.appendChild(g);
+    var all = el("a", "btn-main", TX.allTrip); all.href = "poezdka.html"; all.style.marginTop = "14px";
+    s.appendChild(all);
+    bg.appendChild(s); document.body.appendChild(bg);
+    function close() { bg.remove(); }
+    x.addEventListener("click", close);
+    bg.addEventListener("click", function (ev) { if (ev.target === bg) close(); });
+    document.addEventListener("keydown", function k(ev) { if (ev.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
+    x.focus();
+  }
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a.go");
+    if (!a || a.getAttribute("data-kit") === "0" || !a.closest(".tour")) return;
+    setTimeout(function () { sheet(a.getAttribute("data-mad") === "1"); }, 300);
+  });
 
-  window.renderLatest = function (box, n) {
+  /* ---------- публичные функции ---------- */
+  var DN = window.DN = {};
+
+  DN.latest = function (box, n) {
     load().then(function (all) {
       n = n || 4;
-      // самые новые, но по одному на страну, чтобы было разнообразно
       var list = [], used = {};
       all.forEach(function (t) { if (list.length < n && !used[t.country]) { used[t.country] = 1; list.push(t); } });
       all.forEach(function (t) { if (list.length < n && list.indexOf(t) < 0) list.push(t); });
-      box.textContent = "";
       if (!list.length) { box.closest("section").hidden = true; return; }
-      list.forEach(function (t) { box.appendChild(card(t, true)); });
+      fill(box, list, true);
+    });
+  };
+
+  DN.cheapest = function (box) {
+    load().then(function (all) {
+      var best = {};
+      all.forEach(function (t) {
+        if (!t.eur) return;
+        var key = (t.dest || "").split(",")[0].replace(/ на выходные/, "").trim();
+        if (!best[key] || t.eur < best[key].eur) best[key] = t;
+      });
+      var list = Object.keys(best).map(function (k) { return best[k]; }).sort(byPrice).slice(0, 8);
+      if (!list.length) { box.closest("section").hidden = true; return; }
+      box.textContent = "";
+      list.forEach(function (t) {
+        var a = el("a", "chip"); a.href = t.url; a.rel = "sponsored noopener"; a.target = "_blank";
+        a.className = "chip go";
+        a.setAttribute("data-mad", /Мадейр/.test(t.dest || "") ? "1" : "0");
+        a.appendChild(el("b", null, tr((t.dest || "").split(",")[0].replace(/ на выходные/, "")) + " " + TX.cheapFrom + "≈" + t.eur + " €"));
+        a.appendChild(el("span", null, (FLAG[t.country] || "") + " " + (TX.from[t.country] || "") + (t.dates ? " · " + f(t, "dates") : "")));
+        box.appendChild(a);
+      });
+    });
+  };
+  // чипы «дешевле всего» тоже открывают окно с услугами
+  document.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest("a.chip.go");
+    if (a) setTimeout(function () { sheet(a.getAttribute("data-mad") === "1"); }, 300);
+  });
+
+  DN.country = function (code, box) {
+    load().then(function (all) {
+      var list = all.filter(function (t) { return t.country === code; }).sort(byPrice).slice(0, 8);
+      if (!list.length) { box.textContent = ""; box.appendChild(el("p", "empty", TX.empty)); return; }
+      fill(box, list, false);
+    });
+  };
+
+  DN.madeira = function (box) {
+    load().then(function (all) {
+      var list = all.filter(function (t) { return /Мадейр/.test(t.dest || ""); }).sort(byPrice).slice(0, 6);
+      if (!list.length) { box.closest("section").hidden = true; return; }
+      fill(box, list, true);
+    });
+  };
+
+  DN.quiz = function () {
+    var ans = {};
+    document.querySelectorAll(".q").forEach(function (q) {
+      q.addEventListener("click", function (ev) {
+        var b = ev.target.closest(".opt"); if (!b) return;
+        q.querySelectorAll(".opt").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        ans[q.getAttribute("data-q")] = b.getAttribute("data-v");
+      });
+    });
+    function monthOff(iso) {
+      if (!iso) return -1;
+      var d = new Date(iso + "T00:00:00"), n = new Date();
+      return (d.getFullYear() - n.getFullYear()) * 12 + d.getMonth() - n.getMonth();
+    }
+    function kindOf(t) {
+      var s = (t.dest || "") + " " + (t.dates || "");
+      if (/выходн/.test(s)) return "short";
+      if (/Мадейр/.test(s)) return "madeira";
+      return "beach";
+    }
+    function match(t, a, strict) {
+      if (a.from && a.from !== "any" && t.country !== a.from) return false;
+      if (a.budget && a.budget !== "any" && (t.eur || 9e9) > +a.budget * (strict ? 1 : 1.25)) return false;
+      if (strict && a.when && a.when !== "any") {
+        var m = monthOff(t.start);
+        if (a.when === "m0" && m !== 0) return false;
+        if (a.when === "m1" && m !== 1) return false;
+        if (a.when === "m2" && m < 2) return false;
+      }
+      if (a.kind && a.kind !== "any") {
+        var k = kindOf(t);
+        if (a.kind === "madeira" && k !== "madeira" && !(strict === false && k === "short" && /Мадейр/.test(t.dest || ""))) return false;
+        if (a.kind === "short" && k !== "short") return false;
+        if (a.kind === "beach" && k === "short" && strict) return false;
+      }
+      return true;
+    }
+    document.getElementById("qgo").addEventListener("click", function () {
+      load().then(function (all) {
+        var res = document.getElementById("qres"), list = document.getElementById("qlist"), msg = document.getElementById("qmsg"), tg = document.getElementById("qtg");
+        var hit = all.filter(function (t) { return match(t, ans, true); }).sort(byPrice);
+        msg.textContent = ""; tg.hidden = true;
+        if (!hit.length) {
+          hit = all.filter(function (t) { return match(t, ans, false); }).sort(byPrice);
+          if (!hit.length) {
+            var a2 = { from: ans.from }; hit = all.filter(function (t) { return match(t, a2, false); }).sort(byPrice);
+          }
+          msg.textContent = hit.length ? window.QUIZ_TXT.none : window.QUIZ_TXT.nothing;
+          tg.hidden = false;
+        }
+        fill(list, hit.slice(0, 6), true);
+        res.hidden = false;
+        res.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  };
+
+  DN.checklist = function () {
+    var key = "dn_trip";
+    var st = {}; try { st = JSON.parse(store(key) || "{}"); } catch (e) { st = {}; }
+    document.querySelectorAll("input[data-step]").forEach(function (cb) {
+      var k = cb.getAttribute("data-step");
+      cb.checked = !!st[k];
+      cb.closest(".step").classList.toggle("done", cb.checked);
+      cb.addEventListener("change", function () {
+        st[k] = cb.checked; store(key, JSON.stringify(st));
+        cb.closest(".step").classList.toggle("done", cb.checked);
+      });
     });
   };
 })();
