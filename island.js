@@ -9,8 +9,7 @@
   var THREE = window.THREE;
   var STILL = /[?&]still/.test(location.search);          // для проверки: рисуем кадры вручную
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LITE = /[?&]lite/.test(location.search) || (matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) < 820) ||
-             (navigator.deviceMemory && navigator.deviceMemory <= 4) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
+  var LITE = /[?&]lite/.test(location.search);              // облегчённый режим только вручную: ?lite
 
   /* ---------- мир: 1 единица = 1 км, высота увеличена в EXAG раз ---------- */
   var EXAG = 1.9, W = 63.66, D = W * 358 / 660;
