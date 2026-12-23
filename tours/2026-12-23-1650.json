@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-23",
+ "tours": [
+  {
+   "country": "pl",
+   "dest": "Египет, Марса-Алам",
+   "dest_uk": "Єгипет, Марса-Алам",
+   "hotel": "SwissTouch Oriental Resort 4*",
+   "dep": "Гданьск",
+   "dep_uk": "Гданськ",
+   "dates": "11 – 18 января",
+   "dates_uk": "11 – 18 січня",
+   "food": "Всё включено",
+   "food_uk": "Все включено",
+   "price": "1629 zł",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 385,
+   "url": "https://www.wakacje.pl/oferty/egipt/marsa-el-alam/swisstouch-oriental-resort-ex-hotelux-oriental-coast-1183165.html?od-2027-01-11,7-dni,all-inclusive,z-gdanska",
+   "start": "2027-01-11"
+  }
+ ]
+}
