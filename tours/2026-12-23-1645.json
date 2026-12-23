@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-23",
+ "tours": [
+  {
+   "country": "other",
+   "dest": "Египет, Эль-Кусейр — Новый год",
+   "dest_uk": "Єгипет, Ель-Кусейр — Новий рік",
+   "hotel": "Mangrove Bay Resort 3*",
+   "dep": "Лейпциг",
+   "dep_uk": "Лейпциг",
+   "dates": "30 декабря – 5 января",
+   "dates_uk": "30 грудня – 5 січня",
+   "food": "Всё включено",
+   "food_uk": "Все включено",
+   "price": "705 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 705,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FMangrove-Bay-Resort%2F16757%2Foffer%2F%3FstartDate%3D2026-12-30%26endDate%3D2027-01-05%26duration%3D6%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DLEJ",
+   "start": "2026-12-30"
+  },
+  {
+   "country": "pl",
+   "dest": "Египет, Шарм-эль-Шейх — Новый год",
+   "dest_uk": "Єгипет, Шарм-ель-Шейх — Новий рік",
+   "hotel": "Parrotel Aqua Park Resort 4*",
+   "dep": "Катовице",
+   "dep_uk": "Катовіце",
+   "dates": "29 декабря – 5 января",
+   "dates_uk": "29 грудня – 5 січня",
+   "food": "Всё включено",
+   "food_uk": "Все включено",
+   "price": "2893 zł",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 680,
+   "url": "https://www.wakacje.pl/oferty/egipt/sharm-el-sheikh/parrotel-aqua-park-resort-ex-park-inn-1180016.html?od-2026-12-29,7-dni,all-inclusive,z-katowic",
+   "start": "2026-12-29"
+  },
+  {
+   "country": "de",
+   "dest": "Мадейра, Фуншал",
+   "dest_uk": "Мадейра, Фуншал",
+   "hotel": "Hotel Imperatriz 3*",
+   "dep": "Франкфурт",
+   "dep_uk": "Франкфурт",
+   "dates": "10 – 17 января",
+   "dates_uk": "10 – 17 січня",
+   "food": "Без питания",
+   "food_uk": "Без харчування",
+   "price": "518 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 518,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FImperatriz%2F14720%2Foffer%2F%3FstartDate%3D2027-01-10%26endDate%3D2027-01-17%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DFRA",
+   "start": "2027-01-10"
+  }
+ ]
+}
