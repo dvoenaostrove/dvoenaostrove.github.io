@@ -303,3 +303,5 @@
     });
   };
 })();
+/* счётчик посещений */
+(function(){try{var s=document.createElement("script");s.src=(window.BASE||"/")+"stats.js?v=1";s.defer=true;document.head.appendChild(s)}catch(e){}})();
