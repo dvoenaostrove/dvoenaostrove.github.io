@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-23",
+ "tours": [
+  {
+   "country": "de",
+   "dest": "Мадейра, Фуншал",
+   "dest_uk": "Мадейра, Фуншал",
+   "hotel": "Hotel Orquídea 3*",
+   "dep": "Ганновер",
+   "dep_uk": "Ганновер",
+   "dates": "10 – 17 января",
+   "dates_uk": "10 – 17 січня",
+   "food": "Завтраки",
+   "food_uk": "Сніданки",
+   "price": "530 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 530,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FHotel-Orquidea%2F28479%2Foffer%2F%3FstartDate%3D2027-01-10%26endDate%3D2027-01-17%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DHAJ",
+   "start": "2027-01-10"
+  },
+  {
+   "country": "other",
+   "dest": "Египет, Эль-Кусейр",
+   "dest_uk": "Єгипет, Ель-Кусейр",
+   "hotel": "Akassia Swiss Resort 5*",
+   "dep": "Цюрих",
+   "dep_uk": "Цюрих",
+   "dates": "10 – 17 января",
+   "dates_uk": "10 – 17 січня",
+   "food": "Всё включено",
+   "food_uk": "Все включено",
+   "price": "493 €",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 493,
+   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FAkassia-Swiss-Resort%2F25833%2Foffer%2F%3FstartDate%3D2027-01-10%26endDate%3D2027-01-17%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DZRH",
+   "start": "2027-01-10"
+  },
+  {
+   "country": "pl",
+   "dest": "Мальта, Меллиха",
+   "dest_uk": "Мальта, Мелліха",
+   "hotel": "VIU 57 3*",
+   "dep": "Катовице",
+   "dep_uk": "Катовіце",
+   "dates": "28 января – 5 февраля",
+   "dates_uk": "28 січня – 5 лютого",
+   "food": "Без питания",
+   "food_uk": "Без харчування",
+   "price": "709 zł",
+   "per": "с человека",
+   "per_uk": "з людини",
+   "eur": 167,
+   "url": "https://www.wakacje.pl/oferty/malta/wyspa-malta/mellieha/viu-57-1161364.html?od-2027-01-28,7-dni,wlasne,z-katowic",
+   "start": "2027-01-28"
+  }
+ ]
+}
