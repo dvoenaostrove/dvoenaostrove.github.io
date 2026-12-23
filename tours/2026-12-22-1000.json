@@ -119,58 +119,6 @@
    "start": "2027-01-09"
   },
   {
-   "country": "pt",
-   "dest": "Мадейра на выходные",
-   "hotel": "Suite Hotel Jardins d'Ajuda 4*",
-   "dep": "Лиссабон",
-   "dates": "15–17 января",
-   "food": "Завтраки",
-   "price": "от 142 €",
-   "per": "с человека",
-   "eur": 142,
-   "url": "https://www.logitravel.pt/viagem/hotel/?hotel=8067&campaign=134",
-   "start": "2027-01-15"
-  },
-  {
-   "country": "pt",
-   "dest": "Мадейра на выходные",
-   "hotel": "Muthu Raga Madeira",
-   "dep": "Лиссабон",
-   "dates": "15–17 января",
-   "food": "Завтраки",
-   "price": "от 159 €",
-   "per": "с человека",
-   "eur": 159,
-   "url": "https://www.logitravel.pt/viagem/hotel/?hotel=107391&campaign=134",
-   "start": "2027-01-15"
-  },
-  {
-   "country": "pt",
-   "dest": "Мадейра на выходные",
-   "hotel": "Pestana Grand Premium Ocean Resort",
-   "dep": "Лиссабон",
-   "dates": "15–17 января",
-   "food": "Полупансион",
-   "price": "от 254 €",
-   "per": "с человека",
-   "eur": 254,
-   "url": "https://www.logitravel.pt/viagem/hotel/?hotel=106960&campaign=134",
-   "start": "2027-01-15"
-  },
-  {
-   "country": "pt",
-   "dest": "Мадейра на выходные",
-   "hotel": "Pestana Royal All Inclusive",
-   "dep": "Лиссабон",
-   "dates": "15–17 января",
-   "food": "Всё включено",
-   "price": "от 272 €",
-   "per": "с человека",
-   "eur": 272,
-   "url": "https://www.logitravel.pt/viagem/hotel/?hotel=2732464&campaign=134",
-   "start": "2027-01-15"
-  },
-  {
    "country": "ca",
    "dest": "Доминикана, Пунта-Кана",
    "hotel": "Viva Miches",
