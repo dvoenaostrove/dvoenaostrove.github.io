@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two on the Island: a travel project from Madeira</title>
+<meta name="description" content="Dvoe na ostrove publishes package holidays every day for people who speak Russian and Ukrainian. Who watches, how offers are published and how to get in touch.">
+<link rel="canonical" href="https://dvoenaostrove.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Two on the Island: a travel project from Madeira">
+<meta property="og:description" content="Package holidays every day for people who speak Russian and Ukrainian.">
+<meta property="og:url" content="https://dvoenaostrove.com/en/">
+<meta property="og:image" content="https://dvoenaostrove.com/en/madeira.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Prata&display=swap" rel="stylesheet">
+<style>
+/* Тот же мир, что на главной: ночной океан, тёплый белый текст, солнце как единственный акцент. */
+:root{
+  color-scheme:dark;
+  --deep:#06161f; --ink:#f3ecdf; --soft:#c4c6c2; --sun:#ffb65c; --sea:#5fd0e8;
+  --line:rgba(243,236,223,.2);
+  --display:"Prata","Times New Roman",Georgia,serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--deep) linear-gradient(#071c28,#04121a 70%) fixed;color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(42px,6.4vw,92px);line-height:1.04}
+h2{font-size:clamp(30px,4.1vw,56px);line-height:1.1}
+p{margin:0}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--sun);color:#20140a;font-weight:600;text-decoration:none;text-align:center;border:0;font-family:inherit;font-size:inherit;cursor:pointer}
+.btn:hover{background:#ffc87f}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:rgba(6,22,31,.45);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(6,22,31,.7)}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:62px;padding:0 clamp(16px,4vw,48px);background:rgba(6,22,31,.88)}
+.logo{font:400 20px/1 var(--display);text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
+.bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
+.bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+.bar .lang:hover{border-color:var(--sun)}
+.bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:900px){.bar nav{display:none}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+.field{display:block;margin-top:18px}
+.field span{display:block;margin-bottom:8px;font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.field input,.field textarea{display:block;width:100%;min-height:52px;padding:11px 14px;border-radius:10px;border:1px solid rgba(243,236,223,.32);background:rgba(243,236,223,.06);color:var(--ink);font:inherit;font-size:17px}
+.field textarea{min-height:132px;resize:vertical}
+.form{max-width:36rem}
+.form .btn{margin-top:20px;min-width:200px}
+.form .note{margin-top:14px;font-size:14.5px;color:var(--soft)}
+.form .msg{margin-top:10px;min-height:1.6em;color:var(--sun)}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+footer{margin-top:clamp(64px,10vw,112px);padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--ink)}
+
+.hero{position:relative;isolation:isolate;min-height:min(100svh,1000px);display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 18%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(6,22,31,0) 52%,#071a25 99%),linear-gradient(90deg,rgba(4,18,26,.82),rgba(4,18,26,.5) 38%,rgba(4,18,26,0) 70%)}
+.hero .wrap{width:100%;padding-top:132px;padding-bottom:clamp(40px,8vh,84px)}
+.hero .inner{max-width:37rem;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.hero p.text{font-size:19px;text-shadow:0 1px 14px rgba(6,22,31,.7)}
+.hero h1{text-shadow:0 2px 30px rgba(6,22,31,.5)}
+.log{display:flex;flex-wrap:wrap;gap:0 10px}
+.log span:first-child{color:var(--sun)}
+.log span+span::before{content:"·";margin-right:10px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.nums{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
+.nums dd{margin:0;font:400 clamp(36px,4.4vw,56px)/1 var(--display)}
+.nums dt{color:var(--soft);font-size:15.5px;line-height:1.4}
+.src{margin-top:18px;color:var(--soft);font-size:14px}
+.block{padding-top:clamp(72px,10vw,128px);scroll-margin-top:0}
+.head{display:flex;flex-direction:column;gap:14px;max-width:42rem;margin-bottom:clamp(26px,4vw,44px)}
+.head p{color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(32px,6vw,84px);align-items:start}
+.two .head{margin:0}
+.geo{width:100%;border-collapse:collapse;font-size:16px}
+.geo caption{text-align:left;padding-bottom:14px;color:var(--soft);font-size:14.5px;line-height:1.45}
+.geo th,.geo td{padding:6px 0;text-align:left;font-weight:400;vertical-align:middle}
+.geo th{width:11.2rem;padding-right:12px}
+.geo td.n{width:4.1rem;text-align:right;font-variant-numeric:tabular-nums}
+.geo .b{display:block;height:10px;border-radius:0 4px 4px 0;background:rgba(243,236,223,.34)}
+.geo .eu .b{background:var(--sun)}
+.geo small{margin-left:8px;padding:2px 5px 1px;border:1px solid var(--line);border-radius:4px;font:500 11px/1 var(--mono);color:var(--soft);vertical-align:1px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);counter-increment:s}
+.steps li::before{content:"0" counter(s);font:500 13px/1.9 var(--mono);color:var(--sun)}
+.steps b{display:block;font:400 23px/1.25 var(--display);margin-bottom:5px}
+.steps span{color:var(--soft)}
+.rules{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;color:var(--soft)}
+.rules b{color:var(--ink);font-weight:500}
+.ex{margin:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px 26px;align-items:start}
+.ex img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.ex figcaption{grid-column:1/-1;color:var(--soft);font-size:14.5px}
+.ex ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ex li{padding:10px 0;border-top:1px solid var(--line)}
+.ex li:first-child{border-top:0;padding-top:0}
+.ex li i{display:block;font-style:normal;color:var(--soft);font-size:14px;line-height:1.4}
+.ex li b{display:block;font-weight:500;font-size:15.5px;line-height:1.4}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:5px;padding:18px;border-radius:12px;background:rgba(243,236,223,.07);text-decoration:none;border:1px solid transparent}
+.tile:hover{border-color:var(--sun)}
+.tile b{font:400 21px/1.2 var(--display)}
+.tile span{font-size:14.5px;line-height:1.45;color:var(--soft)}
+@media (max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .hero img{object-position:50% 0}
+  .hero::before{background:linear-gradient(rgba(6,22,31,0) 26%,rgba(6,22,31,.86) 62%,#071a25 99%)}
+  .hero p.text{font-size:17px}
+  .cta,.cta .btn{width:100%}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+  .ex{grid-template-columns:minmax(0,1fr)}
+  .ex img{max-width:320px}
+}
+@media (max-width:560px){.bar .tg{display:none}.geo th{width:9.4rem}}
+@media (max-width:420px){.tiles{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="../">Dvoe na ostrove</a>
+  <nav aria-label="Sections">
+    <a href="#audience">Audience</a>
+    <a href="#how">How it works</a>
+    <a href="#website">Website</a>
+  </nav>
+  <a class="lang" href="../" hreflang="ru" lang="ru">РУС</a>
+  <a class="lang" href="../ua/" hreflang="uk" lang="uk">УКР</a>
+  <a class="btn tg" href="#contact">Write to me</a>
+</header>
+
+<main>
+  <section class="hero">
+    <picture>
+      <source media="(max-width:760px)" srcset="madeira-m.jpg">
+      <img src="madeira.jpg" width="1896" height="970" alt="Cliffs above the ocean at Ponta de São Lourenço, the eastern tip of Madeira" fetchpriority="high">
+    </picture>
+    <div class="wrap">
+      <div class="inner">
+        <p class="mono log"><span>Madeira</span><span>32°45′ N</span><span>16°57′ W</span></p>
+        <h1>Two on the Island</h1>
+        <p class="text">I’m Viktor Efremov. I live on Madeira, and every day I publish package holidays for people who speak Russian and Ukrainian. In Russian the project is called <span lang="ru">«Двое&nbsp;на&nbsp;острове»</span>, Dvoe&nbsp;na&nbsp;ostrove.</p>
+        <div class="cta"><a class="btn" href="#contact">Write to me</a><a class="btn ghost" href="#website">See the website</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section aria-label="Reach">
+      <dl class="nums">
+        <div><dt>TikTok video views in 28 days</dt><dd>6.1M</dd></div>
+        <div><dt>people who watched them</dt><dd>1.4M</dd></div>
+        <div><dt>TikTok followers</dt><dd>79.6K</dd></div>
+        <div><dt>YouTube subscribers</dt><dd>4.2K</dd></div>
+      </dl>
+      <p class="src">Figures from TikTok Studio and YouTube, 24 December 2026.</p>
+    </section>
+
+    <section class="block" id="audience">
+      <div class="two">
+        <div class="head">
+          <h2>Who watches</h2>
+          <p>Russian and Ukrainian speakers. More than half are between 35 and 54, and two in three are men.</p>
+          <p>In the last 28 days about a quarter of a million of them watched from five EU countries: Germany, Poland, Latvia, Lithuania and Czechia.</p>
+          <p>Choosing a holiday is easier in your own language. The website describes each offer in Russian and Ukrainian, and the button leads to the website that sells it.</p>
+        </div>
+        <table class="geo">
+          <caption>Where TikTok viewers live, share of viewers in the last 28 days. EU countries are highlighted.</caption>
+          <tbody>
+            <tr><th scope="row">Ukraine</th><td><span class="b" style="width:100.0%"></span></td><td class="n">28.2%</td></tr>
+            <tr><th scope="row">Belarus</th><td><span class="b" style="width:58.5%"></span></td><td class="n">16.5%</td></tr>
+            <tr><th scope="row">Kazakhstan</th><td><span class="b" style="width:35.5%"></span></td><td class="n">10.0%</td></tr>
+            <tr><th scope="row">Russia</th><td><span class="b" style="width:34.0%"></span></td><td class="n">9.6%</td></tr>
+            <tr class="eu"><th scope="row">Germany<small>EU</small></th><td><span class="b" style="width:21.3%"></span></td><td class="n">6.0%</td></tr>
+            <tr class="eu"><th scope="row">Poland<small>EU</small></th><td><span class="b" style="width:13.5%"></span></td><td class="n">3.8%</td></tr>
+            <tr class="eu"><th scope="row">Latvia<small>EU</small></th><td><span class="b" style="width:12.8%"></span></td><td class="n">3.6%</td></tr>
+            <tr><th scope="row">Moldova</th><td><span class="b" style="width:11.7%"></span></td><td class="n">3.3%</td></tr>
+            <tr class="eu"><th scope="row">Lithuania<small>EU</small></th><td><span class="b" style="width:9.2%"></span></td><td class="n">2.6%</td></tr>
+            <tr class="eu"><th scope="row">Czechia<small>EU</small></th><td><span class="b" style="width:5.7%"></span></td><td class="n">1.6%</td></tr>
+            <tr><th scope="row">Other countries</th><td><span class="b" style="width:52.5%"></span></td><td class="n">14.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="how">
+      <div class="head"><h2>How a holiday reaches them</h2></div>
+      <div class="two">
+        <div>
+          <ol class="steps">
+            <li><div><b>The price is checked</b><span>Every morning, on the websites of tour operators and agencies.</span></div></li>
+            <li><div><b>The offer is published</b><span>On the website in Russian and Ukrainian, and in the Telegram channel: departure, dates, hotel, meals and price.</span></div></li>
+            <li><div><b>The reader books with you</b><span>The button opens the seller’s website. Booking and payment happen there.</span></div></li>
+          </ol>
+          <div class="rules">
+            <p><b>Departures so far:</b> Germany, Poland, the UK, Portugal, Switzerland, Italy, Canada and the USA.</p>
+            <p><b>Not used:</b> paid search, brand bidding, voucher codes, cashback.</p>
+          </div>
+        </div>
+        <figure class="ex">
+          <img src="card.jpg" width="648" height="854" loading="lazy" alt="A tour card from the website, in Russian: Bristol to Lanzarote, HL Rio Playa Blanca, £475 per person">
+          <ul>
+            <li><i lang="ru">Вылет: Бристоль · с 7 января, 7 ночей</i><b>Departs from Bristol on 7 January, 7 nights</b></li>
+            <li><i>HL Rio Playa Blanca 4*</i><b>Hotel</b></li>
+            <li><i lang="ru">Лансароте · всё включено</i><b>Lanzarote, all inclusive</b></li>
+            <li><i lang="ru">£475 · с человека</i><b>Price per person</b></li>
+            <li><i lang="ru">Смотреть тур</i><b>View the holiday: opens the seller’s page</b></li>
+            <li><i lang="ru">Цена на 22.12, меняется каждый день</i><b>Price on 22 December, changes daily</b></li>
+          </ul>
+          <figcaption>A card from the website in December 2026, with a translation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block" id="website">
+      <div class="head">
+        <h2>What is on the website</h2>
+        <p>It opened in December 2026. The pages are in Russian and Ukrainian, and your browser can translate them.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="../mir.html"><b>Holidays worldwide</b><span>Daily offers and a 3D globe with resorts</span></a>
+        <a class="tile" href="../"><b>Holidays on Madeira</b><span>The island in 3D, package holidays and a private day tour</span></a>
+        <a class="tile" href="../madeira.html"><b>Madeira guide</b><span>Trails, swimming spots, weather and car hire</span></a>
+        <a class="tile" href="../avia.html"><b>Flights</b><span>Flight search by Aviasales</span></a>
+      </div>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="two">
+        <div class="head">
+          <h2>Write to me</h2>
+          <p>About a partnership, the website or your personal data. I’ll reply by email.</p>
+        </div>
+        <form class="form" id="contact-form" novalidate>
+          <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+          <label class="field"><span>Your email</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="120" required></label>
+          <label class="field"><span>Message</span><textarea name="note" rows="5" maxlength="2000" required></textarea></label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Send</button>
+          <p class="note">I use your details only to reply. <a href="privacy.html">Privacy policy</a></p>
+          <p class="msg" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · YouTube: <a href="https://www.youtube.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove" lang="ru">Горящие туры | Двое на острове</a></p>
+      <p><a href="privacy.html">Privacy policy</a> · <a href="../" hreflang="ru" lang="ru">Русский</a> · <a href="../ua/" hreflang="uk" lang="uk">Українська</a></p>
+      <p>Links to holidays and travel services on this website are affiliate links: if you book through them, we earn a commission and your price stays the same.</p>
+      <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Cliffs_and_islets_of_Ponta_de_S%C3%A3o_Louren%C3%A7o_in_Cani%C3%A7al,_Machico,_Madeira,_2023_May.jpg" rel="noopener">Ponta de São Lourenço</a> by Simo Räsänen (Ximonic), cropped, and <a href="https://commons.wikimedia.org/wiki/File:Playa_Papagayo_2014_02.jpg" rel="noopener">Playa Papagayo</a> by Axel Cotón Gutiérrez, both <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</p>
+    </footer>
+  </div>
+</main>
+<script src="../contact.js?v=1" defer></script>
+<script src="../stats.js?v=2" defer></script>
+</body>
+</html>
