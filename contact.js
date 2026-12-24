@@ -2,7 +2,8 @@
    Письмо приходит Виктору на почту и в его таблицу, туда же, куда заявки. */
 (function () {
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwWSW3b_JBXwRSuh2veCal_BtkfYe6LcTR-cn5C8jzsnsTkqzhj_QMSq4IM-uoxwwNk/exec";
-  var L = document.documentElement.lang;
+  /* язык берём из адреса: автоперевод в браузере меняет атрибут lang */
+  var L = /^\/en\//.test(location.pathname) ? "en" : /^\/ua\//.test(location.pathname) ? "uk" : "ru";
   var T = {
     ru: { bad: "Заполните имя, почту и сообщение.", mail: "Проверьте почту: похоже, в адресе ошибка.", sending: "Отправляем…", ok: "Письмо отправлено. Виктор ответит на ", err: "Письмо не ушло. Попробуйте ещё раз или напишите в TikTok: @dvoenaostrove." },
     uk: { bad: "Заповніть ім’я, пошту та повідомлення.", mail: "Перевірте пошту: схоже, в адресі помилка.", sending: "Надсилаємо…", ok: "Лист надіслано. Віктор відповість на ", err: "Лист не надіслано. Спробуйте ще раз або напишіть у TikTok: @dvoenaostrove." },
