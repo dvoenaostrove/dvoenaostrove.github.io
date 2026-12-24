@@ -463,5 +463,6 @@
   function go() { if (++got < 2) return; try { build(img, sat); } catch (e) { root.classList.add('flat'); if (window.console) console.error(e); } }
   img.onload = go; sat.onload = go;
   img.onerror = sat.onerror = function () { root.classList.add('flat'); };
-  img.src = 'relief.png'; sat.src = LITE ? 'sat-s.jpg' : 'sat.jpg';
+  var BASE = window.BASE || '';                       // украинская страница лежит в папке ua/
+  img.src = BASE + 'relief.png'; sat.src = BASE + (LITE ? 'sat-s.jpg' : 'sat.jpg');
 })();
