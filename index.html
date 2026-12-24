@@ -57,6 +57,7 @@ p{margin:0}
 .bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
 .bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
 .bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:480px){.bar .en{display:none}}
 @media (max-width:820px){.bar nav{display:none}}
 </style>
 <canvas id="scene" aria-hidden="true"></canvas>
@@ -71,6 +72,7 @@ p{margin:0}
     <a href="poezdka.html">Поездка</a>
   </nav>
   <a class="lang" href="ua/">УКР</a>
+  <a class="lang en" href="en/" hreflang="en" lang="en" title="About the project in English">EN</a>
   <a class="btn tg" href="https://t.me/goryashie_dvoenaostrove">Telegram</a>
 </header>
 
@@ -349,6 +351,7 @@ footer a{color:var(--ink)}
 
     <footer>
       <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Горящие туры | Двое на острове</a></p>
+      <p><a href="privacy.html">Политика конфиденциальности</a> · <a href="en/" hreflang="en" lang="en">About the project in English</a></p>
       <p>Ссылки на сайте партнёрские: если вы что-то купите, мы получим небольшую комиссию, цена для вас не меняется.</p>
       <p>Реклама. Discover Car Hire Ltd., ИНН LV40103690968; GetYourGuide Deutschland GmbH, ИНН DE276456081; IT Travel LP, ИНН SL024264; Airgsm Pte Ltd, ИНН 201836421Z.</p>
       <p>Рельеф: открытые данные высот Terrain Tiles (SRTM, EU-DEM). Снимок острова: Sentinel-2 cloudless, EOX IT Services GmbH (содержит изменённые данные Copernicus Sentinel 2016).</p>
@@ -408,9 +411,9 @@ footer a{color:var(--ink)}
     }).catch(function () {});
 })();
 </script>
-<script src="tour.js"></script>
-<script src="help.js?v=1" defer></script>
-<script src="stats.js?v=1" defer></script>
+<script src="tour.js?v=2"></script>
+<script src="help.js?v=1p" defer></script>
+<script src="stats.js?v=2" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="island.js"></script>
 </body>

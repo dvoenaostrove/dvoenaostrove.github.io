@@ -3,6 +3,7 @@
   try {
     var EP = "https://script.google.com/macros/s/AKfycbwWSW3b_JBXwRSuh2veCal_BtkfYe6LcTR-cn5C8jzsnsTkqzhj_QMSq4IM-uoxwwNk/exec";
     if (location.hostname !== "dvoenaostrove.com" && location.hostname !== "www.dvoenaostrove.com") return;
+    if (localStorage.getItem("dn_off") === "1") return; /* посетитель отключил счётчик на странице политики */
     var q = new URLSearchParams(location.search), ref = document.referrer || "", h = "";
     try { h = ref ? new URL(ref).hostname : ""; } catch (e) {}
     var ua = navigator.userAgent, own = /dvoenaostrove\.com$/.test(h);

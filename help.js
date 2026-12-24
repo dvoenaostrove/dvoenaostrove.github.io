@@ -12,7 +12,8 @@
     note: "Куди й коли хочете поїхати (необов'язково)", send: "Надіслати заявку", sending: "Надсилаємо…",
     ok: "Заявку прийнято!", okp: "Віктор зв'яжеться з вами найближчим часом.",
     err: "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.",
-    bad: "Вкажіть ім'я та телефон із кодом країни.", close: "Закрити", tg: "Написати в Telegram"
+    bad: "Вкажіть ім'я та телефон із кодом країни.", close: "Закрити", tg: "Написати в Telegram",
+    pol: "Телефон потрібен, лише щоб відповісти на заявку.", pola: "Політика конфіденційності"
   } : {
     h: "Сделаем за вас",
     p: "Оставьте телефон. Виктор позвонит или напишет, и вы вместе решите, что забронировать и сколько это будет стоить. На сайте ничего платить не нужно.",
@@ -21,7 +22,8 @@
     note: "Куда и когда хотите поехать (необязательно)", send: "Отправить заявку", sending: "Отправляем…",
     ok: "Заявка принята!", okp: "Виктор свяжется с вами в ближайшее время.",
     err: "Не получилось отправить. Попробуйте ещё раз или напишите нам в Telegram.",
-    bad: "Укажите имя и телефон с кодом страны.", close: "Закрыть", tg: "Написать в Telegram"
+    bad: "Укажите имя и телефон с кодом страны.", close: "Закрыть", tg: "Написать в Telegram",
+    pol: "Телефон нужен, только чтобы ответить на заявку.", pola: "Политика конфиденциальности"
   };
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -41,6 +43,7 @@
     ".hb .hb-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:22px;border:0;border-radius:10px;background:#ffb65c;color:#20140a;font:inherit;font-weight:600;cursor:pointer}" +
     ".hb .hb-go:hover{background:#ffc87f}.hb .hb-go:disabled{opacity:.6;cursor:default}" +
     ".hb .hb-msg{min-height:1.4em;margin:12px 0 0;color:#ffb65c;font-size:15px}.hb .hb-msg a{color:#f3ecdf}" +
+    ".hb .hb-pol{margin:4px 0 0;font-size:14px;color:#c4c6c2}.hb .hb-pol a{color:#f3ecdf}" +
     ".hb .hb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}" +
     "@media (min-width:700px){.hb-bg{align-items:center}.hb{border-radius:18px;padding:30px 30px 32px}}";
   var st = el("style"); st.textContent = css; document.head.appendChild(st);
@@ -86,6 +89,8 @@
 
     var go = el("button", "hb-go", T.send); go.type = "submit"; f.appendChild(go);
     var msg = el("p", "hb-msg"); msg.setAttribute("role", "alert"); f.appendChild(msg);
+    var pol = el("p", "hb-pol", T.pol + " "), pa = el("a", null, T.pola);
+    pa.href = UK ? "/ua/privacy.html" : "/privacy.html"; pa.target = "_blank"; pa.rel = "noopener"; pol.appendChild(pa); f.appendChild(pol);
 
     f.addEventListener("submit", function (e) {
       e.preventDefault(); msg.textContent = "";

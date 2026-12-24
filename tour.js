@@ -17,7 +17,8 @@
     via: "Де з вами зв'язатися", send: "Надіслати заявку", sending: "Надсилаємо…", total: "Ціна за всіх: ",
     ok: "Заявку прийнято!", okp: "Віктор зв'яжеться з вами найближчим часом.",
     err: "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.",
-    need: "Заповніть дату, ім'я та телефон.", close: "Закрити", tg: "Написати в Telegram"
+    need: "Заповніть дату, ім'я та телефон.", close: "Закрити", tg: "Написати в Telegram",
+    pol: "Телефон потрібен, лише щоб відповісти на заявку.", pola: "Політика конфіденційності"
   } : {
     h: "Мадейра с нами", tag: "Авторский тур от «Двое на острове»",
     lead: "Целый день по острову с теми, для кого он стал домом.",
@@ -33,7 +34,8 @@
     via: "Где с вами связаться", send: "Отправить заявку", sending: "Отправляем…", total: "Цена за всех: ",
     ok: "Заявка принята!", okp: "Виктор свяжется с вами в ближайшее время.",
     err: "Не получилось отправить. Попробуйте ещё раз или напишите нам в Telegram.",
-    need: "Заполните дату, имя и телефон.", close: "Закрыть", tg: "Написать в Telegram"
+    need: "Заполните дату, имя и телефон.", close: "Закрыть", tg: "Написать в Telegram",
+    pol: "Телефон нужен, только чтобы ответить на заявку.", pola: "Политика конфиденциальности"
   };
   var TG = "https://t.me/goryashie_dvoenaostrove";
 
@@ -51,8 +53,26 @@
     ".of input[type=date],.of input[type=text],.of input[type=tel]{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:8px 12px}" +
     ".of .chk{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px}.of .chk input{width:22px;height:22px;accent-color:var(--sea)}" +
     ".of .sum{font-size:20px;font-weight:800;margin:16px 0 12px}.of .msg{color:var(--coral);font-size:14px;margin:10px 0 0;min-height:1em}" +
+    ".of .of-pol{font-size:14px;margin:4px 0 0;opacity:.85}" +
     ".of .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}" +
     "@media (max-width:420px){.ot-pr{grid-template-columns:1fr}}";
+  /* На главной в новом оформлении своих стилей для окна заявки нет, поэтому форма приносит их с собой (вид как у «Сделаем за вас»). */
+  if (!getComputedStyle(document.documentElement).getPropertyValue("--card").trim()) css +=
+    ".ot .btn-main{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:10px;background:#ffb65c;color:#20140a;font:600 17px/1.2 \"Golos Text\",system-ui,sans-serif;cursor:pointer}.ot .btn-main:hover,.of .btn-main:hover{background:#ffc87f}" +
+    ".sheet-bg{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;background:rgba(2,10,14,.74)}" +
+    ".sheet.of{position:relative;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;padding:24px 20px 28px;border-radius:18px 18px 0 0;background:#0a2230;color:#f3ecdf;border:1px solid rgba(243,236,223,.2);font:17px/1.5 \"Golos Text\",system-ui,-apple-system,\"Segoe UI\",sans-serif;color-scheme:dark}" +
+    ".of h2{font:400 30px/1.15 \"Prata\",Georgia,serif;margin:0 44px 10px 0}.of .sub{margin:0 0 6px;color:#c4c6c2;font-size:16px}" +
+    ".of .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:10px;background:none;color:#c4c6c2;font-size:28px;line-height:1;cursor:pointer}.of .x:hover{color:#f3ecdf;background:rgba(243,236,223,.08)}" +
+    ".of label{margin:18px 0 8px;font:500 12.5px/1.4 \"IBM Plex Mono\",ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#c4c6c2}" +
+    ".of label.chk{font:400 17px/1.4 \"Golos Text\",system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#f3ecdf}.of .chk input{accent-color:#ffb65c}" +
+    ".of input[type=date],.of input[type=text],.of input[type=tel]{display:block;min-height:50px;padding:10px 14px;border:1px solid rgba(243,236,223,.3);border-radius:10px;background:rgba(243,236,223,.06);color:#f3ecdf;font-size:17px}" +
+    ".of input:focus-visible,.of button:focus-visible{outline:2px solid #5fd0e8;outline-offset:2px}" +
+    ".of .opts{display:flex;flex-wrap:wrap;gap:8px}.of .opt{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(243,236,223,.25);background:rgba(243,236,223,.05);color:#f3ecdf;font:inherit;font-size:15.5px;cursor:pointer}" +
+    ".of .opt[aria-pressed=true]{background:#ffb65c;border-color:#ffb65c;color:#20140a;font-weight:600}" +
+    ".of .sum{font:400 26px/1.2 \"Prata\",Georgia,serif;margin:22px 0 16px}" +
+    ".of .btn-main{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:10px;background:#ffb65c;color:#20140a;font:600 17px/1.2 \"Golos Text\",system-ui,sans-serif;cursor:pointer}.of .btn-main:disabled{opacity:.6;cursor:default}" +
+    ".of .msg{color:#ffb65c;font-size:15px}.of .msg a,.of .of-pol a{color:#f3ecdf}.of .of-pol{color:#c4c6c2;opacity:1}" +
+    "@media (max-width:600px){.ot .btn-main{width:100%}}@media (min-width:700px){.sheet-bg{align-items:center}.sheet.of{border-radius:18px;padding:30px 30px 32px}}";
   var st = el("style"); st.textContent = css; document.head.appendChild(st);
 
   function card(box) {
@@ -118,6 +138,8 @@
     var sum = el("p", "sum"); sum.setAttribute("aria-live", "polite"); f.appendChild(sum);
     var go = el("button", "btn-main", T.send); go.type = "submit"; f.appendChild(go);
     var msg = el("p", "msg"); msg.setAttribute("role", "alert"); f.appendChild(msg);
+    var pol = el("p", "of-pol", T.pol + " "), pa = el("a", null, T.pola);
+    pa.href = UK ? "/ua/privacy.html" : "/privacy.html"; pa.target = "_blank"; pa.rel = "noopener"; pol.appendChild(pa); f.appendChild(pol);
 
     function upd() {
       btns.forEach(function (o, i) { o.setAttribute("aria-pressed", i + 1 === n ? "true" : "false"); });
