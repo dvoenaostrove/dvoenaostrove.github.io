@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Політика конфіденційності — Двоє на острові</title>
+<meta name="description" content="Які дані збирає сайт dvoenaostrove.com, навіщо вони потрібні, де зберігаються і як їх видалити.">
+<link rel="canonical" href="https://dvoenaostrove.com/ua/privacy.html">
+<link rel="alternate" hreflang="ru" href="https://dvoenaostrove.com/privacy.html">
+<link rel="alternate" hreflang="uk" href="https://dvoenaostrove.com/ua/privacy.html">
+<link rel="alternate" hreflang="en" href="https://dvoenaostrove.com/en/privacy.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Prata&display=swap" rel="stylesheet">
+<style>
+/* Тот же мир, что на главной: ночной океан, тёплый белый текст, солнце как единственный акцент. */
+:root{
+  color-scheme:dark;
+  --deep:#06161f; --ink:#f3ecdf; --soft:#c4c6c2; --sun:#ffb65c; --sea:#5fd0e8;
+  --line:rgba(243,236,223,.2);
+  --display:"Prata","Times New Roman",Georgia,serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--deep) linear-gradient(#071c28,#04121a 70%) fixed;color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(42px,6.4vw,92px);line-height:1.04}
+h2{font-size:clamp(30px,4.1vw,56px);line-height:1.1}
+p{margin:0}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--sun);color:#20140a;font-weight:600;text-decoration:none;text-align:center;border:0;font-family:inherit;font-size:inherit;cursor:pointer}
+.btn:hover{background:#ffc87f}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ghost{background:rgba(6,22,31,.45);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(6,22,31,.7)}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:62px;padding:0 clamp(16px,4vw,48px);background:rgba(6,22,31,.88)}
+.logo{font:400 20px/1 var(--display);text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
+.bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
+.bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+.bar .lang:hover{border-color:var(--sun)}
+.bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:900px){.bar nav{display:none}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+.field{display:block;margin-top:18px}
+.field span{display:block;margin-bottom:8px;font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.field input,.field textarea{display:block;width:100%;min-height:52px;padding:11px 14px;border-radius:10px;border:1px solid rgba(243,236,223,.32);background:rgba(243,236,223,.06);color:var(--ink);font:inherit;font-size:17px}
+.field textarea{min-height:132px;resize:vertical}
+.form{max-width:36rem}
+.form .btn{margin-top:20px;min-width:200px}
+.form .note{margin-top:14px;font-size:14.5px;color:var(--soft)}
+.form .msg{margin-top:10px;min-height:1.6em;color:var(--sun)}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+footer{margin-top:clamp(64px,10vw,112px);padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--ink)}
+
+.doc{padding:clamp(104px,15vh,150px) 0 0}
+.doc .col{max-width:47rem}
+.doc h1{font-size:clamp(26px,7.9vw,60px);line-height:1.08}
+.doc .upd{margin-top:14px;color:var(--soft);font-size:15px}
+.doc .lead{margin-top:22px;font-size:19px}
+.short{margin:26px 0 0;padding:20px 22px;list-style:none;border:1px solid var(--line);border-radius:14px;background:rgba(243,236,223,.05);display:flex;flex-direction:column;gap:10px}
+.short li{display:grid;grid-template-columns:1.3rem minmax(0,1fr)}
+.short li::before{content:"";width:7px;height:7px;margin-top:.62em;border-radius:50%;background:var(--sun)}
+.doc section{padding-top:52px;scroll-margin-top:24px}
+.doc h2{font-size:clamp(25px,3vw,34px);line-height:1.2;margin-bottom:14px}
+.doc section p+p,.doc section table+p,.doc section ul+p,.doc section p+table,.doc section p+ul{margin-top:14px}
+.doc ul.list{margin:0;padding:0 0 0 1.15rem;display:flex;flex-direction:column;gap:10px}
+.doc ul.list li::marker{color:var(--sun)}
+.doc table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+.doc th,.doc td{padding:12px 14px 12px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.doc thead th{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-top:0;padding-top:0}
+.doc tbody th{font-weight:500}
+.doc code{font:500 14px/1.5 var(--mono);overflow-wrap:anywhere}
+.doc .law{color:var(--soft);font-size:15px}
+.off{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.off .btn{min-height:46px;padding:0 18px;font-size:16px}
+.off span{color:var(--soft);font-size:15px}
+.doc .off+p{margin-top:16px}
+@media (max-width:640px){
+  .doc table,.doc tbody,.doc tr,.doc td,.doc tbody th{display:block}
+  .doc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .doc tr{padding:14px 0;border-top:1px solid var(--line)}
+  .doc td,.doc tbody th{padding:0;border:0}
+  .doc td{margin-top:5px}
+  .doc td::before{content:attr(data-h) ": ";color:var(--soft)}
+}
+@media (max-width:480px){.bar .en{display:none}}
+@media (max-width:340px){.bar .tg{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./">Двоє на острові</a>
+  <nav aria-label="Розділи">
+    <a href="mir.html">Тури світом</a>
+    <a href="./#tours">На Мадейру</a>
+    <a href="avia.html">Авіаквитки</a>
+    <a href="madeira.html">Гід по Мадейрі</a>
+    <a href="poezdka.html">Подорож</a>
+  </nav>
+  <a class="lang" href="../privacy.html" hreflang="ru" lang="ru">РУС</a>
+  <a class="lang en" href="../en/privacy.html" hreflang="en" lang="en">EN</a>
+  <a class="btn tg" href="https://t.me/goryashie_dvoenaostrove">Telegram</a>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <div class="col">
+      <h1>Політика конфіденційності</h1>
+      <p class="upd">Оновлено 24 грудня 2026 року</p>
+      <p class="lead">Цей сайт веде Віктор Єфремов, Мадейра, Португалія. Він відповідає і за ваші дані. Написати йому можна через <a href="#pismo">форму внизу сторінки</a>.</p>
+      <ul class="short">
+        <li><span>Ім’я, телефон і пошта потрібні, лише щоб вам відповісти.</span></li>
+        <li><span>Дані ми не продаємо і рекламу на ці контакти не надсилаємо.</span></li>
+        <li><span>Попросіть, і ми покажемо, виправимо або видалимо те, що про вас зберігаємо.</span></li>
+      </ul>
+      <section>
+        <h2>Що ви повідомляєте самі</h2>
+        <table>
+          <thead><tr><th scope="col">Форма</th><th scope="col">Що в ній</th><th scope="col">Навіщо</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Авторський тур</th><td data-h="Що в ній">дата, скільки вас, чи потрібен кабріолет, ім’я, телефон, Telegram або WhatsApp</td><td data-h="Навіщо">узгодити з вами маршрут</td></tr>
+            <tr><th scope="row">«Зробимо за вас»</th><td data-h="Що в ній">що потрібно, ім’я, телефон, спосіб зв’язку, ваш коментар</td><td data-h="Навіщо">обговорити й підібрати подорож</td></tr>
+            <tr><th scope="row">Лист</th><td data-h="Що в ній">ім’я, пошта, текст</td><td data-h="Навіщо">відповісти вам</td></tr>
+          </tbody>
+        </table>
+        <p>Разом із заявкою ми отримуємо мову сайту й адресу сторінки, з якої ви її надіслали.</p>
+        <p>Заповнювати форми необов’язково, але без телефону чи пошти ми не зможемо вам відповісти.</p>
+        <p class="law">Підстава за GDPR, європейським законом про захист даних: ви самі просите підготувати подорож (стаття 6(1)(b)) або відповісти на лист (стаття 6(1)(f)).</p>
+      </section>
+      <section>
+        <h2>Лічильник відвідувань</h2>
+        <p>Ми рахуємо, скільки людей заходить на сайт і що вони дивляться. Записуємо сторінку, час, звідки ви прийшли (наприклад, з TikTok), телефон у вас чи комп’ютер, мову сторінки й випадковий номер, який зберігається у вашому браузері. Імені, телефону та IP-адреси в цих записах немає.</p>
+        <div class="off"><button class="btn ghost" type="button" id="stat-off" data-on="Не рахувати мої відвідування" data-off="Знову рахувати">Не рахувати мої відвідування</button><span id="stat-msg" role="status" data-done="Готово. З цього браузера відвідування більше не записуються."></span></div>
+        <p class="law">Підстава: наш законний інтерес розуміти, що корисно читачам (стаття 6(1)(f) GDPR).</p>
+      </section>
+      <section>
+        <h2>Де зберігаються дані й хто їх бачить</h2>
+        <ul class="list">
+          <li>Заявки та листи надходять на пошту Віктора і в його закриту Google-таблицю. З поштою й таблицями йому допомагає ШІ-помічник Claude компанії Anthropic.</li>
+          <li>Якщо для подорожі потрібен партнер, наприклад гід, готель чи прокат авто, ми спершу обговоримо це з вами й передамо йому лише те, що потрібно для бронювання.</li>
+          <li>Сайт розміщено на GitHub Pages. GitHub записує IP-адреси відвідувачів заради безпеки.</li>
+          <li>Шрифти завантажуються із серверів Google, частина програм із Cloudflare, фото курортів із Wikimedia Commons, карта стежок з OpenStreetMap. Щоб надіслати файл, ці служби отримують вашу IP-адресу.</li>
+        </ul>
+        <p>Google, GitHub, Cloudflare та Anthropic працюють зі США, тому частина даних може оброблятися там. Як вони захищають дані, написано в їхніх політиках: <a href="https://policies.google.com/privacy" rel="noopener">Google</a>, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub</a>, <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare</a>, <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a>.</p>
+      </section>
+      <section>
+        <h2>Що зберігається у вашому браузері</h2>
+        <table>
+          <thead><tr><th scope="col">Запис</th><th scope="col">Для чого</th><th scope="col">Як довго</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>dn_vid</code></th><td data-h="Для чого">наш лічильник: випадковий номер, щоб не рахувати вас двічі</td><td data-h="Як довго">доки ви не очистите дані сайту</td></tr>
+            <tr><th scope="row"><code>dn_sid</code>, <code>dn_src</code></th><td data-h="Для чого">наш лічильник: номер візиту і звідки ви прийшли</td><td data-h="Як довго">доки відкрита вкладка</td></tr>
+            <tr><th scope="row"><code>dn_lang</code>, <code>dn_trip</code></th><td data-h="Для чого">мова сайту й позначки на сторінці «Подорож»</td><td data-h="Як довго">доки ви не очистите дані сайту</td></tr>
+            <tr><th scope="row"><code>_sp_id</code>, <code>_sp_ses</code>, <code>cascoon_booking</code> і записи <code>snowplow</code></th><td data-h="Для чого">пошук авіаквитків Aviasales: його робота і статистика</td><td data-h="Як довго">від пів години до 400 днів</td></tr>
+          </tbody>
+        </table>
+        <p>Пошук авіаквитків є на сторінках «Авіаквитки», «Тури світом» і «Подорож». Він належить Aviasales і Travelpayouts, і в них свої політики: <a href="https://www.aviasales.com/privacy" rel="noopener">Aviasales</a>, <a href="https://support.travelpayouts.com/hc/en-us/articles/360004121052-Privacy-Policy" rel="noopener">Travelpayouts</a>.</p>
+        <p>Видалити всі ці записи можна в налаштуваннях браузера, у розділі з даними сайтів і файлами cookie.</p>
+      </section>
+      <section>
+        <h2>Посилання на партнерів</h2>
+        <p>Тури, авто, трансфери, екскурсії та eSIM ви бронюєте на сайтах партнерів. Коли ви переходите за нашим посиланням, партнер запам’ятовує, що ви прийшли від нас, зазвичай за допомогою cookie. Якщо ви щось купите, ми отримаємо комісію, а ціна для вас не зміниться. На сайті партнера діє його політика.</p>
+      </section>
+      <section>
+        <h2>Скільки ми зберігаємо дані</h2>
+        <p>Заявки та листи зберігаємо не довше року після останнього спілкування з вами, записи лічильника не довше року. На ваше прохання видалимо раніше. Документи про оплату, якщо вони є, зберігаємо стільки, скільки вимагає закон.</p>
+      </section>
+      <section>
+        <h2>Ваші права</h2>
+        <p>Ви можете попросити показати дані, які в нас про вас є, надіслати їх копію, виправити їх, видалити або обмежити їх використання. Ви також можете заперечити проти обробки. Напишіть через форму нижче і вкажіть телефон або пошту із заявки, щоб ми її знайшли. Відповімо протягом місяця.</p>
+        <p>Якщо відповідь вас не влаштує, можна поскаржитися до португальської комісії із захисту даних (<a href="https://www.cnpd.pt/" rel="noopener">CNPD</a>) або до такого самого органу країни, де ви живете.</p>
+      </section>
+      <section id="pismo">
+        <h2>Написати Віктору</h2>
+        <form class="form" id="contact-form" novalidate>
+          <label class="field"><span>Ваше ім’я</span><input type="text" name="name" autocomplete="name" maxlength="60" required></label>
+          <label class="field"><span>Ваша пошта</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="120" required></label>
+          <label class="field"><span>Повідомлення</span><textarea name="note" rows="5" maxlength="2000" required></textarea></label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Надіслати</button>
+          <p class="note">Пошта потрібна, лише щоб вам відповісти.</p>
+          <p class="msg" role="alert"></p>
+        </form>
+      </section>
+    </div>
+    <footer>
+      <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Гарячі тури | Двоє на острові</a></p>
+      <p>Посилання на сайті партнерські: якщо ви щось купите, ми отримаємо невелику комісію, ціна для вас не змінюється.</p>
+    </footer>
+  </div>
+</main>
+<script src="../contact.js?v=1" defer></script>
+<script src="../stats.js?v=2" defer></script>
+</body>
+</html>

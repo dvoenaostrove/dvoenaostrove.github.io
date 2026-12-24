@@ -51,6 +51,7 @@ p{margin:0}
 .bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
 .bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
 .bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:480px){.bar .en{display:none}}
 @media (max-width:900px){.bar nav{display:none}}
 
 .rail{position:fixed;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:0;border-right:1px solid var(--line);transition:opacity .4s;padding:10px 0 10px 34px;background:linear-gradient(90deg,rgba(4,18,26,0),rgba(4,18,26,.62) 55%);border-radius:0 2px 2px 0}
@@ -202,6 +203,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;background:linear-gradie
     <a href="poezdka.html">Подорож</a>
   </nav>
   <a class="lang" href="../avia.html">РУС</a>
+  <a class="lang en" href="../en/" hreflang="en" lang="en" title="About the project in English">EN</a>
   <a class="btn tg" href="https://t.me/goryashie_dvoenaostrove">Telegram</a>
 </header>
 
@@ -241,6 +243,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;background:linear-gradie
 
     <footer>
       <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Гарячі тури | Двоє на острові</a></p>
+      <p><a href="privacy.html">Політика конфіденційності</a> · <a href="../en/" hreflang="en" lang="en">About the project in English</a></p>
       <p>Посилання на сайті партнерські: якщо ви щось купите, ми отримаємо невелику комісію, ціна для вас не змінюється.</p>
       <p>Реклама. Discover Car Hire Ltd., ІПН LV40103690968; GetYourGuide Deutschland GmbH, ІПН DE276456081; IT Travel LP, ІПН SL024264; Airgsm Pte Ltd, ІПН 201836421Z.</p>
       <p>Знімки Землі: NASA Earth Observatory (Blue Marble, Black Marble).</p>
@@ -249,7 +252,7 @@ body::after{content:"";position:fixed;inset:0;z-index:0;background:linear-gradie
 </main>
 
 <script>window.LANG="uk";window.BASE="../";</script>
-<script src="../stats.js?v=1" defer></script>
-<script src="../help.js?v=1" defer></script>
+<script src="../stats.js?v=2" defer></script>
+<script src="../help.js?v=1p" defer></script>
 </body>
 </html>
