@@ -3,134 +3,420 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Двоє на острові — гарячі тури і все для подорожі</title>
-<meta name="description" content="Гарячі тури з Німеччини, Англії, Польщі, Португалії, Канади та США, авіаквитки, готелі, авто, трансфер і екскурсії — все в одному місці.">
-<link rel="alternate" hreflang="ru" href="https://dvoenaostrove.com/">
-<link rel="alternate" hreflang="uk" href="https://dvoenaostrove.com/ua/">
+<title>Двоє на острові — Мадейра від тих, хто тут живе</title>
+<meta name="description" content="Живемо на Мадейрі: гарячі тури на острів, авторський тур, гід стежками та пляжами, авто, трансфер і екскурсії.">
+<link rel="alternate" hreflang="ru" href="../">
+<link rel="alternate" hreflang="uk" href="./">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Prata&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061a26);--ink:light-dark(#0c2230,#e8f3f7);--sea:#0a6e8f;--deep:light-dark(#073f56,#04293a);--coral:#ff5a4e;--card:light-dark(#eef7fa,#0d2b3a);--mute:light-dark(#4a6370,#9db6c1);--line:light-dark(#d6e7ee,#1b4053)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:680px;margin:0 auto;padding:0 18px}
-h1{font-size:36px;line-height:1.05;margin:0 0 8px;font-weight:800}
-h2{font-size:25px;line-height:1.15;margin:0 0 6px;font-weight:800}
-h3{margin:0 0 6px;font-size:19px;line-height:1.25}
-.sub{color:var(--mute);margin:0 0 16px}
-.bar{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
-.bar .wrap{display:flex;align-items:center;gap:6px;min-height:52px}
-.bar .logo{font-weight:800;text-decoration:none;margin-right:auto;white-space:nowrap}
-.bar nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.bar nav a{text-decoration:none;font-size:14px;padding:8px 8px;border-radius:8px;white-space:nowrap}
-.bar nav a:hover{background:rgba(255,255,255,.12)}
-.bar .lang{font-size:13px;font-weight:700;border:1.5px solid #5fd0e8;border-radius:8px;padding:5px 8px;text-decoration:none;margin-left:4px}
-.top{background:var(--sea);color:#fff;padding:22px 0 26px}
-.top a.back{display:inline-block;margin-bottom:12px;text-decoration:none;opacity:.9;font-size:15px}
-.top p{margin:0;opacity:.92;font-size:17px}
-.btn-main{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--coral);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:0 16px;text-align:center;border:0;cursor:pointer;width:100%;font-family:inherit}
-.btn-alt{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none;padding:0 16px;text-align:center;margin-top:10px}
-.sec{padding:28px 0 6px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.btn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:84px;padding:14px 16px;border-radius:16px;background:var(--card);text-decoration:none;border:2px solid transparent}
-.btn:hover{border-color:var(--sea)}
-.btn b{font-size:18px;line-height:1.2}
-.btn span{font-size:14px;color:var(--mute)}
-.btn.wide{grid-column:1/-1;background:var(--deep);color:#fff}
-.btn.wide span{color:#cfe6ee}
-.tour{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
-.tour .dest{font-size:14px;color:var(--sea);font-weight:700}
-.tour ul{list-style:none;margin:0 0 12px;padding:0;font-size:15px;color:var(--mute)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.price{font-size:26px;font-weight:800}
-.per{display:block;font-size:13px;color:var(--mute);font-weight:400}
-a.go{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--sea);color:#fff;font-weight:700;text-decoration:none}
-.seen{margin:10px 0 0;font-size:12px;color:var(--mute)}
-.empty{color:var(--mute)}
-.note{font-size:13px;color:var(--mute);margin:0 0 18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;flex-direction:column;padding:10px 14px;border-radius:14px;background:var(--card);text-decoration:none;border:2px solid transparent}
-.chip:hover{border-color:var(--sea)}
-.chip b{font-size:16px}.chip span{font-size:13px;color:var(--mute)}
-.ask{margin:30px 0 0;background:var(--deep);color:#fff;padding:28px 0}
-.ask h2{color:#fff}.ask p{margin:0 0 16px;color:#cfe6ee}
-.stack{display:grid;gap:12px}
-.ghost{display:flex;flex-direction:column;justify-content:center;min-height:62px;padding:10px 16px;border-radius:14px;border:2px solid #5fd0e8;color:#fff;text-decoration:none;font-weight:700}
-.ghost span{font-weight:400;font-size:14px;color:#cfe6ee}
-.banner{display:block;background:linear-gradient(135deg,#0f5a3c,#0a6e8f);color:#fff;border-radius:18px;padding:20px;text-decoration:none}
-.banner h3{font-size:22px}.banner p{margin:0 0 12px;color:#dff2f7}
-.banner span{display:inline-block;background:#fff;color:#073f56;font-weight:700;border-radius:10px;padding:10px 14px}
-.widget{background:#fff;border-radius:16px;padding:6px;color:#262626}
-.q{margin:0 0 22px}.q h3{margin-bottom:10px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.opt[aria-pressed=true]{border-color:var(--sea);background:var(--sea);color:#fff}
-.step{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
-.step input{width:24px;height:24px;margin-top:2px;flex:none;accent-color:var(--sea)}
-.step.done{opacity:.6}
-.step p{margin:2px 0 8px;color:var(--mute);font-size:15px}
-.step a.go{min-height:42px;font-size:15px}
-.info{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
-.info p{margin:4px 0 0;color:var(--mute);font-size:15px}
-.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:2px;background:var(--line)}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);color:var(--ink);width:100%;max-width:680px;border-radius:20px 20px 0 0;padding:20px 18px 26px;max-height:85vh;overflow:auto}
-.sheet .x{float:right;background:none;border:0;font-size:26px;line-height:1;color:var(--mute);cursor:pointer;padding:4px 8px}
-.foot{padding:22px 0 34px;font-size:13px;color:var(--mute)}.foot p{margin:0 0 6px}
-@media (max-width:520px){.bar .logo{font-size:0}.bar .logo::before{content:"🏝";font-size:24px}.bar nav a{padding:8px 6px}}
-a:focus-visible,button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+/* Один мир: ночной Атлантик. Остров на весь экран позади, текст слева (на телефоне внизу), справа шкала дня. */
+:root{
+  color-scheme:dark;
+  --deep:#06161f;            /* ночной океан: фон и подложки */
+  --ink:#f3ecdf;             /* тёплый белый: текст */
+  --soft:#c4c6c2;            /* приглушённый текст */
+  --sun:#ffb65c;             /* солнце: единственный акцент */
+  --sea:#5fd0e8;             /* фирменный бирюзовый: фокус и ссылки */
+  --line:rgba(243,236,223,.2);
+  --display:"Prata","Times New Roman",Georgia,serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--deep) linear-gradient(#0b2a3a,#06161f 70%) fixed;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.2vw,88px);line-height:1.05}
+h2{font-size:clamp(30px,4.1vw,58px);line-height:1.1}
+h3{font-size:24px;line-height:1.2}
+p{margin:0}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--sun);color:#20140a;font-weight:600;text-decoration:none;text-align:center}
+.btn:hover{background:#ffc87f}
+.btn.ghost{background:rgba(6,22,31,.45);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(6,22,31,.7)}
 </style>
-<script>window.LANG="uk";window.BASE="../";</script>
 </head>
 <body>
-<header class="bar"><div class="wrap">
-<a class="logo" href="./">Двоє на острові</a>
-<nav>
-<a href="./#from">Тури</a>
-<a href="podbor.html">Підбір</a>
-<a href="madeira.html">Мадейра</a>
-<a href="poezdka.html">Подорож</a>
-</nav>
-<a class="lang" href="../" data-setlang="ru">РУС</a>
-</div></header>
-<section style="background:var(--sea);color:#fff;overflow:hidden">
-<svg viewBox="0 0 640 260" role="img" aria-label="Скелястий острів в океані" style="display:block;width:100%;height:auto">
-<rect width="640" height="260" fill="#0a6e8f"/><circle cx="470" cy="100" r="50" fill="#ffd34d"/>
-<path d="M0 150 L70 105 L130 118 L200 60 L260 82 L320 34 L380 78 L430 70 L500 112 L560 100 L640 140 L640 260 L0 260Z" fill="#0f5a3c"/>
-<path d="M0 168 L90 132 L170 145 L250 105 L330 132 L400 114 L480 145 L560 132 L640 162 L640 260 L0 260Z" fill="#1d7a4c"/>
-<rect y="190" width="640" height="70" fill="#064d66"/>
-<path d="M0 206 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5fd0e8" stroke-width="3" opacity=".7"/>
-<path d="M0 230 q40 -10 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#5fd0e8" stroke-width="3" opacity=".45"/>
-<path d="M300 210 l40 0 l-6 12 l-28 0z" fill="#fff"/><path d="M318 210 l0 -34 l16 30z" fill="#fff"/>
-</svg>
-<div class="wrap" style="padding:4px 18px 26px">
-<h1>Двоє на острові</h1>
-<p style="margin:0 0 18px;font-size:17px;opacity:.92">Живемо на Мадейрі й щодня шукаємо вигідні тури. Тут усе для подорожі в одному місці: тури, квитки, готелі, авто, трансфер і екскурсії.</p>
-<a class="btn-main" href="podbor.html">Підібрати відпочинок за 1 хвилину</a>
-<a class="btn-alt" href="https://t.me/goryashie_dvoenaostrove">Гарячі тури щодня — у Telegram</a>
-</div></section>
-<section class="sec wrap"><h2>Свіжі гарячі тури</h2><p class="sub">Нові знахідки щодня.</p>
-<div id="latest"><p class="empty">Завантажуємо свіжі тури…</p></div></section>
-<section class="sec wrap" id="cheap-sec"><h2>Куди найдешевше</h2><p class="sub">Найнижча ціна за кожним напрямком серед свіжих турів.</p>
-<div id="cheap" class="chips"></div></section>
-<section class="sec wrap" id="from"><h2>Звідки летите?</h2><p class="sub">Оберіть країну — покажемо найкращі тури тижня з найближчих до вас міст.</p><div class="grid">
-<a class="btn" href="de.html"><b>Німеччина</b><span>Франкфурт, Мюнхен, Берлін, Дюссельдорф</span></a><a class="btn" href="uk.html"><b>Англія</b><span>Лондон, Манчестер, Бірмінгем, Брістоль</span></a><a class="btn" href="pl.html"><b>Польща</b><span>Варшава, Катовіце, Краків, Гданськ</span></a><a class="btn" href="pt.html"><b>Португалія</b><span>Лісабон, Порту</span></a><a class="btn" href="ca.html"><b>Канада</b><span>Торонто, Монреаль</span></a><a class="btn" href="us.html"><b>США</b><span>Нью-Йорк, Бостон, Маямі</span></a><a class="btn wide" href="https://aviasales.tpx.li/5Q9Lb6QA?erid=2VtzqwBRJVE" rel="sponsored noopener"><b>Інша країна</b><span>Авіаквитки з будь-якого міста світу</span></a></div></section>
-<section class="sec wrap" id="search"><h2>Авіаквитки та готелі</h2><p class="sub">Шукайте просто тут: ціни ті самі, що на сайті Aviasales.</p>
-<div class="widget"><script async src="https://tpemb.com/content?currency=eur&trs=622493&shmarker=824533&show_hotels=true&powered_by=true&locale=uk&searchUrl=www.aviasales.com%2Fsearch&primary_override=%2332a8dd&color_button=%2332a8dd&color_icons=%2332a8dd&dark=%23262626&light=%23FFFFFF&secondary=%23FFFFFF&special=%23C4C4C4&color_focused=%2332a8dd&border_radius=0&plain=false&promo_id=7879&campaign_id=100" charset="utf-8"></script></div></section>
-<section class="sec wrap"><a class="banner" href="madeira.html"><h3>Мадейра в кишені</h3><p>Бронь і оплата стежок, ліцензія на риболовлю, пляжі, погода, авто й екскурсії — від тих, хто живе на острові.</p><span>Відкрити гід по Мадейрі →</span></a></section>
-<section class="sec wrap"><h2>Вже їдете?</h2><p class="sub">Те, чим користуємося самі.</p><div class="grid">
-<a class="btn" href="https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe" rel="sponsored noopener"><b>Авто</b><span>Оренда без переплат</span></a><a class="btn" href="https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL" rel="sponsored noopener"><b>Трансфер</b><span>Таксі з аеропорту заздалегідь</span></a><a class="btn" href="https://www.viator.com/Madeira/d5392-ttd?pid=P00337599&amp;mcid=42383&amp;medium=link&amp;campaign=site" rel="sponsored noopener"><b>Екскурсії</b><span>Яхти, дельфіни, левади</span></a><a class="btn" href="https://getyourguide.tpx.li/QVJkOwy2?erid=2VtzqvVPdsv" rel="sponsored noopener"><b>Ще екскурсії</b><span>GetYourGuide</span></a><a class="btn wide" href="https://airalo.tpx.li/3yz2uCuh?erid=2VtzqvpfUYQ" rel="sponsored noopener"><b>Інтернет</b><span>eSIM для подорожі</span></a></div><p style="margin:14px 0 0"><a class="btn-main" style="background:var(--sea)" href="poezdka.html">Зібрати всю подорож крок за кроком</a></p></section>
-<section class="ask"><div class="wrap"><h2>Не знайшли свій тур?</h2>
-<p>Напишіть у коментарях у каналі, звідки летите, коли, скільки вас і який бюджет — підберемо й опублікуємо.</p><a class="btn-main" href="https://t.me/goryashie_dvoenaostrove">Написати в Telegram</a></div></section>
-<script>document.addEventListener("DOMContentLoaded",function(){DN.latest(document.getElementById("latest"),4);DN.cheapest(document.getElementById("cheap"));});</script>
 
-<footer class="foot wrap">
-<p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Гарячі тури | Двоє на острові</a></p>
-<p>Посилання на сайті партнерські: якщо ви щось купите, ми отримаємо невелику комісію, ціна для вас не змінюється.</p>
-<p>Реклама. Discover Car Hire Ltd., ІПН LV40103690968; GetYourGuide Deutschland GmbH, ІПН DE276456081; IT Travel LP, ІПН SL024264; Airgsm Pte Ltd, ІПН 201836421Z.</p>
-</footer>
-<script src="../app.js"></script>
+<style>
+#scene{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;opacity:0;transition:opacity 1.4s ease}
+.scene-on #scene{opacity:1}
+#veil{position:fixed;inset:0;z-index:1;background:var(--deep);opacity:0;pointer-events:none}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:62px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(rgba(6,22,31,.7),rgba(6,22,31,0));transition:background .4s}
+.landed .bar{background:rgba(6,22,31,.88)}
+.logo{font:400 20px/1 var(--display);text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
+.bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
+.bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+.bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:820px){.bar nav{display:none}}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil"></div>
+<header class="bar">
+  <a class="logo" href="">Двоє на острові</a>
+  <nav aria-label="Розділи">
+    <a href="#tours">Тури</a>
+    <a href="mir.html">Світом</a>
+    <a href="avia.html">Авіаквитки</a>
+    <a href="madeira.html">Мадейра</a>
+    <a href="poezdka.html">Подорож</a>
+  </nav>
+  <a class="lang" href="../">РУС</a>
+  <a class="btn tg" href="https://t.me/goryashie_dvoenaostrove">Telegram</a>
+</header>
+
+<style>
+.rail{position:fixed;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);transition:opacity .4s}
+.rail button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:8px 16px 8px 10px;color:var(--soft);position:relative;text-shadow:0 1px 10px rgba(6,22,31,.9)}
+.rail button b{font:500 12.5px/1.3 var(--mono);letter-spacing:.06em}
+.rail button span{font-size:13px;line-height:1.3;opacity:.85}
+.rail button::after{content:"";position:absolute;right:-1px;top:50%;width:7px;height:1px;background:var(--soft)}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-current="true"]{color:var(--ink)}
+.rail button[aria-current="true"] b{color:var(--sun)}
+.rail button[aria-current="true"]::after{width:14px;height:2px;background:var(--sun)}
+.rail button:focus-visible{outline:2px solid var(--sea);outline-offset:-2px;border-radius:6px}
+.hud{display:none;position:fixed;left:16px;top:70px;z-index:20;padding:7px 11px;border-radius:8px;background:rgba(6,22,31,.6);border:1px solid var(--line);color:var(--ink);transition:opacity .4s}
+.landed .rail,.landed .hud{opacity:0;pointer-events:none}
+@media (max-width:1020px){.rail{display:none}.hud{display:block}}
+</style>
+<nav class="rail" aria-label="Один день на острові">
+  <button type="button"><b>06:40</b><span>Перед світанком</span></button>
+  <button type="button"><b>07:50</b><span>Піку-ду-Арейру</span></button>
+  <button type="button"><b>11:30</b><span>Сан-Лоренсу</span></button>
+  <button type="button"><b>15:00</b><span>Фанал</span></button>
+  <button type="button"><b>18:40</b><span>Порту-Моніш</span></button>
+  <button type="button"><b>21:30</b><span>Фуншал</span></button>
+</nav>
+<p id="hud" class="hud mono">06:40 · перед світанком</p>
+
+<style>
+.stop{position:relative;z-index:2;min-height:140vh;display:flex;align-items:center;padding:90px clamp(18px,6vw,96px)}
+.stop .inner{position:relative;isolation:isolate;max-width:33rem;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.stop .inner::before{content:"";position:absolute;inset:-70px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(6,22,31,.66),rgba(6,22,31,0));pointer-events:none}
+.stop p.text{color:var(--ink);font-size:18px;max-width:30rem;text-shadow:0 1px 14px rgba(6,22,31,.8)}
+.stop h1,.stop h2{text-shadow:0 2px 30px rgba(6,22,31,.55)}
+.log{display:flex;flex-wrap:wrap;gap:0 10px;color:var(--soft)}
+.log span:first-child{color:var(--sun)}
+.log span+span::before{content:"·";margin-right:10px;color:var(--soft)}
+.more{font-weight:600;text-decoration:none;border-bottom:1px solid var(--sun);padding-bottom:3px}
+.more::after{content:" →";color:var(--sun)}
+.more:hover{color:var(--sun)}
+.hero{min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:clamp(56px,10vh,110px)}
+.hero .inner{max-width:40rem;gap:22px}
+.hero p.text{font-size:19px;max-width:33rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+/* развилка на первом экране: вниз про Мадейру, кнопка для остального мира */
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.path{display:flex;flex-direction:column;gap:5px;padding:16px 18px 17px;border-radius:12px;text-decoration:none;background:var(--sun);color:#20140a}
+.path:hover{background:#ffc87f}
+.path .mono{font-size:11.5px;opacity:.78}
+.path b{font:400 25px/1.15 var(--display)}
+.path b i{font-style:normal}
+.path .t{font-size:14.5px;line-height:1.38}
+.path.alt{background:rgba(6,22,31,.6);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.path.alt:hover{background:rgba(6,22,31,.8);border-color:var(--ink)}
+.path.alt .mono{color:var(--sun);opacity:1}
+.path.alt b i{color:var(--sun)}
+.path .arr{display:inline-block;animation:nudge 1.7s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+.cue{display:flex;align-items:center;gap:12px;color:var(--soft);margin-top:10px}
+.cue::before{content:"";width:1px;height:34px;background:linear-gradient(var(--sun),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.js .rise>*{opacity:.28;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rise.in>*{opacity:1;transform:none}
+.rise>:nth-child(2){--i:1}.rise>:nth-child(3){--i:2}.rise>:nth-child(4){--i:3}.rise>:nth-child(5){--i:4}.rise>:nth-child(6){--i:5}
+@media (max-width:760px){
+  .stop{align-items:flex-end;min-height:135vh;padding-bottom:27vh}
+  .hero{min-height:100svh;padding-bottom:40px}
+  .stop .inner::before{inset:-90px -24px -80px;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.74) 38%,rgba(6,22,31,.74) 75%,rgba(6,22,31,0))}
+  .stop p.text,.hero p.text{font-size:17px}
+  .cta .btn{width:100%}
+  .fork{grid-template-columns:1fr;gap:10px}
+  .path{padding:13px 16px 14px}
+  .path b{font-size:22px}
+}
+</style>
+<section id="top" class="stop hero" data-log="06:40 · перед світанком">
+  <div class="inner rise">
+    <p class="mono log"><span>Мадейра</span><span>32°45′ пн. ш.</span><span>16°57′ зх. д.</span></p>
+    <h1>Острів, на якому ми живемо</h1>
+    <p class="text">Живемо на Мадейрі й щодня шукаємо вигідні тури. Тут усе для подорожі на острів: тури, готелі, авто, трансфер і екскурсії.</p>
+    <div class="fork">
+      <a class="path" id="godown" href="#arieiro">
+        <span class="mono">Хочете на Мадейру?</span>
+        <b>Гортайте вниз <i class="arr" aria-hidden="true">↓</i></b>
+        <span class="t">Далі все про острів: тури, стежки, авто й екскурсії.</span>
+      </a>
+      <a class="path alt" href="mir.html">
+        <span class="mono">Хочете в інше місце?</span>
+        <b>Гарячі тури світом <i aria-hidden="true">→</i></b>
+        <span class="t">Єгипет, Канари, Туреччина, Таїланд та інші напрямки.</span>
+      </a>
+    </div>
+    <a class="more" href="avia.html">Потрібні лише авіаквитки? Пошук по всьому світу</a>
+    <a class="more" href="https://t.me/goryashie_dvoenaostrove">Нові тури щодня в Telegram</a>
+  </div>
+</section>
+
+<section id="arieiro" class="stop" data-log="07:50 · Піку-ду-Арейру · 1818 м">
+  <div class="inner rise">
+    <p class="mono log"><span>07:50</span><span>Піку-ду-Арейру</span><span>1818 м</span></p>
+    <h2>Світанок вище хмар</h2>
+    <p class="text">Сюди приїжджають затемна. Сонце встає з океану, а хмари лежать унизу, як друга вода. Звідси починається стежка на Піку-Руйву, найвищу точку острова.</p>
+    <a class="more" href="madeira.html">Стежки та бронювання онлайн</a>
+  </div>
+</section>
+
+<section id="lourenco" class="stop" data-log="11:30 · Понта-де-Сан-Лоренсу">
+  <div class="inner rise">
+    <p class="mono log"><span>11:30</span><span>Понта-де-Сан-Лоренсу</span><span>східний мис</span></p>
+    <h2>Край острова</h2>
+    <p class="text">Вузький мис без жодного дерева: руді скелі й океан з обох боків. Стежка йде близько 3 км в один бік, тіні немає, воду беріть із собою.</p>
+    <a class="more" href="https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe">Авто без переплат</a>
+  </div>
+</section>
+
+<section id="fanal" class="stop" data-log="15:00 · Фанал · 1150 м">
+  <div class="inner rise">
+    <p class="mono log"><span>15:00</span><span>Фанал</span><span>1150 м</span></p>
+    <h2>Лавровий ліс у тумані</h2>
+    <p class="text">На півночі хмари чіпляються за плато. Вікові лаври Фаналу майже щодня стоять у тумані, між ними пасуться корови. Лавровий ліс Мадейри входить до списку ЮНЕСКО.</p>
+    <a class="more" href="madeira.html">Гід по Мадейрі</a>
+  </div>
+</section>
+
+<section id="moniz" class="stop" data-log="18:40 · Порту-Моніш">
+  <div class="inner rise">
+    <p class="mono log"><span>18:40</span><span>Порту-Моніш</span><span>північний захід</span></p>
+    <h2>Захід сонця в лавових басейнах</h2>
+    <p class="text">Океан сам наповнює басейни в застиглій лаві. Вода в них спокійна, навіть коли за камінням б’є хвиля. До заходу сонця люди розходяться, і це найкращий час.</p>
+    <a class="more" href="madeira.html">Пляжі та басейни біля океану</a>
+  </div>
+</section>
+
+<section id="funchal" class="stop" data-log="21:30 · Фуншал">
+  <div class="inner rise">
+    <p class="mono log"><span>21:30</span><span>Фуншал</span><span>південний берег</span></p>
+    <h2>Увечері місто піднімається схилами</h2>
+    <p class="text">Фуншал стоїть амфітеатром над бухтою. Коли темніє, вогні йдуть угору майже до хмар. Залишається тільки прилетіти.</p>
+    <a class="more" href="#tours">Дивитися свіжі тури</a>
+  </div>
+</section>
+
+<style>
+.land{position:relative;z-index:2;padding:18vh 0 0;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.8) 16rem)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+.block{padding:0 0 clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:26px}
+.head{display:flex;flex-direction:column;gap:12px;max-width:42rem}
+.head .mono{color:var(--sun)}
+.head p:last-child{color:var(--soft)}
+.tours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tour{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(243,236,223,.05)}
+.tour .mono{color:var(--soft)}
+.tour .where{color:var(--soft);font-size:15px}
+.tour .foot{margin-top:auto;padding-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price{font:400 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.price small{display:block;font:400 13px/1.4 var(--body);color:var(--soft);margin-top:6px}
+.tour .btn{min-height:46px;padding:0 18px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.chip:hover{border-color:var(--sun)}
+.chip b{font-weight:600}
+.chip span{font-size:14px;color:var(--soft)}
+.pocket{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.pocket ul{list-style:none;margin:0;padding:0}
+.pocket li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.pocket li span{color:var(--soft);font-size:15px;text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:12px;background:rgba(243,236,223,.07);text-decoration:none;border:1px solid transparent}
+.tile:hover{border-color:var(--sun)}
+.tile b{font:400 21px/1.2 var(--display)}
+.tile span{font-size:14.5px;color:var(--soft)}
+.ask{align-items:flex-start;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--ink)}
+@media (max-width:900px){.tours{grid-template-columns:1fr}.pocket{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="tours" class="land">
+  <div class="wrap">
+    <section class="block">
+      <div class="head rise">
+        <p class="mono">Свіжі гарячі тури</p>
+        <h2>Залишається тільки прилетіти</h2>
+        <p>Нові знахідки з’являються щодня. Ось свіжі тури на Мадейру: переліт і готель.</p>
+      </div>
+      <div class="tours" id="mad-tours">
+        <article class="tour">
+          <p class="mono">З Франкфурта · 10–17 січня</p>
+          <h3>Hotel Imperatriz 3*</h3>
+          <p class="where">Мадейра, Фуншал · без харчування</p>
+          <div class="foot"><p class="price">518 €<small>з людини</small></p>
+          <a class="btn" href="https://www.awin1.com/cread.php?awinmid=10102&amp;awinaffid=3189998&amp;clickref=site&amp;ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FImperatriz%2F14720%2Foffer%2F%3FstartDate%3D2027-01-10%26endDate%3D2027-01-17%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DFRA">Дивитися тур</a></div>
+        </article>
+        <article class="tour">
+          <p class="mono">З Ганновера · 10–17 січня</p>
+          <h3>Hotel Orquídea 3*</h3>
+          <p class="where">Мадейра, Фуншал · сніданки</p>
+          <div class="foot"><p class="price">530 €<small>з людини</small></p>
+          <a class="btn" href="https://www.awin1.com/cread.php?awinmid=10102&amp;awinaffid=3189998&amp;clickref=site&amp;ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FHotel-Orquidea%2F28479%2Foffer%2F%3FstartDate%3D2027-01-10%26endDate%3D2027-01-17%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DHAJ">Дивитися тур</a></div>
+        </article>
+        <article class="tour">
+          <p class="mono">З Катовіце · 9–17 січня</p>
+          <h3>Calamar 3*</h3>
+          <p class="where">Мадейра, Сан-Вісенте · сніданки</p>
+          <div class="foot"><p class="price">1829 zł<small>з людини</small></p>
+          <a class="btn" href="https://www.wakacje.pl/oferty/portugalia/madera/sao-vicente/calamar-729122.html?od-2027-01-09,7-dni,BB,z-katowic">Дивитися тур</a></div>
+        </article>
+      </div>
+      <a class="more" href="mir.html?to=madeira#all">Усі тури на Мадейру</a>
+      <a class="more" href="https://t.me/goryashie_dvoenaostrove">Усі тури щодня в Telegram</a>
+    </section>
+
+    <section class="block ask" id="help">
+      <div class="head">
+        <p class="mono">Зробимо за вас</p>
+        <h2>Не хочете розбиратися самі?</h2>
+        <p>Оренда авто, страховки, квитки, готелі, екскурсії: зробимо це за вас.</p>
+      </div>
+      <a class="btn" href="#help" data-help>Довірити нам</a>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <p class="mono">Не на Мадейру?</p>
+        <h2>Гарячі тури світом</h2>
+        <p>Єгипет, Канари, Мальта та інші напрямки з Німеччини, Польщі, Англії та Португалії зібрані на окремій сторінці.</p>
+      </div>
+      <p><a class="btn ghost" href="mir.html">Дивитися тури світом</a></p>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <p class="mono">Авторський тур</p>
+        <h2>Покажемо острів самі</h2>
+        <p>Цілий день Мадейрою з нами: удвох або компанією до 8 людей.</p>
+      </div>
+      <div id="ourtour"></div>
+    </section>
+
+    <section class="block pocket">
+      <div class="head">
+        <p class="mono">Від тих, хто живе на острові</p>
+        <h2>Мадейра в кишені</h2>
+        <p>Усе, що потрібно на місці, зібрано на одній сторінці. Відкривайте з телефона просто на стежці.</p>
+        <p><a class="btn" href="madeira.html">Відкрити гід по Мадейрі</a></p>
+      </div>
+      <ul>
+        <li><b>Стежки та левади</b><span>бронювання й оплата онлайн</span></li>
+        <li><b>Риболовля</b><span>як отримати ліцензію</span></li>
+        <li><b>Пляжі та басейни</b><span>де купатися в океані</span></li>
+        <li><b>Погода</b><span>на півдні й на півночі вона різна</span></li>
+        <li><b>Авто й екскурсії</b><span>чим користуємося самі</span></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <h2>Вже їдете?</h2>
+        <p>Те, чим користуємося самі.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe"><b>Авто</b><span>Оренда без переплат</span></a>
+        <a class="tile" href="https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL"><b>Трансфер</b><span>Таксі з аеропорту заздалегідь</span></a>
+        <a class="tile" href="https://www.viator.com/Madeira/d5392-ttd?pid=P00337599&amp;mcid=42383&amp;medium=link&amp;campaign=site"><b>Екскурсії</b><span>Яхти, дельфіни, левади</span></a>
+        <a class="tile" href="https://airalo.tpx.li/3yz2uCuh?erid=2VtzqvpfUYQ"><b>Інтернет</b><span>eSIM для подорожі</span></a>
+      </div>
+      <a class="more" href="poezdka.html">Зібрати всю подорож крок за кроком</a>
+    </section>
+
+    <section class="block ask">
+      <div class="head">
+        <h2>Не знайшли свій тур?</h2>
+        <p>Напишіть у коментарях у каналі, звідки летите, коли, скільки вас і який бюджет. Підберемо й опублікуємо.</p>
+      </div>
+      <a class="btn" href="https://t.me/goryashie_dvoenaostrove">Написати в Telegram</a>
+    </section>
+
+    <footer>
+      <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Гарячі тури | Двоє на острові</a></p>
+      <p>Посилання на сайті партнерські: якщо ви щось купите, ми отримаємо невелику комісію, ціна для вас не змінюється.</p>
+      <p>Реклама. Discover Car Hire Ltd., ІПН LV40103690968; GetYourGuide Deutschland GmbH, ІПН DE276456081; IT Travel LP, ІПН SL024264; Airgsm Pte Ltd, ІПН 201836421Z.</p>
+      <p>Рельєф: відкриті дані висот Terrain Tiles (SRTM, EU-DEM). Знімок острова: Sentinel-2 cloudless, EOX IT Services GmbH (містить змінені дані Copernicus Sentinel 2016).</p>
+    </footer>
+  </div>
+</main>
+
+<script>window.LANG="uk";window.BASE="../";</script>
+<script>
+/* карточка «Гортайте вниз» плавно везёт к первой остановке на острове */
+(function () {
+  var a = document.getElementById("godown"), s = document.getElementById("arieiro"); if (!a || !s) return;
+  a.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    var r = s.getBoundingClientRect(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: calm ? "auto" : "smooth" });
+  });
+})();
+</script>
+<script>
+/* свежие туры на Мадейру из папки tours (те же файлы, что читает остальной сайт) */
+(function () {
+  var box = document.getElementById("mad-tours"); if (!box || !window.fetch) return;
+  var UKW = [[/январ[ья]/g, "січня"], [/феврал[ья]/g, "лютого"], [/марта/g, "березня"], [/апрел[ья]/g, "квітня"], [/ма[яй]/g, "травня"], [/июн[ья]/g, "червня"],
+    [/июл[ья]/g, "липня"], [/августа/g, "серпня"], [/сентябр[ья]/g, "вересня"], [/октябр[ья]/g, "жовтня"], [/ноябр[ья]/g, "листопада"], [/декабр[ья]/g, "грудня"],
+    [/с человека/g, "з людини"], [/за двоих/g, "за двох"], [/[Зз]автраки/g, "сніданки"], [/[Бб]ез питания/g, "без харчування"], [/[Вв]сё включено/g, "все включено"],
+    [/[Пп]олупансион/g, "напівпансіон"], [/даты — на сайте/g, "дати — на сайті"], [/(^|\s)от\s/g, "$1від "], [/(^|\s)[сС]\s(?=\d)/g, "$1з "]];
+  function uk(s) { s = String(s || ""); UKW.forEach(function (w) { s = s.replace(w[0], w[1]); }); return s; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  fetch("https://api.github.com/repos/dvoenaostrove/dvoenaostrove.github.io/contents/tours", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (a) {
+      var names = a.map(function (x) { return x.name; }).filter(function (n) { return /^\d{4}-\d{2}-\d{2}.*\.json$/.test(n); }).sort().reverse().slice(0, 24);
+      return Promise.all(names.map(function (n) { return fetch("../tours/" + n, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }));
+    })
+    .then(function (files) {
+      var today = new Date().toISOString().slice(0, 10), seen = {}, out = [];
+      var yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+      files.forEach(function (fl) {
+        if (!fl || !fl.tours) return;
+        fl.tours.forEach(function (t) {
+          var until = t.until || t.start, key = (t.hotel || "") + "|" + (t.dep || "");
+          if (!/^https:\/\//.test(t.url || "") || (until && until < today) || seen[t.url] || seen[key] || !/Мадейр/.test(t.dest || "")) return;
+          seen[t.url] = seen[key] = 1; t._d = fl.date || ""; out.push(t);
+        });
+      });
+      /* подборка обновляется каждый день: свежие (сегодня и вчера) и сначала дешёвые */
+      var fresh = out.filter(function (t) { return t._d >= yd; });
+      if (fresh.length >= 3) out = fresh;
+      out.sort(function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); });
+      if (!out.length) return;
+      box.textContent = "";
+      out.slice(0, 6).forEach(function (t) {
+        var a = el("article", "tour");
+        a.appendChild(el("p", "mono", [(t.dep_uk || t.dep) ? "Виліт: " + (t.dep_uk || t.dep) : "", t.dates_uk || uk(t.dates)].filter(Boolean).join(" · ")));
+        a.appendChild(el("h3", null, t.hotel));
+        a.appendChild(el("p", "where", [t.dest_uk || t.dest, (t.food_uk || uk(t.food)).toLowerCase()].filter(Boolean).join(" · ")));
+        var f = el("div", "foot"), p = el("p", "price", uk(t.price)); p.appendChild(el("small", null, t.per_uk || uk(t.per)));
+        var go = el("a", "btn", "Дивитися тур"); go.href = t.url; go.rel = "sponsored noopener"; go.target = "_blank";
+        f.appendChild(p); f.appendChild(go); a.appendChild(f); box.appendChild(a);
+      });
+    }).catch(function () {});
+})();
+</script>
+<script src="../tour.js"></script>
+<script src="../help.js?v=1" defer></script>
+<script src="../stats.js?v=1" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../island.js?v=2"></script>
 </body>
 </html>
