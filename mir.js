@@ -1,0 +1,237 @@
+/* Двое на острове — страница «Горящие туры по миру»: загрузка туров, цены у курортов, фильтры.
+   Тексты и фото берутся из window.MIR (заданы на странице), туры из папки tours. */
+(function () {
+  'use strict';
+  var M = window.MIR; if (!M || !window.fetch) return;
+  var T = M.tx, UK = window.LANG === 'uk', BASE = window.BASE || '';
+  var REPO = 'dvoenaostrove/dvoenaostrove.github.io', DAYS = 21, PAGE = 12;
+
+  /* к какому направлению относится тур (по названию направления на русском) */
+  var REG = [
+    ['madeira', /Мадейр/],
+    ['canary', /Канар|Лансароте|Фуэртевентура|Тенерифе|Гран-Канария|Ла-Пальма|Ла-Гомера/],
+    ['mallorca', /Майорк|Менорк|Ибиц|Балеар/],
+    ['tunisia', /Тунис|Джерб|Хаммамет|Монастир|Махди/],
+    ['malta', /Мальт/],
+    ['turkey', /Турци|Анталь|Алани|Кемер|Белек|Сиде|Бодрум|Мармарис|Даламан/],
+    ['egypt', /Егип|Хургад|Шарм|Марса-Алам|Кусейр|Сахль|Дахаб|Макади|Сафага|Таба|Эль-Гуна/],
+    ['dominicana', /Доминикан|Пунта-Кана/],
+    ['mexico', /Мексик|Канкун|Ривьера-Майя/]
+  ];
+  var FROM = ['de', 'pl', 'uk', 'pt', 'ca', 'us', 'other'];
+  var BUDGET = [300, 500, 800];
+
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function fld(t, k) { return UK && t[k + '_uk'] ? t[k + '_uk'] : (t[k] || ''); }
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function plural(n, f) {                                   // f: [1 тур, 2 тура, 5 туров]
+    var a = n % 10, b = n % 100;
+    return n + ' ' + (a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2]);
+  }
+  function region(t) {
+    var d = t.dest || '';
+    for (var i = 0; i < REG.length; i++) if (REG[i][1].test(d)) return REG[i][0];
+    return 'x:' + d.split(',')[0].split('—')[0].replace(/ на выходные/, '').trim();
+  }
+  function regionName(id, t) {
+    if (T.reg[id]) return T.reg[id];
+    return t ? fld(t, 'dest').split(',')[0].split('—')[0].trim() : id.slice(2);
+  }
+
+  /* ---------- загрузка ---------- */
+  function names() {
+    var key = 'dn_tours_list', now = Date.now();
+    try {
+      var c = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (c && now - c.t < 6e5) return Promise.resolve(c.n);
+    } catch (e) {}
+    return fetch('https://api.github.com/repos/' + REPO + '/contents/tours', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (a) {
+        var d = new Date(); d.setDate(d.getDate() - DAYS); var min = iso(d);
+        var n = a.map(function (x) { return x.name; })
+          .filter(function (s) { return /^\d{4}-\d{2}-\d{2}.*\.json$/.test(s) && s.slice(0, 10) >= min; }).sort().reverse();
+        try { sessionStorage.setItem(key, JSON.stringify({ t: now, n: n })); } catch (e) {}
+        return n;
+      });
+  }
+  function load() {
+    return names().then(function (list) {
+      return Promise.all(list.map(function (n) {
+        return fetch(BASE + 'tours/' + n, { cache: 'no-cache' })
+          .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      })).then(function (files) {
+        var today = iso(new Date()), seen = {}, out = [];
+        files.forEach(function (fl, i) {
+          if (!fl || !fl.tours) return;
+          fl.tours.forEach(function (t) {
+            var until = t.until || t.start;
+            if (!/^https:\/\//.test(t.url || '') || (until && until < today) || seen[t.url]) return;
+            seen[t.url] = 1;
+            t._added = fl.date || list[i].slice(0, 10);
+            t._order = out.length;
+            t._reg = region(t);
+            out.push(t);
+          });
+        });
+        return out;
+      });
+    });
+  }
+
+  /* ---------- состояние фильтров (хранится в адресе страницы) ---------- */
+  var st = { to: 'all', from: 'all', max: 0, sort: 'price', shown: PAGE };
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('to')) st.to = q.get('to');
+    if (q.get('from')) st.from = q.get('from');
+    if (+q.get('max')) st.max = +q.get('max');
+  })();
+  function remember() {
+    if (!history.replaceState) return;
+    var q = new URLSearchParams(location.search);
+    ['to', 'from', 'max'].forEach(function (k) { q.delete(k); });
+    if (st.to !== 'all') q.set('to', st.to);
+    if (st.from !== 'all') q.set('from', st.from);
+    if (st.max) q.set('max', st.max);
+    var s = q.toString();
+    history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+  }
+
+  var all = [];
+  var box = document.getElementById('list'), fbox = document.getElementById('filters'),
+    info = document.getElementById('found'), moreBtn = document.getElementById('more');
+
+  function match(t, skip) {
+    if (skip !== 'to' && st.to !== 'all' && t._reg !== st.to) return false;
+    if (skip !== 'from' && st.from !== 'all' && (t.country || 'other') !== st.from) return false;
+    if (skip !== 'max' && st.max && !(t.eur && t.eur <= st.max)) return false;
+    return true;
+  }
+
+  /* ---------- карточка ---------- */
+  function card(t) {
+    var a = el('article', 'tour'), ph = el('div', 'ph'), src = M.photo[t._reg];
+    if (src && !/^https?:/.test(src)) src = BASE + src;
+    if (src) {
+      var im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = src;
+      im.onerror = function () { ph.classList.add('none'); im.remove(); };
+      ph.appendChild(im);
+    } else ph.classList.add('none');
+    ph.appendChild(el('span', 'mono', regionName(t._reg, t)));
+    a.appendChild(ph);
+    var b = el('div', 'body');
+    b.appendChild(el('p', 'mono', [t.dep ? T.dep + fld(t, 'dep') : '', fld(t, 'dates')].filter(Boolean).join(' · ')));
+    b.appendChild(el('h3', null, t.hotel));
+    b.appendChild(el('p', 'where', [fld(t, 'dest'), fld(t, 'food').toLowerCase()].filter(Boolean).join(' · ')));
+    var f = el('div', 'foot'), p = el('p', 'price', t.price);
+    var note = fld(t, 'per');
+    if (t.eur && !/€/.test(t.price || '')) note = '≈ ' + t.eur + ' € · ' + note;
+    p.appendChild(el('small', null, note));
+    var go = el('a', 'btn', T.look); go.href = t.url; go.rel = 'sponsored noopener'; go.target = '_blank';
+    f.appendChild(p); f.appendChild(go); b.appendChild(f);
+    if (t._added) b.appendChild(el('p', 'seen', T.priceOn + t._added.split('-').reverse().slice(0, 2).join('.') + T.changes));
+    a.appendChild(b);
+    return a;
+  }
+
+  /* ---------- кнопки-фильтры ---------- */
+  function group(title, key, opts) {
+    var g = el('div', 'fgroup');
+    g.appendChild(el('p', 'mono', title));
+    var row = el('div', 'chips');
+    opts.forEach(function (o) {
+      var b = el('button', 'chip'); b.type = 'button';
+      b.appendChild(el('b', null, o.label));
+      if (o.n != null) b.appendChild(el('span', null, String(o.n)));
+      b.setAttribute('aria-pressed', String(st[key] === o.v));
+      if (o.n === 0 && st[key] !== o.v) b.disabled = true;
+      b.addEventListener('click', function () { st[key] = o.v; st.shown = PAGE; remember(); render(); });
+      row.appendChild(b);
+    });
+    g.appendChild(row);
+    return g;
+  }
+  function count(key, v) {
+    var keep = st[key]; st[key] = v;
+    var n = all.filter(function (t) { return match(t); }).length;
+    st[key] = keep; return n;
+  }
+  function render() {
+    /* куда */
+    var regs = [], seen = {};
+    REG.forEach(function (r) { if (all.some(function (t) { return t._reg === r[0]; })) { regs.push({ v: r[0], label: T.reg[r[0]] }); seen[r[0]] = 1; } });
+    all.forEach(function (t) { if (!seen[t._reg]) { seen[t._reg] = 1; regs.push({ v: t._reg, label: regionName(t._reg, t) }); } });
+    if (st.to !== 'all' && !seen[st.to]) st.to = 'all';
+    regs.forEach(function (o) { o.n = count('to', o.v); });
+    var froms = FROM.filter(function (c) { return all.some(function (t) { return (t.country || 'other') === c; }); })
+      .map(function (c) { return { v: c, label: T.from[c], n: count('from', c) }; });
+    if (st.from !== 'all' && !froms.some(function (o) { return o.v === st.from; })) st.from = 'all';
+    var buds = BUDGET.map(function (m) { return { v: m, label: T.upTo + m + ' €', n: count('max', m) }; });
+
+    fbox.textContent = '';
+    fbox.appendChild(group(T.fTo, 'to', [{ v: 'all', label: T.any.to }].concat(regs)));
+    fbox.appendChild(group(T.fFrom, 'from', [{ v: 'all', label: T.any.from }].concat(froms)));
+    fbox.appendChild(group(T.fMax, 'max', [{ v: 0, label: T.any.max }].concat(buds)));
+    fbox.appendChild(group(T.fSort, 'sort', [{ v: 'price', label: T.sortPrice }, { v: 'new', label: T.sortNew }]));
+
+    var list = all.filter(function (t) { return match(t); });
+    list.sort(st.sort === 'price'
+      ? function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); }
+      : function (a, b) { return a._order - b._order; });
+
+    box.textContent = '';
+    info.textContent = '';
+    if (!list.length) {
+      info.appendChild(document.createTextNode(T.none + ' '));
+    } else {
+      info.appendChild(document.createTextNode(T.found + plural(list.length, T.tours) + '. '));
+      list.slice(0, st.shown).forEach(function (t) { box.appendChild(card(t)); });
+    }
+    if (st.to !== 'all' || st.from !== 'all' || st.max) {
+      var r = el('button', 'reset', T.reset); r.type = 'button';
+      r.addEventListener('click', function () { st.to = 'all'; st.from = 'all'; st.max = 0; st.shown = PAGE; remember(); render(); });
+      info.appendChild(r);
+    }
+    moreBtn.hidden = list.length <= st.shown;
+    moreBtn.textContent = T.more + ' (' + (list.length - st.shown) + ')';
+  }
+  moreBtn.addEventListener('click', function () { st.shown += PAGE; render(); });
+
+  /* ---------- цены у курортов на шаре ---------- */
+  function stops() {
+    var best = {}, n = {};
+    all.forEach(function (t) {
+      n[t._reg] = (n[t._reg] || 0) + 1;
+      if (t.eur && (!best[t._reg] || t.eur < best[t._reg])) best[t._reg] = t.eur;
+    });
+    [].forEach.call(document.querySelectorAll('[data-price]'), function (e) {
+      var id = e.getAttribute('data-price');
+      if (best[id]) { e.textContent = T.fromPrice + best[id] + ' €'; e.hidden = false; }
+    });
+    [].forEach.call(document.querySelectorAll('[data-count]'), function (e) {
+      var id = e.getAttribute('data-count');
+      if (n[id]) e.textContent = plural(n[id], T.tours) + T.now;
+    });
+  }
+
+  /* кнопка у курорта: включает фильтр «куда» и ведёт к списку */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('[data-to]');
+    if (!a) return;
+    ev.preventDefault();
+    st.to = a.getAttribute('data-to'); st.from = 'all'; st.max = 0; st.shown = PAGE;
+    remember(); if (all.length) render();
+    var s = document.getElementById('all');
+    scrollTo({ top: s.getBoundingClientRect().top + scrollY - 70, behavior: 'auto' });
+  });
+
+  load().then(function (list) {
+    all = list;
+    if (!all.length) throw 0;
+    stops(); render();
+    document.getElementById('all').classList.add('ready');
+  }).catch(function () {
+    info.textContent = T.fail;
+  });
+})();
