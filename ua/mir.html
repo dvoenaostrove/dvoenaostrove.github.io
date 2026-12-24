@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Гарячі тури світом — Двоє на острові</title>
+<meta name="description" content="Гарячі тури на Канари, Майорку, Мальту, в Туніс, Туреччину, Єгипет, Домінікану й Мексику з Німеччини, Польщі, Англії, Португалії, Канади та США. Усі тури на одній сторінці з фільтрами.">
+<link rel="canonical" href="https://dvoenaostrove.com/ua/mir.html">
+<link rel="alternate" hreflang="ru" href="https://dvoenaostrove.com/mir.html">
+<link rel="alternate" hreflang="uk" href="https://dvoenaostrove.com/ua/mir.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Prata&display=swap" rel="stylesheet">
+<style>
+/* Тот же мир, что на главной: ночной океан, тёплый белый текст, солнце как единственный акцент. Здесь вместо острова вся планета. */
+:root{
+  color-scheme:dark;
+  --deep:#06161f; --ink:#f3ecdf; --soft:#c4c6c2; --sun:#ffb65c; --sea:#5fd0e8;
+  --line:rgba(243,236,223,.2);
+  --display:"Prata","Times New Roman",Georgia,serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--deep) linear-gradient(#071c28,#04121a 70%) fixed;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.2vw,88px);line-height:1.05}
+h2{font-size:clamp(30px,4.1vw,58px);line-height:1.1}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+[hidden]{display:none!important}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--sun);color:#20140a;font-weight:600;text-decoration:none;text-align:center;border:0;font-family:inherit;font-size:inherit;cursor:pointer}
+.btn:hover{background:#ffc87f}
+.btn.ghost{background:rgba(6,22,31,.45);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(6,22,31,.7)}
+
+#scene{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;opacity:0;transition:opacity 1.4s ease}
+.scene-on #scene{opacity:1}
+#veil{position:fixed;inset:0;z-index:1;background:var(--deep);opacity:0;pointer-events:none}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:62px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(rgba(6,22,31,.7),rgba(6,22,31,0));transition:background .4s}
+.landed .bar{background:rgba(6,22,31,.9)}
+.logo{font:400 20px/1 var(--display);text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
+.bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
+.bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+.bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:900px){.bar nav{display:none}}
+
+.rail{position:fixed;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:0;border-right:1px solid var(--line);transition:opacity .4s;padding:10px 0 10px 34px;background:linear-gradient(90deg,rgba(4,18,26,0),rgba(4,18,26,.62) 55%);border-radius:0 2px 2px 0}
+.rail button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:6px 16px 6px 10px;color:var(--soft);position:relative;text-shadow:0 1px 10px rgba(6,22,31,.9)}
+.rail button b{font:500 12.5px/1.3 var(--mono);letter-spacing:.06em}
+.rail button span{font-size:13px;line-height:1.3;opacity:.85}
+.rail button::after{content:"";position:absolute;right:-1px;top:50%;width:7px;height:1px;background:var(--soft)}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-current="true"]{color:var(--ink)}
+.rail button[aria-current="true"] b{color:var(--sun)}
+.rail button[aria-current="true"]::after{width:14px;height:2px;background:var(--sun)}
+.rail button:focus-visible{outline:2px solid var(--sea);outline-offset:-2px;border-radius:6px}
+.hud{display:none;position:fixed;left:16px;top:70px;z-index:20;padding:7px 11px;border-radius:8px;background:rgba(6,22,31,.6);border:1px solid var(--line);color:var(--ink);transition:opacity .4s}
+.landed .rail,.landed .hud{opacity:0;pointer-events:none}
+@media (max-width:1020px){.rail{display:none}.hud{display:block}}
+@media (max-width:760px){.hud{display:none!important}}
+
+.stop{position:relative;z-index:2;min-height:130vh;display:flex;align-items:center;padding:90px clamp(18px,6vw,96px)}
+.stop .inner{position:relative;isolation:isolate;max-width:31rem;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.stop .inner::before{content:"";position:absolute;inset:-70px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(4,18,26,.72),rgba(4,18,26,0));pointer-events:none}
+.stop p.text{color:var(--ink);font-size:18px;max-width:29rem;text-shadow:0 1px 14px rgba(6,22,31,.8)}
+.stop h1,.stop h2{text-shadow:0 2px 30px rgba(6,22,31,.55)}
+.log{display:flex;flex-wrap:wrap;gap:0 10px;color:var(--soft)}
+.log span:first-child{color:var(--sun)}
+.log span+span::before{content:"·";margin-right:10px;color:var(--soft)}
+.more{font-weight:600;text-decoration:none;border-bottom:1px solid var(--sun);padding-bottom:3px;background:none;border-width:0 0 1px;color:inherit;font-family:inherit;font-size:inherit;cursor:pointer}
+.more::after{content:" →";color:var(--sun)}
+.more:hover{color:var(--sun)}
+.from{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.from b{font:400 40px/1 var(--display);color:var(--sun);font-variant-numeric:tabular-nums}
+.from span{color:var(--soft);font-size:15px}
+.hero{min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:clamp(56px,10vh,110px)}
+.hero .inner{max-width:38rem;gap:22px}
+.hero p.text{font-size:19px;max-width:32rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cue{display:flex;align-items:center;gap:12px;color:var(--soft);margin-top:10px}
+.cue::before{content:"";width:1px;height:34px;background:linear-gradient(var(--sun),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.js .rise>*{opacity:.28;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rise.in>*{opacity:1;transform:none}
+.rise>:nth-child(2){--i:1}.rise>:nth-child(3){--i:2}.rise>:nth-child(4){--i:3}.rise>:nth-child(5){--i:4}.rise>:nth-child(6){--i:5}
+
+/* фото курорта, приколотое к точке на шаре */
+.pin{position:fixed;left:0;top:0;z-index:3;width:0;height:0;margin:0;visibility:hidden;opacity:0;pointer-events:none;will-change:transform,opacity}
+.pin .card{position:absolute;left:-26px;bottom:30px;width:clamp(230px,21vw,320px);border-radius:12px;overflow:hidden;background:#08202c;border:1px solid rgba(243,236,223,.34);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.pin .card::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none}
+.pin::before{content:"";position:absolute;left:0;bottom:0;width:1px;height:30px;background:linear-gradient(rgba(243,236,223,.75),var(--sun))}
+.pin img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:linear-gradient(135deg,#0d3345,#123f3a)}
+.pin figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px 10px}
+.pin figcaption b{font:400 18px/1.2 var(--display)}
+.pin figcaption span{font:500 12.5px/1.2 var(--mono);letter-spacing:.04em;color:var(--sun);white-space:nowrap}
+.pin.home{z-index:2}
+.pin.home .tagline{position:absolute;left:14px;bottom:8px;white-space:nowrap;padding:5px 10px;border-radius:8px;background:rgba(6,22,31,.72);border:1px solid var(--line);color:var(--ink)}
+.pin.home .tagline i{font-style:normal;color:var(--sea)}
+.pin.home::before{display:none}
+/* без 3D: фото встаёт в текст остановки */
+.flat .pin{position:static;width:auto;height:auto;visibility:visible;opacity:1;margin:0 0 0 clamp(18px,4vw,64px);flex:0 1 380px}
+.flat .pin .card{position:static;width:100%}
+.flat .pin::before,.flat .pin.home{display:none}
+.flat .stop{min-height:0;padding-top:70px;padding-bottom:70px;gap:24px;flex-wrap:wrap}
+.flat .hero{min-height:100svh}
+
+@media (max-width:760px){
+  .stop{align-items:flex-end;min-height:125vh;padding-bottom:21vh}
+  .hero{min-height:100svh;padding-bottom:40px}
+  .stop .inner{gap:14px}
+  .stop .inner::before{inset:-90px -24px -80px;background:linear-gradient(rgba(4,18,26,0),rgba(4,18,26,.8) 36%,rgba(4,18,26,.8) 75%,rgba(4,18,26,0))}
+  .stop p.text,.hero p.text{font-size:16.5px}
+  .cta .btn{width:100%}
+  .from b{font-size:34px}
+  .pin .card{left:0;transform:translateX(-50%);width:min(56vw,230px);bottom:26px}
+  .pin::before{height:26px}
+  .pin figcaption{padding:7px 10px 8px}
+  .pin figcaption b{font-size:16px}
+  .flat .pin{margin:0;flex-basis:100%}
+  .flat .pin .card{transform:none}
+}
+
+.land{position:relative;z-index:4;padding:16vh 0 0;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.82) 16rem)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+.block{padding:0 0 clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:26px;scroll-margin-top:88px}
+.head{display:flex;flex-direction:column;gap:12px;max-width:42rem}
+.head .mono{color:var(--sun)}
+.head p:last-child{color:var(--soft)}
+
+/* фильтры вместо опроса */
+.filters{display:flex;flex-direction:column;gap:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(6,22,31,.55)}
+.fgroup{display:flex;flex-direction:column;gap:9px}
+.fgroup>.mono{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(243,236,223,.05);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer}
+.chip b{font-weight:500}
+.chip span{font:500 12px/1 var(--mono);color:var(--soft)}
+.chip:hover{border-color:var(--sun)}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#20140a}
+.chip[aria-pressed="true"] b{font-weight:600}
+.chip[aria-pressed="true"] span{color:#5a3a12}
+.chip:disabled{opacity:.38;cursor:default;border-color:var(--line)}
+.found{color:var(--soft);min-height:1.6em}
+.reset{background:none;border:0;border-bottom:1px solid var(--sun);padding:0 0 2px;color:var(--ink);font:inherit;cursor:pointer}
+.reset:hover{color:var(--sun)}
+.tours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tour{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#0a2230;overflow:hidden}
+.tour .ph{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0d3345,#15463f 60%,#5a4526)}
+.tour .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tour .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,22,31,0) 45%,rgba(6,22,31,.78))}
+.tour .ph span{position:absolute;left:14px;bottom:10px;z-index:1;color:var(--ink)}
+.tour .body{display:flex;flex-direction:column;gap:9px;padding:18px 20px 20px;flex:1}
+.tour .body>.mono{color:var(--soft)}
+.tour .where{color:var(--soft);font-size:15px}
+.tour .foot{margin-top:auto;padding-top:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price{font:400 32px/1 var(--display);font-variant-numeric:tabular-nums}
+.price small{display:block;font:400 13px/1.4 var(--body);color:var(--soft);margin-top:6px}
+.tour .btn{min-height:46px;padding:0 18px;font-size:15px}
+.tour .seen{font-size:12.5px;color:var(--soft);opacity:.8}
+.center{display:flex;justify-content:center}
+.widget{background:#fff;border-radius:14px;padding:8px;color:#262626;min-height:120px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:12px;background:rgba(243,236,223,.07);text-decoration:none;border:1px solid transparent}
+.tile:hover{border-color:var(--sun)}
+.tile b{font:400 21px/1.2 var(--display)}
+.tile span{font-size:14.5px;color:var(--soft)}
+.ask{align-items:flex-start;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--ink)}
+@media (max-width:900px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media (max-width:600px){.tours{grid-template-columns:1fr}.filters{padding:16px;gap:16px}.chips{gap:7px}.chip{min-height:40px;padding:0 12px;font-size:14.5px;gap:6px}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil"></div>
+<header class="bar">
+  <a class="logo" href="./">Двоє на острові</a>
+  <nav aria-label="Розділи">
+    <a href="#all">Усі тури</a>
+    <a href="./">На Мадейру</a>
+    <a href="madeira.html">Гід по Мадейрі</a>
+    <a href="poezdka.html">Подорож</a>
+  </nav>
+  <a class="lang" href="../mir.html">РУС</a>
+  <a class="btn tg" href="https://t.me/goryashie_dvoenaostrove">Telegram</a>
+</header>
+
+<nav class="rail" aria-label="Курорти">
+  <button type="button"><b>Старт</b><span>Планета</span></button>
+  <button type="button"><b>01</b><span>Канари</span></button>
+  <button type="button"><b>02</b><span>Майорка</span></button>
+  <button type="button"><b>03</b><span>Туніс</span></button>
+  <button type="button"><b>04</b><span>Мальта</span></button>
+  <button type="button"><b>05</b><span>Туреччина</span></button>
+  <button type="button"><b>06</b><span>Єгипет</span></button>
+  <button type="button"><b>07</b><span>Домінікана</span></button>
+  <button type="button"><b>08</b><span>Мексика</span></button>
+</nav>
+<p id="hud" class="hud mono">Старт · уся планета</p>
+
+<section id="top" class="stop hero" data-log="Старт · уся планета">
+  <div class="inner rise">
+    <p class="mono log"><span>Гарячі тури</span><span>8 напрямків</span><span>нові щодня</span></p>
+    <h1>Гарячі тури світом</h1>
+    <p class="text">Щодня шукаємо вигідні тури з Німеччини, Польщі, Англії, Португалії, Канади та США. Гортайте вниз: облетимо курорти, куди зараз є тури, і покажемо ціни.</p>
+    <div class="cta">
+      <a class="btn" id="fly" href="#canary">Облетіти курорти</a>
+      <a class="btn ghost" href="#all">Одразу до всіх турів</a>
+    </div>
+    <a class="more" href="https://t.me/goryashie_dvoenaostrove">Нові тури щодня в Telegram</a>
+    <p class="mono cue">Гортайте вниз: полетіли</p>
+  </div>
+  <div class="pin home" id="homepin" aria-hidden="true"><p class="tagline mono">Мадейра · <i>ми тут</i></p></div>
+</section>
+
+<section id="canary" class="stop" data-log="01 / 08 · Канари">
+  <div class="inner rise">
+    <p class="mono log"><span>01 / 08</span><span>Канари</span><span>Іспанія · Атлантика</span></p>
+    <h2>Острови вічної весни</h2>
+    <p class="text">Лансароте, Фуертевентура, Тенерифе. Узимку тут удень близько +20, тож сезон не закінчується. Чорні вулкани, дюни й довгі пляжі біля Атлантики.</p>
+    <p class="from"><b data-price="canary" hidden></b><span data-count="canary">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="canary">Тури на Канари</a>
+  </div>
+  <figure class="pin" data-pin="canary">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Playa_Papagayo_2014_02.jpg/960px-Playa_Papagayo_2014_02.jpg" alt="Пляжі Папагайо на Лансароте" width="960" height="640" decoding="async">
+      <figcaption><b>Канари</b><span data-price="canary" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="mallorca" class="stop" data-log="02 / 08 · Майорка">
+  <div class="inner rise">
+    <p class="mono log"><span>02 / 08</span><span>Майорка</span><span>Іспанія · Балеари</span></p>
+    <h2>Бухти з бірюзовою водою</h2>
+    <p class="text">Головний острів Балеар: маленькі бухти між скель, гори Серра-де-Трамунтана і стара Пальма. З Німеччини летіти близько двох годин.</p>
+    <p class="from"><b data-price="mallorca" hidden></b><span data-count="mallorca">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="mallorca">Тури на Майорку</a>
+  </div>
+  <figure class="pin" data-pin="mallorca">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Cala_Molins.jpg/960px-Cala_Molins.jpg" alt="Бухта на Майорці" width="960" height="640" decoding="async">
+      <figcaption><b>Майорка</b><span data-price="mallorca" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="tunisia" class="stop" data-log="03 / 08 · Туніс">
+  <div class="inner rise">
+    <p class="mono log"><span>03 / 08</span><span>Туніс</span><span>Острів Джерба</span></p>
+    <h2>Острів піску і пальм</h2>
+    <p class="text">Джерба лежить на півдні Тунісу: широкі піщані пляжі, пальми й білі будинки. Готелі тут здебільшого «все включено», а ціни зазвичай нижчі, ніж у Європі.</p>
+    <p class="from"><b data-price="tunisia" hidden></b><span data-count="tunisia">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="tunisia">Тури в Туніс</a>
+  </div>
+  <figure class="pin" data-pin="tunisia">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Djerba_el_mouradi_menzel_hotel_beach-5.jpg/960px-Djerba_el_mouradi_menzel_hotel_beach-5.jpg" alt="Пляж на Джербі на заході сонця" width="960" height="640" decoding="async">
+      <figcaption><b>Туніс</b><span data-price="tunisia" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="malta" class="stop" data-log="04 / 08 · Мальта">
+  <div class="inner rise">
+    <p class="mono log"><span>04 / 08</span><span>Мальта</span><span>Середземне море</span></p>
+    <h2>Фортеці й Блакитна лагуна</h2>
+    <p class="text">Маленька країна посеред Середземного моря: Валлетта за фортечними мурами лицарів і Блакитна лагуна на острові Коміно. Сюди літають і на вихідні.</p>
+    <p class="from"><b data-price="malta" hidden></b><span data-count="malta">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="malta">Тури на Мальту</a>
+  </div>
+  <figure class="pin" data-pin="malta">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg/960px-Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg" alt="Блакитна лагуна на острові Коміно" width="960" height="640" decoding="async">
+      <figcaption><b>Мальта</b><span data-price="malta" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="turkey" class="stop" data-log="05 / 08 · Туреччина">
+  <div class="inner rise">
+    <p class="mono log"><span>05 / 08</span><span>Туреччина</span><span>Анталія · Аланія</span></p>
+    <h2>Все включено біля теплого моря</h2>
+    <p class="text">Анталія й Аланія: довгі пляжі під горами Тавр і готелі, де все вже в ціні. Купаються тут із травня по жовтень, а взимку ціни найнижчі.</p>
+    <p class="from"><b data-price="turkey" hidden></b><span data-count="turkey">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="turkey">Тури в Туреччину</a>
+  </div>
+  <figure class="pin" data-pin="turkey">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg/960px-Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg" alt="Пляж Клеопатри в Аланії" width="960" height="640" decoding="async">
+      <figcaption><b>Туреччина</b><span data-price="turkey" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="egypt" class="stop" data-log="06 / 08 · Єгипет">
+  <div class="inner rise">
+    <p class="mono log"><span>06 / 08</span><span>Єгипет</span><span>Червоне море</span></p>
+    <h2>Літо посеред зими</h2>
+    <p class="text">Хургада, Марса-Алам, Шарм-ель-Шейх. Червоне море тепле цілий рік, а коралові рифи починаються просто біля берега. Маску беріть із собою.</p>
+    <p class="from"><b data-price="egypt" hidden></b><span data-count="egypt">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="egypt">Тури в Єгипет</a>
+  </div>
+  <figure class="pin" data-pin="egypt">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Red_sea_coast%2C_Makadi_bay.jpg/960px-Red_sea_coast%2C_Makadi_bay.jpg" alt="Пляж у Макаді-Бей на Червоному морі" width="960" height="640" decoding="async">
+      <figcaption><b>Єгипет</b><span data-price="egypt" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="dominicana" class="stop" data-log="07 / 08 · Домінікана">
+  <div class="inner rise">
+    <p class="mono log"><span>07 / 08</span><span>Домінікана</span><span>Пунта-Кана</span></p>
+    <h2>Білий пісок і пальми</h2>
+    <p class="text">Пунта-Кана на сході острова: десятки кілометрів білих пляжів із кокосовими пальмами й тепла вода цілий рік. Сюди літають із Канади, США та Європи.</p>
+    <p class="from"><b data-price="dominicana" hidden></b><span data-count="dominicana">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="dominicana">Тури в Домінікану</a>
+  </div>
+  <figure class="pin" data-pin="dominicana">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg/960px-Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg" alt="Пляж із пальмами в Пунта-Кані" width="960" height="640" decoding="async">
+      <figcaption><b>Домінікана</b><span data-price="dominicana" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="mexico" class="stop" data-log="08 / 08 · Мексика">
+  <div class="inner rise">
+    <p class="mono log"><span>08 / 08</span><span>Мексика</span><span>Канкун</span></p>
+    <h2>Карибське море і піраміди мая</h2>
+    <p class="text">Канкун стоїть на вузькій косі між лагуною і Карибським морем. Поруч піраміди Чичен-Іци й сеноти, природні колодязі з прозорою водою.</p>
+    <p class="from"><b data-price="mexico" hidden></b><span data-count="mexico">Нові тури з&#x27;являються щодня</span></p>
+    <a class="more" href="#all" data-to="mexico">Тури в Мексику</a>
+  </div>
+  <figure class="pin" data-pin="mexico">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg" alt="Готелі та пляж Канкуна" width="960" height="640" decoding="async">
+      <figcaption><b>Мексика</b><span data-price="mexico" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<main id="tours" class="land">
+  <div class="wrap">
+    <section class="block" id="all">
+      <div class="head">
+        <p class="mono">Усі тури</p>
+        <h2>Оберіть свій</h2>
+        <p>Усі свіжі тури зібрані тут. Натискайте кнопки, щоб залишити тільки ті, що підходять: куди, звідки й на який бюджет.</p>
+      </div>
+      <div class="filters" id="filters" aria-label="Усі тури"></div>
+      <p class="found" id="found" aria-live="polite">Завантажуємо свіжі тури…</p>
+      <div class="tours" id="list"></div>
+      <p class="center"><button class="btn ghost" id="more" type="button" hidden>Показати ще</button></p>
+      <a class="more" href="https://t.me/goryashie_dvoenaostrove">Нові тури щодня в Telegram</a>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <p class="mono">Свої дати</p>
+        <h2>Авіаквитки й готелі</h2>
+        <p>Не знайшли свій тур? Зберіть подорож самі: ціни ті самі, що на сайті Aviasales.</p>
+      </div>
+      <div class="widget"><script async src="https://tpemb.com/content?currency=eur&amp;trs=622493&amp;shmarker=824533&amp;show_hotels=true&amp;powered_by=true&amp;locale=uk&amp;searchUrl=www.aviasales.com%2Fsearch&amp;primary_override=%2332a8dd&amp;color_button=%2332a8dd&amp;color_icons=%2332a8dd&amp;dark=%23262626&amp;light=%23FFFFFF&amp;secondary=%23FFFFFF&amp;special=%23C4C4C4&amp;color_focused=%2332a8dd&amp;border_radius=0&amp;plain=false&amp;promo_id=7879&amp;campaign_id=100" charset="utf-8"></script></div>
+    </section>
+
+    <section class="block split">
+      <div class="head">
+        <p class="mono">Ми тут живемо</p>
+        <h2>А ще є Мадейра</h2>
+        <p>Острів, який став нам домом: тури сюди, авторський тур із нами та гід «Мадейра в кишені».</p>
+      </div>
+      <p><a class="btn" href="./">Відпочинок на Мадейрі</a></p>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <h2>Уже їдете?</h2>
+        <p>Те, чим користуємося самі.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe" rel="sponsored noopener"><b>Авто</b><span>Оренда без переплат</span></a>
+        <a class="tile" href="https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL" rel="sponsored noopener"><b>Трансфер</b><span>Таксі з аеропорту заздалегідь</span></a>
+        <a class="tile" href="https://getyourguide.tpx.li/QVJkOwy2?erid=2VtzqvVPdsv" rel="sponsored noopener"><b>Екскурсії</b><span>По всьому світу</span></a>
+        <a class="tile" href="https://airalo.tpx.li/3yz2uCuh?erid=2VtzqvpfUYQ" rel="sponsored noopener"><b>Інтернет</b><span>eSIM для подорожі</span></a>
+      </div>
+      <a class="more" href="poezdka.html">Зібрати всю подорож крок за кроком</a>
+    </section>
+
+    <section class="block ask">
+      <div class="head">
+        <h2>Не знайшли свій тур?</h2>
+        <p>Напишіть у коментарях у каналі, звідки летите, коли, скільки вас і який бюджет. Підберемо й опублікуємо.</p>
+      </div>
+      <a class="btn" href="https://t.me/goryashie_dvoenaostrove">Написати в Telegram</a>
+    </section>
+
+    <footer>
+      <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Гарячі тури | Двоє на острові</a></p>
+      <p>Посилання на сайті партнерські: якщо ви щось купите, ми отримаємо невелику комісію, ціна для вас не змінюється.</p>
+      <p>Реклама. Discover Car Hire Ltd., ІПН LV40103690968; GetYourGuide Deutschland GmbH, ІПН DE276456081; IT Travel LP, ІПН SL024264; Airgsm Pte Ltd, ІПН 201836421Z.</p>
+      <p>Знімки Землі: NASA Earth Observatory (Blue Marble, Black Marble). Фото курортів (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Playa_Papagayo_2014_02.jpg" rel="noopener">Канари</a> — Axel Cotón Gutiérrez, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Cala_Molins.jpg" rel="noopener">Майорка</a> — Josi, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Djerba_el_mouradi_menzel_hotel_beach-5.jpg" rel="noopener">Туніс</a> — SuperManu, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_(Comino)_04_ies.jpg" rel="noopener">Мальта</a> — Frank Vincentz, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Kleopatra_Beach,_Alanya,_T%C3%BCrkiye.jpg" rel="noopener">Туреччина</a> — Julian Lupyan, CC0; <a href="https://commons.wikimedia.org/wiki/File:Red_sea_coast,_Makadi_bay.jpg" rel="noopener">Єгипет</a> — Dirgela, CC0; <a href="https://commons.wikimedia.org/wiki/File:Playa_Bibijagua,_Punta_Cana_23000,_Dominican_Republic_-_panoramio_(3).jpg" rel="noopener">Домінікана</a> — carlos adan, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22179809191).jpg" rel="noopener">Мексика</a> — dronepicr, CC BY 2.0.</p>
+    </footer>
+  </div>
+</main>
+
+<script>window.LANG="uk";window.BASE="../";
+window.MIR={"tx":{"reg":{"madeira":"Мадейра","canary":"Канари","mallorca":"Майорка","tunisia":"Туніс","malta":"Мальта","turkey":"Туреччина","egypt":"Єгипет","dominicana":"Домінікана","mexico":"Мексика"},"from":{"de":"З Німеччини","pl":"З Польщі","uk":"З Англії","pt":"З Португалії","ca":"З Канади","us":"Зі США","other":"З інших країн"},"any":{"to":"Усі напрямки","from":"Звідки завгодно","max":"Будь-який"},"fTo":"Куди","fFrom":"Звідки летите","fMax":"Бюджет на людину","fSort":"Порядок","sortPrice":"Спочатку дешеві","sortNew":"Спочатку нові","upTo":"до ","dep":"Виліт: ","look":"Дивитися тур","priceOn":"Ціна на ","changes":", змінюється щодня","found":"Знайшли ","tours":["тур","тури","турів"],"now":" зараз","fromPrice":"від ≈","none":"За цими фільтрами зараз порожньо. Приберіть один із них або напишіть нам у Telegram, підберемо.","reset":"Скинути фільтри","more":"Показати ще","fail":"Не вдалося завантажити тури. Оновіть сторінку або зазирніть у наш Telegram: там усі тури."},"photo":{"canary":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Playa_Papagayo_2014_02.jpg/960px-Playa_Papagayo_2014_02.jpg","mallorca":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Cala_Molins.jpg/960px-Cala_Molins.jpg","tunisia":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Djerba_el_mouradi_menzel_hotel_beach-5.jpg/960px-Djerba_el_mouradi_menzel_hotel_beach-5.jpg","malta":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg/960px-Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg","turkey":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg/960px-Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg","egypt":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Red_sea_coast%2C_Makadi_bay.jpg/960px-Red_sea_coast%2C_Makadi_bay.jpg","dominicana":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg/960px-Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg","mexico":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg","madeira":"sat-s.jpg"}};</script>
+<script src="../stats.js?v=1" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../globe.js?v=1"></script>
+<script src="../mir.js?v=1"></script>
+</body>
+</html>
