@@ -252,6 +252,7 @@ footer a{color:var(--ink)}
           <a class="btn" href="https://www.wakacje.pl/oferty/portugalia/madera/sao-vicente/calamar-729122.html?od-2027-01-09,7-dni,BB,z-katowic">Смотреть тур</a></div>
         </article>
       </div>
+      <a class="more" href="mir.html?to=madeira#all">Все туры на Мадейру</a>
       <a class="more" href="https://t.me/goryashie_dvoenaostrove">Все туры каждый день в Telegram</a>
     </section>
 
@@ -338,22 +339,27 @@ footer a{color:var(--ink)}
   fetch("https://api.github.com/repos/dvoenaostrove/dvoenaostrove.github.io/contents/tours", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(function (a) {
-      var names = a.map(function (x) { return x.name; }).filter(function (n) { return /^\d{4}-\d{2}-\d{2}.*\.json$/.test(n); }).sort().reverse().slice(0, 16);
+      var names = a.map(function (x) { return x.name; }).filter(function (n) { return /^\d{4}-\d{2}-\d{2}.*\.json$/.test(n); }).sort().reverse().slice(0, 24);
       return Promise.all(names.map(function (n) { return fetch("tours/" + n, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }));
     })
     .then(function (files) {
       var today = new Date().toISOString().slice(0, 10), seen = {}, out = [];
+      var yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
       files.forEach(function (fl) {
         if (!fl || !fl.tours) return;
         fl.tours.forEach(function (t) {
-          var until = t.until || t.start;
-          if (!/^https:\/\//.test(t.url || "") || (until && until < today) || seen[t.url] || !/Мадейр/.test(t.dest || "")) return;
-          seen[t.url] = 1; out.push(t);
+          var until = t.until || t.start, key = (t.hotel || "") + "|" + (t.dep || "");
+          if (!/^https:\/\//.test(t.url || "") || (until && until < today) || seen[t.url] || seen[key] || !/Мадейр/.test(t.dest || "")) return;
+          seen[t.url] = seen[key] = 1; t._d = fl.date || ""; out.push(t);
         });
       });
+      /* подборка обновляется каждый день: свежие (сегодня и вчера) и сначала дешёвые */
+      var fresh = out.filter(function (t) { return t._d >= yd; });
+      if (fresh.length >= 3) out = fresh;
+      out.sort(function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); });
       if (!out.length) return;
       box.textContent = "";
-      out.slice(0, 3).forEach(function (t) {
+      out.slice(0, 6).forEach(function (t) {
         var a = el("article", "tour");
         a.appendChild(el("p", "mono", [t.dep ? "Вылет: " + t.dep : "", t.dates || ""].filter(Boolean).join(" · ")));
         a.appendChild(el("h3", null, t.hotel));

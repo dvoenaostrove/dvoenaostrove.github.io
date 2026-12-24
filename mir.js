@@ -4,7 +4,7 @@
   'use strict';
   var M = window.MIR; if (!M || !window.fetch) return;
   var T = M.tx, UK = window.LANG === 'uk', BASE = window.BASE || '';
-  var REPO = 'dvoenaostrove/dvoenaostrove.github.io', DAYS = 21, PAGE = 12;
+  var REPO = 'dvoenaostrove/dvoenaostrove.github.io', DAYS = 21, FRESH = 1, PAGE = 12;   // FRESH: показываем туры за сегодня и вчера
 
   /* к какому направлению относится тур (по названию направления на русском) */
   var REG = [
@@ -15,10 +15,15 @@
     ['malta', /Мальт/],
     ['turkey', /Турци|Анталь|Алани|Кемер|Белек|Сиде|Бодрум|Мармарис|Даламан/],
     ['egypt', /Егип|Хургад|Шарм|Марса-Алам|Кусейр|Сахль|Дахаб|Макади|Сафага|Таба|Эль-Гуна/],
-    ['africa', /Занзибар|Танзани|Кени[яию]|Момбас|Кабо-Верде|Маврики|Сейшел|Гамби|Сенегал|Марокко|Агадир|Марракеш/],
+    ['cyprus', /Кипр|Ларнак|Пафос|Айя-Нап|Лимас/],
+    ['morocco', /Марокко|Агадир|Марракеш/],
+    ['caboverde', /Кабо-Верде|Боа-Вишта/],
+    ['uae', /ОАЭ|Дубай|Абу-Даби|Рас-эль-Хайм/],
+    ['africa', /Занзибар|Танзани|Кени[яию]|Момбас|Маврики|Сейшел/],
     ['india', /Инди[яию]|Гоа|Керал/],
     ['thailand', /Таиланд|Тайланд|Пхукет|Паттай|Самуи|Краби/],
     ['philippines', /Филиппин|Боракай|Себу|Палаван/],
+    ['maldives', /Мальдив/],
     ['mexico', /Мексик|Канкун|Ривьера-Майя/],
     ['dominicana', /Доминикан|Пунта-Кана/],
     ['samerica', /Бразили|Рио-де-Жанейро|Аргентин|Перу|Колумби|Эквадор/]
@@ -66,18 +71,33 @@
         return fetch(BASE + 'tours/' + n, { cache: 'no-cache' })
           .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       })).then(function (files) {
-        var today = iso(new Date()), seen = {}, out = [];
-        files.forEach(function (fl, i) {
+        var today = iso(new Date()), all = [];
+        files.forEach(function (fl, i) {                     // файлы идут от новых к старым
           if (!fl || !fl.tours) return;
+          var added = fl.date || list[i].slice(0, 10);
           fl.tours.forEach(function (t) {
             var until = t.until || t.start;
-            if (!/^https:\/\//.test(t.url || '') || (until && until < today) || seen[t.url]) return;
-            seen[t.url] = 1;
-            t._added = fl.date || list[i].slice(0, 10);
-            t._order = out.length;
-            t._reg = region(t);
-            out.push(t);
+            if (!/^https:\/\//.test(t.url || '') || (until && until < today)) return;
+            t._added = added;
+            all.push(t);
           });
+        });
+        // подборка обновляется каждый день: берём туры за сегодня и вчера; если их нет (задача не отработала), показываем что есть
+        // (если свежих мало — задача ещё не отработала — добавляем позавчерашние, затем все)
+        [FRESH, FRESH + 1].some(function (back) {
+          var d = new Date(); d.setDate(d.getDate() - back); var min = iso(d);
+          var fresh = all.filter(function (t) { return t._added >= min; });
+          if (fresh.length >= 15) { all = fresh; return true; }
+          return false;
+        });
+        var seen = {}, out = [];
+        all.forEach(function (t) {                           // один отель из одного города: оставляем самую свежую запись
+          var key = (t.hotel || '') + '|' + (t.dep || '') + '|' + (t.country || '');
+          if (seen[t.url] || seen[key]) return;
+          seen[t.url] = seen[key] = 1;
+          t._order = out.length;
+          t._reg = region(t);
+          out.push(t);
         });
         return out;
       });
@@ -201,7 +221,7 @@
       info.appendChild(r);
     }
     moreBtn.hidden = list.length <= st.shown;
-    moreBtn.textContent = T.more + ' (' + (list.length - st.shown) + ')';
+    if (!moreBtn.hidden) moreBtn.textContent = T.more + ' (' + (list.length - st.shown) + ')';
   }
   moreBtn.addEventListener('click', function () { st.shown += PAGE; render(); });
 
