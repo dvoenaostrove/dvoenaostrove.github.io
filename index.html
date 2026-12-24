@@ -114,6 +114,20 @@ p{margin:0}
 .hero .inner{max-width:40rem;gap:22px}
 .hero p.text{font-size:19px;max-width:33rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+/* развилка на первом экране: вниз про Мадейру, кнопка для остального мира */
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.path{display:flex;flex-direction:column;gap:5px;padding:16px 18px 17px;border-radius:12px;text-decoration:none;background:var(--sun);color:#20140a}
+.path:hover{background:#ffc87f}
+.path .mono{font-size:11.5px;opacity:.78}
+.path b{font:400 25px/1.15 var(--display)}
+.path b i{font-style:normal}
+.path .t{font-size:14.5px;line-height:1.38}
+.path.alt{background:rgba(6,22,31,.6);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.path.alt:hover{background:rgba(6,22,31,.8);border-color:var(--ink)}
+.path.alt .mono{color:var(--sun);opacity:1}
+.path.alt b i{color:var(--sun)}
+.path .arr{display:inline-block;animation:nudge 1.7s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
 .cue{display:flex;align-items:center;gap:12px;color:var(--soft);margin-top:10px}
 .cue::before{content:"";width:1px;height:34px;background:linear-gradient(var(--sun),transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
@@ -126,6 +140,9 @@ p{margin:0}
   .stop .inner::before{inset:-90px -24px -80px;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.74) 38%,rgba(6,22,31,.74) 75%,rgba(6,22,31,0))}
   .stop p.text,.hero p.text{font-size:17px}
   .cta .btn{width:100%}
+  .fork{grid-template-columns:1fr;gap:10px}
+  .path{padding:13px 16px 14px}
+  .path b{font-size:22px}
 }
 </style>
 <section id="top" class="stop hero" data-log="06:40 · перед рассветом">
@@ -133,12 +150,19 @@ p{margin:0}
     <p class="mono log"><span>Мадейра</span><span>32°45′ с. ш.</span><span>16°57′ з. д.</span></p>
     <h1>Остров, на котором мы живём</h1>
     <p class="text">Живём на Мадейре и каждый день ищем выгодные туры. Здесь всё для поездки на остров: туры, отели, машина, трансфер и экскурсии.</p>
-    <div class="cta">
-      <a class="btn" href="#tours">Отдых на Мадейре</a>
-      <a class="btn ghost" href="mir.html">Горящие туры по миру</a>
+    <div class="fork">
+      <a class="path" id="godown" href="#arieiro">
+        <span class="mono">Хотите на Мадейру?</span>
+        <b>Листайте вниз <i class="arr" aria-hidden="true">↓</i></b>
+        <span class="t">Дальше всё об острове: туры, тропы, машина и экскурсии.</span>
+      </a>
+      <a class="path alt" href="mir.html">
+        <span class="mono">Хотите в другое место?</span>
+        <b>Горящие туры по миру <i aria-hidden="true">→</i></b>
+        <span class="t">Египет, Канары, Турция, Таиланд и другие направления.</span>
+      </a>
     </div>
     <a class="more" href="https://t.me/goryashie_dvoenaostrove">Новые туры каждый день в Telegram</a>
-    <p class="mono cue">Листайте вниз: один день на острове</p>
   </div>
 </section>
 
@@ -331,6 +355,17 @@ footer a{color:var(--ink)}
 </main>
 
 <script>window.LANG="ru";window.BASE="";</script>
+<script>
+/* карточка «Листайте вниз» плавно везёт к первой остановке на острове */
+(function () {
+  var a = document.getElementById("godown"), s = document.getElementById("arieiro"); if (!a || !s) return;
+  a.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    var r = s.getBoundingClientRect(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: calm ? "auto" : "smooth" });
+  });
+})();
+</script>
 <script>
 /* свежие туры на Мадейру из папки tours (те же файлы, что читает остальной сайт) */
 (function () {
