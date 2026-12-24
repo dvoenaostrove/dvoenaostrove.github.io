@@ -15,8 +15,13 @@
     ['malta', /Мальт/],
     ['turkey', /Турци|Анталь|Алани|Кемер|Белек|Сиде|Бодрум|Мармарис|Даламан/],
     ['egypt', /Егип|Хургад|Шарм|Марса-Алам|Кусейр|Сахль|Дахаб|Макади|Сафага|Таба|Эль-Гуна/],
+    ['africa', /Занзибар|Танзани|Кени[яию]|Момбас|Кабо-Верде|Маврики|Сейшел|Гамби|Сенегал|Марокко|Агадир|Марракеш/],
+    ['india', /Инди[яию]|Гоа|Керал/],
+    ['thailand', /Таиланд|Тайланд|Пхукет|Паттай|Самуи|Краби/],
+    ['philippines', /Филиппин|Боракай|Себу|Палаван/],
+    ['mexico', /Мексик|Канкун|Ривьера-Майя/],
     ['dominicana', /Доминикан|Пунта-Кана/],
-    ['mexico', /Мексик|Канкун|Ривьера-Майя/]
+    ['samerica', /Бразили|Рио-де-Жанейро|Аргентин|Перу|Колумби|Эквадор/]
   ];
   var FROM = ['de', 'pl', 'uk', 'pt', 'ca', 'us', 'other'];
   var BUDGET = [300, 500, 800];
@@ -162,7 +167,9 @@
     var regs = [], seen = {};
     REG.forEach(function (r) { if (all.some(function (t) { return t._reg === r[0]; })) { regs.push({ v: r[0], label: T.reg[r[0]] }); seen[r[0]] = 1; } });
     all.forEach(function (t) { if (!seen[t._reg]) { seen[t._reg] = 1; regs.push({ v: t._reg, label: regionName(t._reg, t) }); } });
-    if (st.to !== 'all' && !seen[st.to]) st.to = 'all';
+    if (st.to !== 'all' && !seen[st.to]) {                    // направление с шара, по которому сейчас нет туров
+      if (T.reg[st.to]) regs.push({ v: st.to, label: T.reg[st.to] }); else st.to = 'all';
+    }
     regs.forEach(function (o) { o.n = count('to', o.v); });
     var froms = FROM.filter(function (c) { return all.some(function (t) { return (t.country || 'other') === c; }); })
       .map(function (c) { return { v: c, label: T.from[c], n: count('from', c) }; });

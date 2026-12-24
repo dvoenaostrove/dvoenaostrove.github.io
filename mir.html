@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Горящие туры по миру — Двое на острове</title>
-<meta name="description" content="Горящие туры на Канары, Майорку, Мальту, в Тунис, Турцию, Египет, Доминикану и Мексику из Германии, Польши, Англии, Португалии, Канады и США. Все туры на одной странице с фильтрами.">
+<meta name="description" content="Горящие туры на Канары, Майорку, Мальту, в Тунис, Турцию, Египет, Таиланд, Индию, Доминикану и Мексику из Германии, Польши, Англии, Португалии, Канады и США. Все туры на одной странице с фильтрами.">
 <link rel="canonical" href="https://dvoenaostrove.com/mir.html">
 <link rel="alternate" hreflang="ru" href="https://dvoenaostrove.com/mir.html">
 <link rel="alternate" hreflang="uk" href="https://dvoenaostrove.com/ua/mir.html">
@@ -54,7 +54,7 @@ p{margin:0}
 @media (max-width:900px){.bar nav{display:none}}
 
 .rail{position:fixed;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:0;border-right:1px solid var(--line);transition:opacity .4s;padding:10px 0 10px 34px;background:linear-gradient(90deg,rgba(4,18,26,0),rgba(4,18,26,.62) 55%);border-radius:0 2px 2px 0}
-.rail button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:6px 16px 6px 10px;color:var(--soft);position:relative;text-shadow:0 1px 10px rgba(6,22,31,.9)}
+.rail button{all:unset;cursor:pointer;display:flex;flex-direction:row;align-items:baseline;justify-content:flex-end;gap:9px;padding:4px 16px 4px 10px;color:var(--soft);position:relative;text-shadow:0 1px 10px rgba(6,22,31,.9)}
 .rail button b{font:500 12.5px/1.3 var(--mono);letter-spacing:.06em}
 .rail button span{font-size:13px;line-height:1.3;opacity:.85}
 .rail button::after{content:"";position:absolute;right:-1px;top:50%;width:7px;height:1px;background:var(--soft)}
@@ -68,7 +68,7 @@ p{margin:0}
 @media (max-width:1020px){.rail{display:none}.hud{display:block}}
 @media (max-width:760px){.hud{display:none!important}}
 
-.stop{position:relative;z-index:2;min-height:130vh;display:flex;align-items:center;padding:90px clamp(18px,6vw,96px)}
+.stop{position:relative;z-index:2;min-height:118vh;display:flex;align-items:center;padding:90px clamp(18px,6vw,96px)}
 .stop .inner{position:relative;isolation:isolate;max-width:31rem;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .stop .inner::before{content:"";position:absolute;inset:-70px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(4,18,26,.72),rgba(4,18,26,0));pointer-events:none}
 .stop p.text{color:var(--ink);font-size:18px;max-width:29rem;text-shadow:0 1px 14px rgba(6,22,31,.8)}
@@ -114,7 +114,7 @@ p{margin:0}
 .flat .hero{min-height:100svh}
 
 @media (max-width:760px){
-  .stop{align-items:flex-end;min-height:125vh;padding-bottom:21vh}
+  .stop{align-items:flex-end;min-height:112vh;padding-bottom:19vh}
   .hero{min-height:100svh;padding-bottom:40px}
   .stop .inner{gap:14px}
   .stop .inner::before{inset:-90px -24px -80px;background:linear-gradient(rgba(4,18,26,0),rgba(4,18,26,.8) 36%,rgba(4,18,26,.8) 75%,rgba(4,18,26,0))}
@@ -175,6 +175,7 @@ p{margin:0}
 .tile b{font:400 21px/1.2 var(--display)}
 .tile span{font-size:14.5px;color:var(--soft)}
 .ask{align-items:flex-start;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+#help .btn{min-width:220px}
 footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
 footer a{color:var(--ink)}
 @media (max-width:900px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
@@ -204,16 +205,21 @@ footer a{color:var(--ink)}
   <button type="button"><b>04</b><span>Мальта</span></button>
   <button type="button"><b>05</b><span>Турция</span></button>
   <button type="button"><b>06</b><span>Египет</span></button>
-  <button type="button"><b>07</b><span>Доминикана</span></button>
-  <button type="button"><b>08</b><span>Мексика</span></button>
+  <button type="button"><b>07</b><span>Африка</span></button>
+  <button type="button"><b>08</b><span>Индия</span></button>
+  <button type="button"><b>09</b><span>Таиланд</span></button>
+  <button type="button"><b>10</b><span>Филиппины</span></button>
+  <button type="button"><b>11</b><span>Мексика</span></button>
+  <button type="button"><b>12</b><span>Доминикана</span></button>
+  <button type="button"><b>13</b><span>Южная Америка</span></button>
 </nav>
 <p id="hud" class="hud mono">Старт · вся планета</p>
 
 <section id="top" class="stop hero" data-log="Старт · вся планета">
   <div class="inner rise">
-    <p class="mono log"><span>Горящие туры</span><span>8 направлений</span><span>новые каждый день</span></p>
+    <p class="mono log"><span>Горящие туры</span><span>13 направлений</span><span>новые каждый день</span></p>
     <h1>Горящие туры по миру</h1>
-    <p class="text">Каждый день ищем выгодные туры из Германии, Польши, Англии, Португалии, Канады и США. Листайте вниз: облетим курорты, куда сейчас есть туры, и покажем цены.</p>
+    <p class="text">Каждый день ищем выгодные туры из Германии, Польши, Англии, Португалии, Канады и США. Листайте вниз: облетим курорты и покажем цены на свежие туры.</p>
     <div class="cta">
       <a class="btn" id="fly" href="#canary">Облететь курорты</a>
       <a class="btn ghost" href="#all">Сразу ко всем турам</a>
@@ -224,9 +230,9 @@ footer a{color:var(--ink)}
   <div class="pin home" id="homepin" aria-hidden="true"><p class="tagline mono">Мадейра · <i>мы здесь</i></p></div>
 </section>
 
-<section id="canary" class="stop" data-log="01 / 08 · Канары">
+<section id="canary" class="stop" data-log="01 / 13 · Канары">
   <div class="inner rise">
-    <p class="mono log"><span>01 / 08</span><span>Канары</span><span>Испания · Атлантика</span></p>
+    <p class="mono log"><span>01 / 13</span><span>Канары</span><span>Испания · Атлантика</span></p>
     <h2>Острова вечной весны</h2>
     <p class="text">Лансароте, Фуэртевентура, Тенерифе. Зимой здесь днём около +20, поэтому сезон не кончается. Чёрные вулканы, дюны и длинные пляжи у Атлантики.</p>
     <p class="from"><b data-price="canary" hidden></b><span data-count="canary">Новые туры появляются каждый день</span></p>
@@ -240,9 +246,9 @@ footer a{color:var(--ink)}
   </figure>
 </section>
 
-<section id="mallorca" class="stop" data-log="02 / 08 · Майорка">
+<section id="mallorca" class="stop" data-log="02 / 13 · Майорка">
   <div class="inner rise">
-    <p class="mono log"><span>02 / 08</span><span>Майорка</span><span>Испания · Балеары</span></p>
+    <p class="mono log"><span>02 / 13</span><span>Майорка</span><span>Испания · Балеары</span></p>
     <h2>Бухты с бирюзовой водой</h2>
     <p class="text">Главный остров Балеар: маленькие бухты между скал, горы Серра-де-Трамунтана и старая Пальма. Из Германии лететь около двух часов.</p>
     <p class="from"><b data-price="mallorca" hidden></b><span data-count="mallorca">Новые туры появляются каждый день</span></p>
@@ -256,9 +262,9 @@ footer a{color:var(--ink)}
   </figure>
 </section>
 
-<section id="tunisia" class="stop" data-log="03 / 08 · Тунис">
+<section id="tunisia" class="stop" data-log="03 / 13 · Тунис">
   <div class="inner rise">
-    <p class="mono log"><span>03 / 08</span><span>Тунис</span><span>Остров Джерба</span></p>
+    <p class="mono log"><span>03 / 13</span><span>Тунис</span><span>Остров Джерба</span></p>
     <h2>Остров песка и пальм</h2>
     <p class="text">Джерба лежит на юге Туниса: широкие песчаные пляжи, пальмы и белые дома. Отели здесь в основном «всё включено», а цены обычно ниже, чем в Европе.</p>
     <p class="from"><b data-price="tunisia" hidden></b><span data-count="tunisia">Новые туры появляются каждый день</span></p>
@@ -272,9 +278,9 @@ footer a{color:var(--ink)}
   </figure>
 </section>
 
-<section id="malta" class="stop" data-log="04 / 08 · Мальта">
+<section id="malta" class="stop" data-log="04 / 13 · Мальта">
   <div class="inner rise">
-    <p class="mono log"><span>04 / 08</span><span>Мальта</span><span>Средиземное море</span></p>
+    <p class="mono log"><span>04 / 13</span><span>Мальта</span><span>Средиземное море</span></p>
     <h2>Крепости и Голубая лагуна</h2>
     <p class="text">Маленькая страна посреди Средиземного моря: Валлетта за крепостными стенами рыцарей и Голубая лагуна на острове Комино. Сюда летают и на выходные.</p>
     <p class="from"><b data-price="malta" hidden></b><span data-count="malta">Новые туры появляются каждый день</span></p>
@@ -288,9 +294,9 @@ footer a{color:var(--ink)}
   </figure>
 </section>
 
-<section id="turkey" class="stop" data-log="05 / 08 · Турция">
+<section id="turkey" class="stop" data-log="05 / 13 · Турция">
   <div class="inner rise">
-    <p class="mono log"><span>05 / 08</span><span>Турция</span><span>Анталья · Алания</span></p>
+    <p class="mono log"><span>05 / 13</span><span>Турция</span><span>Анталья · Алания</span></p>
     <h2>Всё включено у тёплого моря</h2>
     <p class="text">Анталья и Алания: длинные пляжи под горами Тавр и отели, где всё уже в цене. Купаются здесь с мая по октябрь, а зимой цены самые низкие.</p>
     <p class="from"><b data-price="turkey" hidden></b><span data-count="turkey">Новые туры появляются каждый день</span></p>
@@ -304,9 +310,9 @@ footer a{color:var(--ink)}
   </figure>
 </section>
 
-<section id="egypt" class="stop" data-log="06 / 08 · Египет">
+<section id="egypt" class="stop" data-log="06 / 13 · Египет">
   <div class="inner rise">
-    <p class="mono log"><span>06 / 08</span><span>Египет</span><span>Красное море</span></p>
+    <p class="mono log"><span>06 / 13</span><span>Египет</span><span>Красное море</span></p>
     <h2>Лето посреди зимы</h2>
     <p class="text">Хургада, Марса-Алам, Шарм-эль-Шейх. Красное море тёплое круглый год, а коралловые рифы начинаются прямо у берега. Маску берите с собой.</p>
     <p class="from"><b data-price="egypt" hidden></b><span data-count="egypt">Новые туры появляются каждый день</span></p>
@@ -320,9 +326,89 @@ footer a{color:var(--ink)}
   </figure>
 </section>
 
-<section id="dominicana" class="stop" data-log="07 / 08 · Доминикана">
+<section id="africa" class="stop" data-log="07 / 13 · Африка">
   <div class="inner rise">
-    <p class="mono log"><span>07 / 08</span><span>Доминикана</span><span>Пунта-Кана</span></p>
+    <p class="mono log"><span>07 / 13</span><span>Африка</span><span>Занзибар · Индийский океан</span></p>
+    <h2>Белые пляжи Индийского океана</h2>
+    <p class="text">Занзибар лежит у берегов Танзании: белый песок, бирюзовые отмели и старый Каменный город. Сухо здесь с июня по октябрь и в январе и феврале.</p>
+    <p class="from"><b data-price="africa" hidden></b><span data-count="africa">Новые туры появляются каждый день</span></p>
+    <a class="more" href="#all" data-to="africa">Туры в Африку</a>
+  </div>
+  <figure class="pin" data-pin="africa">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/White_sandy_beach_at_Nungwi%2C_Zanzibar.jpg/960px-White_sandy_beach_at_Nungwi%2C_Zanzibar.jpg" alt="Белый пляж Нунгви на Занзибаре" width="960" height="640" decoding="async">
+      <figcaption><b>Африка</b><span data-price="africa" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="india" class="stop" data-log="08 / 13 · Индия">
+  <div class="inner rise">
+    <p class="mono log"><span>08 / 13</span><span>Индия</span><span>Гоа · Аравийское море</span></p>
+    <h2>Гоа: пляжи и закаты</h2>
+    <p class="text">Гоа считается главным курортным штатом Индии: десятки километров пляжей у Аравийского моря. Сезон идёт с ноября по март, когда сухо и около +30.</p>
+    <p class="from"><b data-price="india" hidden></b><span data-count="india">Новые туры появляются каждый день</span></p>
+    <a class="more" href="#all" data-to="india">Туры в Индию</a>
+  </div>
+  <figure class="pin" data-pin="india">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sunloungers_at_Palolem_beach.jpg/960px-Sunloungers_at_Palolem_beach.jpg" alt="Лежаки под пальмами на пляже Палолем, Гоа" width="960" height="640" decoding="async">
+      <figcaption><b>Индия</b><span data-price="india" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="thailand" class="stop" data-log="09 / 13 · Таиланд">
+  <div class="inner rise">
+    <p class="mono log"><span>09 / 13</span><span>Таиланд</span><span>Пхукет · Андаманское море</span></p>
+    <h2>Зима под пальмами</h2>
+    <p class="text">Пхукет, Краби, Самуи: тёплое море, острова со скалами и уличная еда на каждом шагу. На Пхукете сухой сезон идёт с ноября по апрель.</p>
+    <p class="from"><b data-price="thailand" hidden></b><span data-count="thailand">Новые туры появляются каждый день</span></p>
+    <a class="more" href="#all" data-to="thailand">Туры в Таиланд</a>
+  </div>
+  <figure class="pin" data-pin="thailand">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Karon_View_Point_05.jpg/960px-Karon_View_Point_05.jpg" alt="Пляжи Пхукета со смотровой площадки Карон" width="960" height="640" decoding="async">
+      <figcaption><b>Таиланд</b><span data-price="thailand" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="philippines" class="stop" data-log="10 / 13 · Филиппины">
+  <div class="inner rise">
+    <p class="mono log"><span>10 / 13</span><span>Филиппины</span><span>Боракай</span></p>
+    <h2>Семь тысяч островов</h2>
+    <p class="text">Боракай, Палаван, Себу: белый песок, лагуны между скал и известные места для дайвинга. Сухой сезон идёт с декабря по май.</p>
+    <p class="from"><b data-price="philippines" hidden></b><span data-count="philippines">Новые туры появляются каждый день</span></p>
+    <a class="more" href="#all" data-to="philippines">Туры на Филиппины</a>
+  </div>
+  <figure class="pin" data-pin="philippines">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Boracay_White_Beach_in_day_%28985286231%29.jpg/960px-Boracay_White_Beach_in_day_%28985286231%29.jpg" alt="Белый пляж на острове Боракай" width="960" height="640" decoding="async">
+      <figcaption><b>Филиппины</b><span data-price="philippines" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="mexico" class="stop" data-log="11 / 13 · Мексика">
+  <div class="inner rise">
+    <p class="mono log"><span>11 / 13</span><span>Мексика</span><span>Канкун</span></p>
+    <h2>Карибское море и пирамиды майя</h2>
+    <p class="text">Канкун стоит на узкой косе между лагуной и Карибским морем. Рядом пирамиды Чичен-Ицы и сеноты, природные колодцы с прозрачной водой.</p>
+    <p class="from"><b data-price="mexico" hidden></b><span data-count="mexico">Новые туры появляются каждый день</span></p>
+    <a class="more" href="#all" data-to="mexico">Туры в Мексику</a>
+  </div>
+  <figure class="pin" data-pin="mexico">
+    <div class="card">
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg" alt="Отели и пляж Канкуна" width="960" height="640" decoding="async">
+      <figcaption><b>Мексика</b><span data-price="mexico" hidden></span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="dominicana" class="stop" data-log="12 / 13 · Доминикана">
+  <div class="inner rise">
+    <p class="mono log"><span>12 / 13</span><span>Доминикана</span><span>Пунта-Кана</span></p>
     <h2>Белый песок и пальмы</h2>
     <p class="text">Пунта-Кана на востоке острова: десятки километров белых пляжей с кокосовыми пальмами и тёплая вода круглый год. Сюда летают из Канады, США и Европы.</p>
     <p class="from"><b data-price="dominicana" hidden></b><span data-count="dominicana">Новые туры появляются каждый день</span></p>
@@ -336,18 +422,18 @@ footer a{color:var(--ink)}
   </figure>
 </section>
 
-<section id="mexico" class="stop" data-log="08 / 08 · Мексика">
+<section id="samerica" class="stop" data-log="13 / 13 · Южная Америка">
   <div class="inner rise">
-    <p class="mono log"><span>08 / 08</span><span>Мексика</span><span>Канкун</span></p>
-    <h2>Карибское море и пирамиды майя</h2>
-    <p class="text">Канкун стоит на узкой косе между лагуной и Карибским морем. Рядом пирамиды Чичен-Ицы и сеноты, природные колодцы с прозрачной водой.</p>
-    <p class="from"><b data-price="mexico" hidden></b><span data-count="mexico">Новые туры появляются каждый день</span></p>
-    <a class="more" href="#all" data-to="mexico">Туры в Мексику</a>
+    <p class="mono log"><span>13 / 13</span><span>Южная Америка</span><span>Бразилия · Рио-де-Жанейро</span></p>
+    <h2>Рио и океан</h2>
+    <p class="text">Бразилия для первой поездки: Рио-де-Жанейро с пляжем Копакабана, горой Сахарная голова и статуей Христа над городом. Лето здесь с декабря по март.</p>
+    <p class="from"><b data-price="samerica" hidden></b><span data-count="samerica">Новые туры появляются каждый день</span></p>
+    <a class="more" href="#all" data-to="samerica">Туры в Южную Америку</a>
   </div>
-  <figure class="pin" data-pin="mexico">
+  <figure class="pin" data-pin="samerica">
     <div class="card">
-      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg" alt="Отели и пляж Канкуна" width="960" height="640" decoding="async">
-      <figcaption><b>Мексика</b><span data-price="mexico" hidden></span></figcaption>
+      <img data-src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rio_de_Janeiro%2C_Copacabana_Beach%2C_Morro_da_Urca%2C_and_Cristo_Redentor_from_P%C3%A3o_de_A%C3%A7%C3%BAcar_%2815929750801%29.jpg/960px-Rio_de_Janeiro%2C_Copacabana_Beach%2C_Morro_da_Urca%2C_and_Cristo_Redentor_from_P%C3%A3o_de_A%C3%A7%C3%BAcar_%2815929750801%29.jpg" alt="Копакабана и Рио-де-Жанейро с горы Сахарная голова" width="960" height="640" decoding="async">
+      <figcaption><b>Южная Америка</b><span data-price="samerica" hidden></span></figcaption>
     </div>
   </figure>
 </section>
@@ -365,6 +451,15 @@ footer a{color:var(--ink)}
       <div class="tours" id="list"></div>
       <p class="center"><button class="btn ghost" id="more" type="button" hidden>Показать ещё</button></p>
       <a class="more" href="https://t.me/goryashie_dvoenaostrove">Новые туры каждый день в Telegram</a>
+    </section>
+
+    <section class="block ask" id="help">
+      <div class="head">
+        <p class="mono">Сделаем за вас</p>
+        <h2>Не хотите разбираться сами?</h2>
+        <p>Аренда машины, страховки, билеты, отели, экскурсии: сделаем это за вас.</p>
+      </div>
+      <a class="btn" href="#help" data-help>Доверить нам</a>
     </section>
 
     <section class="block">
@@ -411,16 +506,17 @@ footer a{color:var(--ink)}
       <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Горящие туры | Двое на острове</a></p>
       <p>Ссылки на сайте партнёрские: если вы что-то купите, мы получим небольшую комиссию, цена для вас не меняется.</p>
       <p>Реклама. Discover Car Hire Ltd., ИНН LV40103690968; GetYourGuide Deutschland GmbH, ИНН DE276456081; IT Travel LP, ИНН SL024264; Airgsm Pte Ltd, ИНН 201836421Z.</p>
-      <p>Снимки Земли: NASA Earth Observatory (Blue Marble, Black Marble). Фото курортов (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Playa_Papagayo_2014_02.jpg" rel="noopener">Канары</a> — Axel Cotón Gutiérrez, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Cala_Molins.jpg" rel="noopener">Майорка</a> — Josi, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Djerba_el_mouradi_menzel_hotel_beach-5.jpg" rel="noopener">Тунис</a> — SuperManu, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_(Comino)_04_ies.jpg" rel="noopener">Мальта</a> — Frank Vincentz, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Kleopatra_Beach,_Alanya,_T%C3%BCrkiye.jpg" rel="noopener">Турция</a> — Julian Lupyan, CC0; <a href="https://commons.wikimedia.org/wiki/File:Red_sea_coast,_Makadi_bay.jpg" rel="noopener">Египет</a> — Dirgela, CC0; <a href="https://commons.wikimedia.org/wiki/File:Playa_Bibijagua,_Punta_Cana_23000,_Dominican_Republic_-_panoramio_(3).jpg" rel="noopener">Доминикана</a> — carlos adan, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22179809191).jpg" rel="noopener">Мексика</a> — dronepicr, CC BY 2.0.</p>
+      <p>Снимки Земли: NASA Earth Observatory (Blue Marble, Black Marble). Фото курортов (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:Playa_Papagayo_2014_02.jpg" rel="noopener">Канары</a> — Axel Cotón Gutiérrez, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Cala_Molins.jpg" rel="noopener">Майорка</a> — Josi, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Djerba_el_mouradi_menzel_hotel_beach-5.jpg" rel="noopener">Тунис</a> — SuperManu, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_(Comino)_04_ies.jpg" rel="noopener">Мальта</a> — Frank Vincentz, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Kleopatra_Beach,_Alanya,_T%C3%BCrkiye.jpg" rel="noopener">Турция</a> — Julian Lupyan, CC0; <a href="https://commons.wikimedia.org/wiki/File:Red_sea_coast,_Makadi_bay.jpg" rel="noopener">Египет</a> — Dirgela, CC0; <a href="https://commons.wikimedia.org/wiki/File:White_sandy_beach_at_Nungwi,_Zanzibar.jpg" rel="noopener">Африка</a> — ObonyoML, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Sunloungers_at_Palolem_beach.jpg" rel="noopener">Индия</a> — Ravi Dwivedi, CC BY-SA 4.0; <a href="https://commons.wikimedia.org/wiki/File:Karon_View_Point_05.jpg" rel="noopener">Таиланд</a> — ADwarf, общественное достояние; <a href="https://commons.wikimedia.org/wiki/File:Boracay_White_Beach_in_day_(985286231).jpg" rel="noopener">Филиппины</a> — Angelo Juan Ramos, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22179809191).jpg" rel="noopener">Мексика</a> — dronepicr, CC BY 2.0; <a href="https://commons.wikimedia.org/wiki/File:Playa_Bibijagua,_Punta_Cana_23000,_Dominican_Republic_-_panoramio_(3).jpg" rel="noopener">Доминикана</a> — carlos adan, CC BY-SA 3.0; <a href="https://commons.wikimedia.org/wiki/File:Rio_de_Janeiro,_Copacabana_Beach,_Morro_da_Urca,_and_Cristo_Redentor_from_P%C3%A3o_de_A%C3%A7%C3%BAcar_(15929750801).jpg" rel="noopener">Южная Америка</a> — Arian Zwegers, CC BY 2.0.</p>
     </footer>
   </div>
 </main>
 
 <script>window.LANG="ru";window.BASE="";
-window.MIR={"tx":{"reg":{"madeira":"Мадейра","canary":"Канары","mallorca":"Майорка","tunisia":"Тунис","malta":"Мальта","turkey":"Турция","egypt":"Египет","dominicana":"Доминикана","mexico":"Мексика"},"from":{"de":"Из Германии","pl":"Из Польши","uk":"Из Англии","pt":"Из Португалии","ca":"Из Канады","us":"Из США","other":"Из других стран"},"any":{"to":"Все направления","from":"Откуда угодно","max":"Любой"},"fTo":"Куда","fFrom":"Откуда летите","fMax":"Бюджет на человека","fSort":"Порядок","sortPrice":"Сначала дешёвые","sortNew":"Сначала новые","upTo":"до ","dep":"Вылет: ","look":"Смотреть тур","priceOn":"Цена на ","changes":", меняется каждый день","found":"Нашли ","tours":["тур","тура","туров"],"now":" сейчас","fromPrice":"от ≈","none":"По этим фильтрам сейчас пусто. Уберите один из них или напишите нам в Telegram, подберём.","reset":"Сбросить фильтры","more":"Показать ещё","fail":"Не получилось загрузить туры. Обновите страницу или загляните в наш Telegram: там все туры."},"photo":{"canary":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Playa_Papagayo_2014_02.jpg/960px-Playa_Papagayo_2014_02.jpg","mallorca":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Cala_Molins.jpg/960px-Cala_Molins.jpg","tunisia":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Djerba_el_mouradi_menzel_hotel_beach-5.jpg/960px-Djerba_el_mouradi_menzel_hotel_beach-5.jpg","malta":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg/960px-Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg","turkey":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg/960px-Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg","egypt":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Red_sea_coast%2C_Makadi_bay.jpg/960px-Red_sea_coast%2C_Makadi_bay.jpg","dominicana":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg/960px-Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg","mexico":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg","madeira":"sat-s.jpg"}};</script>
+window.MIR={"tx":{"reg":{"madeira":"Мадейра","canary":"Канары","mallorca":"Майорка","tunisia":"Тунис","malta":"Мальта","turkey":"Турция","egypt":"Египет","africa":"Африка","india":"Индия","thailand":"Таиланд","philippines":"Филиппины","mexico":"Мексика","dominicana":"Доминикана","samerica":"Южная Америка"},"from":{"de":"Из Германии","pl":"Из Польши","uk":"Из Англии","pt":"Из Португалии","ca":"Из Канады","us":"Из США","other":"Из других стран"},"any":{"to":"Все направления","from":"Откуда угодно","max":"Любой"},"fTo":"Куда","fFrom":"Откуда летите","fMax":"Бюджет на человека","fSort":"Порядок","sortPrice":"Сначала дешёвые","sortNew":"Сначала новые","upTo":"до ","dep":"Вылет: ","look":"Смотреть тур","priceOn":"Цена на ","changes":", меняется каждый день","found":"Нашли ","tours":["тур","тура","туров"],"now":" сейчас","fromPrice":"от ≈","none":"По этим фильтрам сейчас пусто. Уберите один из них или оставьте заявку ниже, подберём.","reset":"Сбросить фильтры","more":"Показать ещё","fail":"Не получилось загрузить туры. Обновите страницу или загляните в наш Telegram: там все туры."},"photo":{"canary":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Playa_Papagayo_2014_02.jpg/960px-Playa_Papagayo_2014_02.jpg","mallorca":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Cala_Molins.jpg/960px-Cala_Molins.jpg","tunisia":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Djerba_el_mouradi_menzel_hotel_beach-5.jpg/960px-Djerba_el_mouradi_menzel_hotel_beach-5.jpg","malta":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg/960px-Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg","turkey":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg/960px-Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg","egypt":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Red_sea_coast%2C_Makadi_bay.jpg/960px-Red_sea_coast%2C_Makadi_bay.jpg","dominicana":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg/960px-Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg","mexico":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg","madeira":"sat-s.jpg","thailand":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Karon_View_Point_05.jpg/960px-Karon_View_Point_05.jpg","india":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sunloungers_at_Palolem_beach.jpg/960px-Sunloungers_at_Palolem_beach.jpg","philippines":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Boracay_White_Beach_in_day_%28985286231%29.jpg/960px-Boracay_White_Beach_in_day_%28985286231%29.jpg","africa":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/White_sandy_beach_at_Nungwi%2C_Zanzibar.jpg/960px-White_sandy_beach_at_Nungwi%2C_Zanzibar.jpg","samerica":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rio_de_Janeiro%2C_Copacabana_Beach%2C_Morro_da_Urca%2C_and_Cristo_Redentor_from_P%C3%A3o_de_A%C3%A7%C3%BAcar_%2815929750801%29.jpg/960px-Rio_de_Janeiro%2C_Copacabana_Beach%2C_Morro_da_Urca%2C_and_Cristo_Redentor_from_P%C3%A3o_de_A%C3%A7%C3%BAcar_%2815929750801%29.jpg"}};</script>
 <script src="stats.js?v=1" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="globe.js?v=1"></script>
-<script src="mir.js?v=1"></script>
+<script src="globe.js?v=2"></script>
+<script src="mir.js?v=2"></script>
+<script src="help.js?v=1" defer></script>
 </body>
 </html>

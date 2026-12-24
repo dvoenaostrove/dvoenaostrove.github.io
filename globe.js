@@ -14,16 +14,21 @@
   /* ---------- маршрут: первая и последняя точки это общий вид планеты ---------- */
   var HOME = { lat: 32.75, lon: -16.95 };                  // Мадейра
   var K = [
-    { id: 'top',        lat: 37.0,  lon: -5.0,  far: 1 },
-    { id: 'canary',     lat: 28.75, lon: -13.85 },
-    { id: 'mallorca',   lat: 39.60, lon: 2.95 },
-    { id: 'tunisia',    lat: 33.80, lon: 10.90 },
-    { id: 'malta',      lat: 35.92, lon: 14.40 },
-    { id: 'turkey',     lat: 36.62, lon: 31.55 },
-    { id: 'egypt',      lat: 26.70, lon: 34.00 },
-    { id: 'dominicana', lat: 18.58, lon: -68.37 },
-    { id: 'mexico',     lat: 21.13, lon: -86.75 },
-    { id: 'tours',      lat: 27.0,  lon: -32.0, far: 1 }
+    { id: 'top',         lat: 37.0,   lon: -5.0,   far: 1 },
+    { id: 'canary',      lat: 28.75,  lon: -13.85 },
+    { id: 'mallorca',    lat: 39.60,  lon: 2.95 },
+    { id: 'tunisia',     lat: 33.80,  lon: 10.90 },
+    { id: 'malta',       lat: 35.92,  lon: 14.40 },
+    { id: 'turkey',      lat: 36.62,  lon: 31.55 },
+    { id: 'egypt',       lat: 26.70,  lon: 34.00 },
+    { id: 'africa',      lat: -6.16,  lon: 39.35 },
+    { id: 'india',       lat: 15.40,  lon: 73.90 },
+    { id: 'thailand',    lat: 7.88,   lon: 98.39 },
+    { id: 'philippines', lat: 11.97,  lon: 121.92 },
+    { id: 'mexico',      lat: 21.13,  lon: -86.75 },
+    { id: 'dominicana',  lat: 18.58,  lon: -68.37 },
+    { id: 'samerica',    lat: -22.95, lon: -43.20 },
+    { id: 'tours',       lat: 27.0,   lon: -32.0,  far: 1 }
   ];
 
   /* ---------- прокрутка → положение на маршруте (работает и без 3D) ---------- */
