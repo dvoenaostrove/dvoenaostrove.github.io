@@ -142,6 +142,12 @@ p{margin:0}
 .fgroup{display:flex;flex-direction:column;gap:9px}
 .fgroup>.mono{color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;scroll-margin-top:90px}
+.fbar .found{margin:0}
+.fbar .chips{flex-basis:100%}
+.ftog{font:inherit;font-weight:600;font-size:16px;cursor:pointer;min-height:48px}
+.filters[hidden],.fbar .chips[hidden]{display:none}
+.filters .btn{align-self:flex-start;border:0;font:inherit;font-weight:600;cursor:pointer}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(243,236,223,.05);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer}
 .chip b{font-weight:500}
 .chip span{font:500 12px/1 var(--mono);color:var(--soft)}
@@ -448,9 +454,9 @@ footer a{color:var(--ink)}
       <div class="head">
         <p class="mono">Усі тури</p>
         <h2>Оберіть свій</h2>
-        <p>Усі свіжі тури зібрані тут. Натискайте кнопки, щоб залишити тільки ті, що підходять: куди, звідки й на який бюджет.</p>
+        <p>Свіжі тури, спочатку найдешевші. Хочете звузити вибір? Відкрийте фільтри.</p>
       </div>
-      <div class="filters" id="filters" aria-label="Усі тури"></div>
+      <div class="filters" id="filters" hidden aria-label="Усі тури"></div>
       <p class="found" id="found" aria-live="polite">Завантажуємо свіжі тури…</p>
       <div class="tours" id="list"></div>
       <p class="center"><button class="btn ghost" id="more" type="button" hidden>Показати ще</button></p>
@@ -522,7 +528,7 @@ window.MIR={"tx":{"reg":{"madeira":"Мадейра","canary":"Канари","mal
 <script src="../stats.js?v=2" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../globe.js?v=2"></script>
-<script src="../mir.js?v=4"></script>
+<script src="../mir.js?v=5"></script>
 <script src="../help.js?v=1p" defer></script>
 </body>
 </html>
