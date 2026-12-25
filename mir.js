@@ -185,6 +185,31 @@
     return a;
   }
 
+  /* ---------- фильтры свёрнуты: сначала туры, кнопки открывает тот, кому они нужны ---------- */
+  var FT = UK ? { open: 'Фільтри', close: 'Сховати фільтри', show: 'Показати ', drop: 'Прибрати: ' } : { open: 'Фильтры', close: 'Скрыть фильтры', show: 'Показать ', drop: 'Убрать: ' };
+  var bar = el('div', 'fbar'), tog = el('button', 'btn ghost ftog'), picked = el('div', 'chips');
+  tog.type = 'button'; tog.setAttribute('aria-controls', 'filters');
+  fbox.parentNode.insertBefore(bar, fbox); bar.appendChild(tog); bar.appendChild(info); bar.appendChild(picked);
+  function openF(on) { fbox.hidden = !on; tog.setAttribute('aria-expanded', String(on)); label(); }
+  function label() {
+    var n = (st.to !== 'all') + (st.from !== 'all') + !!st.max;
+    tog.textContent = fbox.hidden ? FT.open + (n ? ' · ' + n : '') : FT.close;
+  }
+  tog.addEventListener('click', function () { openF(fbox.hidden); pickedRow(); });
+  openF(false);
+  /* выбранное видно и при закрытых фильтрах, снимается одним нажатием */
+  function pickedRow() {
+    picked.textContent = '';
+    [['to', 'all', regionName(st.to)], ['from', 'all', T.from[st.from]], ['max', 0, T.upTo + st.max + ' €']].forEach(function (x) {
+      if (st[x[0]] === x[1]) return;
+      var b = el('button', 'chip'); b.type = 'button'; b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', FT.drop + x[2]);
+      b.appendChild(el('b', null, x[2])); b.appendChild(el('span', null, '✕'));
+      b.addEventListener('click', function () { st[x[0]] = x[1]; st.shown = PAGE; remember(); render(); tog.focus({ preventScroll: true }); });
+      picked.appendChild(b);
+    });
+    picked.hidden = !picked.childNodes.length || !fbox.hidden;
+  }
+
   /* ---------- кнопки-фильтры ---------- */
   function group(title, key, opts) {
     var g = el('div', 'fgroup');
@@ -232,6 +257,11 @@
       ? function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); }
       : function (a, b) { return a._order - b._order; });
 
+    var done = el('button', 'btn', FT.show + plural(list.length, T.tours)); done.type = 'button';
+    done.addEventListener('click', function () { openF(false); pickedRow(); bar.scrollIntoView({ block: 'start' }); tog.focus({ preventScroll: true }); });
+    if (list.length) fbox.appendChild(done);
+    label(); pickedRow();
+
     box.textContent = '';
     info.textContent = '';
     if (!list.length) {
@@ -240,7 +270,7 @@
       info.appendChild(document.createTextNode(T.found + plural(list.length, T.tours) + '. '));
       list.slice(0, st.shown).forEach(function (t) { box.appendChild(card(t)); });
     }
-    if (st.to !== 'all' || st.from !== 'all' || st.max) {
+    if ((st.to !== 'all') + (st.from !== 'all') + !!st.max > (fbox.hidden && list.length ? 1 : 0)) {
       var r = el('button', 'reset', T.reset); r.type = 'button';
       r.addEventListener('click', function () { st.to = 'all'; st.from = 'all'; st.max = 0; st.shown = PAGE; remember(); render(); });
       info.appendChild(r);
