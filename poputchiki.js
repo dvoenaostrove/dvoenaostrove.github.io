@@ -1,7 +1,7 @@
 /* Двое на острове: «Попутчики». Анкета, подбор и анонимный чат.
-   Сервер: Google Apps Script владельца сайта. Ключ от анкеты хранится в этом браузере (dn_mate) и в ссылке из письма. */
+   Сервер: Google Apps Script в аккаунте сайта (dvoenaostrove). Ключ от анкеты хранится в этом браузере (dn_mate) и в ссылке из письма. */
 (function () {
-  var EP = window.PT_EP || "https://script.google.com/macros/s/AKfycbwWSW3b_JBXwRSuh2veCal_BtkfYe6LcTR-cn5C8jzsnsTkqzhj_QMSq4IM-uoxwwNk/exec";
+  var EP = window.PT_EP || "https://script.google.com/macros/s/AKfycbxLHW8Nh8gH60JMRfJNk0G4XZoPyix_GuYJKHl9wMwMc4QWVWWlKpR5QpIAg7FqzLM/exec";
   var UK = window.LANG === "uk", N = "\u00a0";
   var $ = function (id) { return document.getElementById(id); }, f = $("pf");
   function L(r, u) { return UK ? u : r; }
