@@ -268,6 +268,7 @@ footer a{color:var(--ink)}
 @media (max-width:560px){.verify{padding:18px 16px}.verify div{grid-template-columns:minmax(0,1fr) auto}.verify input{font-size:21px}}
 .tl{align-self:flex-start;color:inherit;font-weight:600;font-size:15.5px;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:5px}
 .ch-l{padding:10px 18px;border-bottom:1px solid var(--line)}.ch-l:empty{display:none}
+.verify .hint b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -313,7 +314,8 @@ footer a{color:var(--ink)}
         <label for="v-code" id="v-l"></label>
         <div><input id="v-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"><button class="btn" type="submit">Подтвердить</button></div>
         <span class="e" id="v-e" role="alert"></span>
-        <p class="hint">Письма нет? Загляните в «Спам» или <button type="button" class="reset" id="v-again">пришлите код ещё раз</button></p>
+        <p class="hint">Письмо придёт с адреса <b>dvoenaostrove@gmail.com</b>. Адрес новый, поэтому оно может попасть в папку «Спам». Найдите его там и нажмите «Не спам», тогда и письма о новых сообщениях не потеряются.</p>
+        <p class="hint">Письма нет и там? <button type="button" class="reset" id="v-again">Пришлите код ещё раз</button></p>
       </form>
       <div id="lists">
         <div class="sub" id="cl-w" hidden><h3>Ваши чаты</h3><div class="clist" id="cl"></div></div>
@@ -425,7 +427,7 @@ footer a{color:var(--ink)}
         <details><summary>Как мы оплатим один тур на двоих?</summary><p>Обычно тур бронирует и оплачивает один человек, а второй отдаёт ему свою половину. Как именно и когда, договоритесь между собой до брони.</p></details>
         <details><summary>А если пока никто не подходит?</summary><p>Анкета останется на сайте. Как только появится подходящий человек, вам придёт письмо.</p></details>
         <details><summary>Это сайт знакомств?</summary><p>Нет. Анкета привязана к поездке, а цель простая: разделить номер и цену.</p></details>
-        <details><summary>Как удалить анкету?</summary><p>Откройте свою анкету по ссылке из письма и нажмите «Удалить анкету». Вместе с ней исчезнут и чаты. После поездки всё удалится само.</p></details>
+        <details><summary>Как удалить анкету?</summary><p>Откройте эту страницу на том же устройстве или перейдите по ссылке из письма о сообщении и нажмите «Удалить анкету». Вместе с ней исчезнут и чаты. После поездки всё удалится само.</p></details>
       </div>
     </section>
 
