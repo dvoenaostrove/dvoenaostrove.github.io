@@ -25,9 +25,24 @@
     var rnd = function (n) { return Math.random().toString(36).slice(2, 2 + n); };
     var vid = localStorage.getItem("dn_vid"); if (!vid) { vid = rnd(8); localStorage.setItem("dn_vid", vid); }
     var sid = sessionStorage.getItem("dn_sid"); if (!sid) { sid = rnd(6); sessionStorage.setItem("dn_sid", sid); }
-    var d = { t: "pv", p: location.pathname, s: src, r: h && !own ? h : "", m: /Mobi|Android|iPhone/i.test(ua) ? 1 : 0, l: document.documentElement.lang === "uk" ? "uk" : "ru", v: vid, k: sid };
-    var body = JSON.stringify(d);
-    if (navigator.sendBeacon) navigator.sendBeacon(EP, new Blob([body], { type: "text/plain" }));
-    else fetch(EP, { method: "POST", mode: "no-cors", body: body });
+    var send = function (page, ref) {
+      if (localStorage.getItem("dn_off") === "1") return;
+      var body = JSON.stringify({ t: "pv", p: page, s: src, r: ref, m: /Mobi|Android|iPhone/i.test(ua) ? 1 : 0, l: document.documentElement.lang === "uk" ? "uk" : "ru", v: vid, k: sid });
+      if (navigator.sendBeacon) navigator.sendBeacon(EP, new Blob([body], { type: "text/plain" }));
+      else fetch(EP, { method: "POST", mode: "no-cors", keepalive: true, body: body });
+    };
+    send(location.pathname, h && !own ? h : "");
+    /* нажатия на внешние ссылки: какой тур или сервис открыли. В таблице это строки «Клик: …» */
+    document.addEventListener("click", function (ev) {
+      try {
+        var a = ev.target.closest && ev.target.closest("a[href]"); if (!a) return;
+        var u = new URL(a.href, location.href);
+        if (!/^https?:$/.test(u.protocol) || /(^|\.)dvoenaostrove\.com$/.test(u.hostname)) return;
+        var to = u.hostname; try { if (u.searchParams.get("ued")) to = new URL(u.searchParams.get("ued")).hostname; } catch (e) {}
+        var card = a.closest(".tour"), h3 = card && card.querySelector("h3"), tour = a.getAttribute("data-tour") || (h3 && h3.textContent);
+        var name = String(tour || a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 42);
+        send((tour ? "Клик: тур · " : "Клик: ") + name + " → " + to.replace(/^www\./, "").slice(0, 20), "");
+      } catch (e) {}
+    }, true);
   } catch (e) {}
 })();
