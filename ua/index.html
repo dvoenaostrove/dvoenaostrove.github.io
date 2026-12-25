@@ -132,6 +132,21 @@ p{margin:0}
 .path.alt b i{color:var(--sun)}
 .path .arr{display:inline-block;animation:nudge 1.7s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+/* самые дешёвые туры на первом экране */
+.hot{width:100%;display:flex;flex-direction:column;gap:8px}
+.hot[hidden]{display:none}
+.hot .cap{font-size:15px;line-height:1.35;color:var(--ink)}
+.hot .cap b{font-weight:600}
+.hot .cap span{color:var(--soft)}
+.hot .rows{display:flex;flex-direction:column;gap:8px}
+.hot .row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:72px;padding-right:14px;border-radius:12px;overflow:hidden;text-decoration:none;background:rgba(6,22,31,.78);border:1px solid rgba(243,236,223,.28)}
+.hot .row:hover{border-color:var(--sun)}
+.hot .row img{width:72px;height:100%;min-height:72px;object-fit:cover;display:block}
+.hot .row .i{display:flex;flex-direction:column;gap:2px;padding:8px 0}
+.hot .row .i b{font-weight:600;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hot .row .i span{font-size:13.5px;line-height:1.3;color:var(--soft)}
+.hot .row .p{font:400 25px/1 var(--display);color:var(--sun);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hot .row .p i{font:600 17px/1 var(--body);font-style:normal;margin-left:6px;color:var(--ink)}
 .cue{display:flex;align-items:center;gap:12px;color:var(--soft);margin-top:10px}
 .cue::before{content:"";width:1px;height:34px;background:linear-gradient(var(--sun),transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
@@ -147,6 +162,15 @@ p{margin:0}
   .fork{grid-template-columns:1fr;gap:10px}
   .path{padding:13px 16px 14px}
   .path b{font-size:22px}
+  .hero{padding-top:116px}
+  .hero h1{font-size:30px}
+  .hero .inner{gap:14px}
+  .hero .log,.hero p.text{display:none}
+  .hero .fork{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .path{padding:12px 13px}
+  .hero .path b{font-size:18px}
+  .hero .path .t{display:none}
+  .hero .path .mono{font-size:11px;letter-spacing:.03em}
 }
 </style>
 <section id="top" class="stop hero" data-log="06:40 · перед світанком">
@@ -154,6 +178,10 @@ p{margin:0}
     <p class="mono log"><span>Мадейра</span><span>32°45′ пн. ш.</span><span>16°57′ зх. д.</span></p>
     <h1>Острів, на якому ми живемо</h1>
     <p class="text">Живемо на Мадейрі й щодня шукаємо вигідні тури. Тут усе для подорожі на острів: тури, готелі, авто, трансфер і екскурсії.</p>
+    <div class="hot" id="hot" hidden>
+      <p class="cap"><b>Найдешевші тури на Мадейру</b><br><span>Переліт і готель, з людини, якщо вдвох</span></p>
+      <div class="rows" id="hot-rows"></div>
+    </div>
     <div class="fork">
       <a class="path" id="godown" href="#arieiro">
         <span class="mono">Хочете на Мадейру?</span>
@@ -162,7 +190,7 @@ p{margin:0}
       </a>
       <a class="path alt" href="mir.html">
         <span class="mono">Хочете в інше місце?</span>
-        <b>Гарячі тури світом <i aria-hidden="true">→</i></b>
+        <b><span id="world-t">Гарячі тури світом</span> <i aria-hidden="true">→</i></b>
         <span class="t">Єгипет, Канари, Туреччина, Таїланд та інші напрямки.</span>
       </a>
     </div>
@@ -357,6 +385,7 @@ footer a{color:var(--ink)}
       <p>Посилання на сайті партнерські: якщо ви щось купите, ми отримаємо невелику комісію, ціна для вас не змінюється.</p>
       <p>Реклама. Discover Car Hire Ltd., ІПН LV40103690968; GetYourGuide Deutschland GmbH, ІПН DE276456081; IT Travel LP, ІПН SL024264; Airgsm Pte Ltd, ІПН 201836421Z.</p>
       <p>Рельєф: відкриті дані висот Terrain Tiles (SRTM, EU-DEM). Знімок острова: Sentinel-2 cloudless, EOX IT Services GmbH (містить змінені дані Copernicus Sentinel 2016).</p>
+      <p>Фото біля турів на першому екрані: <a href="https://commons.wikimedia.org/wiki/File:Cliffs_and_islets_of_Ponta_de_S%C3%A3o_Louren%C3%A7o_in_Cani%C3%A7al,_Machico,_Madeira,_2023_May.jpg" rel="noopener">Понта-де-Сан-Лоренсу</a>, автор Simo Räsänen (Ximonic), фрагменти, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</p>
     </footer>
   </div>
 </main>
@@ -390,19 +419,41 @@ footer a{color:var(--ink)}
       return Promise.all(names.map(function (n) { return fetch("../tours/" + n, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }));
     })
     .then(function (files) {
-      var today = new Date().toISOString().slice(0, 10), seen = {}, out = [];
+      var today = new Date().toISOString().slice(0, 10), seen = {}, out = [], world = 0;
       var yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+      var lastDay = files.reduce(function (m, fl) { var d = (fl && fl.date) || ""; return d >= yd && d > m ? d : m; }, "");
       files.forEach(function (fl) {
         if (!fl || !fl.tours) return;
         fl.tours.forEach(function (t) {
           var until = t.until || t.start, key = (t.hotel || "") + "|" + (t.dep || "");
+          if ((fl.date || "") === lastDay && t.eur > 0 && !(until && until < today) && !/Мадейр/.test(t.dest || "") && (!world || t.eur < world)) world = t.eur;
           if (!/^https:\/\//.test(t.url || "") || (until && until < today) || seen[t.url] || seen[key] || !/Мадейр/.test(t.dest || "")) return;
           seen[t.url] = seen[key] = 1; t._d = fl.date || ""; out.push(t);
         });
       });
       /* подборка обновляется каждый день: свежие (сегодня и вчера) и сначала дешёвые */
       var fresh = out.filter(function (t) { return t._d >= yd; });
-      if (fresh.length >= 3) out = fresh;
+      /* если за последний день набралось хотя бы три тура, вчерашние цены не показываем */
+      var last = fresh.reduce(function (m, t) { return t._d > m ? t._d : m; }, ""), newest = fresh.filter(function (t) { return t._d === last; });
+      if (newest.length >= 3) fresh = newest;
+      /* первый экран: три самых дешёвых тура в разных отелях, только с ценами за сегодня и вчера */
+      (function () {
+        var w = document.getElementById("world-t"); if (w && world) w.textContent = "Тури світом від " + world + "\u00a0€";
+        var hot = document.getElementById("hot"), rows = document.getElementById("hot-rows"), used = {}, n = 0; if (!hot || !rows) return;
+        fresh.sort(function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); }).forEach(function (t) {
+          if (n >= 3 || !(t.eur > 0) || used[t.hotel]) return;
+          used[t.hotel] = 1; n++;
+          var a = el("a", "row"), im = el("img"), i = el("span", "i"), p = el("span", "p", t.eur + "\u00a0€");
+          a.href = t.url; a.rel = "sponsored noopener"; a.target = "_blank"; a.setAttribute("data-tour", t.hotel || "");
+          im.src = "../hot" + n + ".jpg"; im.alt = ""; im.width = 72; im.height = 72;
+          i.appendChild(el("b", null, (t.dest_uk || t.dest).replace(/^[^,]+,\s*/, "")));
+          i.appendChild(el("span", null, "✈\u00a0" + [(t.dep_uk || t.dep), (t.dates_uk || uk(t.dates))].filter(Boolean).join(" · ")));
+          p.appendChild(el("i", null, "→"));
+          a.appendChild(im); a.appendChild(i); a.appendChild(p); rows.appendChild(a);
+        });
+        if (n) hot.hidden = false;
+      })();
+      if (fresh.length >= 3) out = fresh.slice();
       out.sort(function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); });
       if (!out.length) return;
       box.textContent = "";
@@ -444,7 +495,7 @@ footer a{color:var(--ink)}
 </script>
 <script src="../tour.js?v=2"></script>
 <script src="../help.js?v=1p" defer></script>
-<script src="../stats.js?v=2" defer></script>
+<script src="../stats.js?v=3" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../island.js?v=2"></script>
 </body>
