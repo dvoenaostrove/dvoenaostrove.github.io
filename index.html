@@ -420,7 +420,7 @@ footer a{color:var(--ink)}
 
       (function () {
         var st = document.createElement('style');
-        st.textContent = '.tour .foot{flex-direction:column;align-items:stretch;gap:14px}.tour .foot .btn{width:100%;min-height:48px;font-size:16px}.tour .price{font-size:36px}.tour .price small{font-size:15px;color:var(--ink)}' +
+        st.textContent = '.tour .foot.foot{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px}.tour .foot .solo{margin:0}.tour .foot .btn{width:100%;min-height:48px;font-size:16px}.tour .price{font-size:36px}.tour .price small{font-size:15px;color:var(--ink)}' +
           '.tour{container-type:inline-size}@container (max-width:340px){.tour .solo{flex-direction:column;align-items:flex-start!important}.tour .solo a{min-height:36px!important}}.tour .solo{padding-top:12px!important}.tour .solo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;padding-top:6px;border-top:1px solid var(--line);font-size:15.5px}' +
           '.tour .solo a{display:inline-flex;align-items:center;min-height:40px;color:var(--sun);font-weight:600;text-decoration:underline;text-underline-offset:4px}';
         document.head.appendChild(st);
