@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Попутчики: найти компанию в путешествие — Двое на острове</title>
+<meta name="description" content="Летите один? Найдите попутчика на тот же тур и те же даты: короткая анкета, анонимный чат на сайте, бесплатно. Вдвоём тур обходится дешевле.">
+<link rel="canonical" href="https://dvoenaostrove.com/poputchiki.html">
+<link rel="alternate" hreflang="ru" href="https://dvoenaostrove.com/poputchiki.html">
+<link rel="alternate" hreflang="uk" href="https://dvoenaostrove.com/ua/poputchiki.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Prata&display=swap" rel="stylesheet">
+<style>
+/* Тот же мир, что на главной: ночной океан, тёплый белый текст, солнце как единственный акцент. Здесь вместо острова вся планета. */
+:root{
+  color-scheme:dark;
+  --deep:#06161f; --ink:#f3ecdf; --soft:#c4c6c2; --sun:#ffb65c; --sea:#5fd0e8;
+  --line:rgba(243,236,223,.2);
+  --display:"Prata","Times New Roman",Georgia,serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--deep) linear-gradient(#071c28,#04121a 70%) fixed;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.2vw,88px);line-height:1.05}
+h2{font-size:clamp(30px,4.1vw,58px);line-height:1.1}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
+[hidden]{display:none!important}
+.mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--sun);color:#20140a;font-weight:600;text-decoration:none;text-align:center;border:0;font-family:inherit;font-size:inherit;cursor:pointer}
+.btn:hover{background:#ffc87f}
+.btn.ghost{background:rgba(6,22,31,.45);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(6,22,31,.7)}
+
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:62px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(rgba(6,22,31,.7),rgba(6,22,31,0));transition:background .4s}
+.landed .bar{background:rgba(6,22,31,.9)}
+.logo{font:400 20px/1 var(--display);text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{white-space:nowrap;font-size:15px;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
+.bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
+.bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+.bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:480px){.bar .en{display:none}}
+@media (max-width:1020px){.bar nav{display:none}}
+
+.land{position:relative;z-index:4;padding:16vh 0 0;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.82) 16rem)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+.block{padding:0 0 clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:26px;scroll-margin-top:88px}
+.head{display:flex;flex-direction:column;gap:12px;max-width:42rem}
+.head .mono{color:var(--sun)}
+.head p:last-child{color:var(--soft)}
+
+/* фильтры вместо опроса */
+.filters{display:flex;flex-direction:column;gap:18px;padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(6,22,31,.55)}
+.fgroup{display:flex;flex-direction:column;gap:9px}
+.fgroup>.mono{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(243,236,223,.05);color:var(--ink);font:inherit;font-size:15.5px;cursor:pointer}
+.chip b{font-weight:500}
+.chip span{font:500 12px/1 var(--mono);color:var(--soft)}
+.chip:hover{border-color:var(--sun)}
+.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#20140a}
+.chip[aria-pressed="true"] b{font-weight:600}
+.chip[aria-pressed="true"] span{color:#5a3a12}
+.chip:disabled{opacity:.38;cursor:default;border-color:var(--line)}
+.found{color:var(--soft);min-height:1.6em}
+.reset{background:none;border:0;border-bottom:1px solid var(--sun);padding:0 0 2px;color:var(--ink);font:inherit;cursor:pointer}
+.reset:hover{color:var(--sun)}
+.tours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tour{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#0a2230;overflow:hidden}
+.tour .ph{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0d3345,#15463f 60%,#5a4526)}
+.tour .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tour .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,22,31,0) 45%,rgba(6,22,31,.78))}
+.tour .ph span{position:absolute;left:14px;bottom:10px;z-index:1;color:var(--ink)}
+.tour .body{display:flex;flex-direction:column;gap:9px;padding:18px 20px 20px;flex:1}
+.tour .body>.mono{color:var(--soft)}
+.tour .where{color:var(--soft);font-size:15px}
+.tour .foot{margin-top:auto;padding-top:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price{font:400 32px/1 var(--display);font-variant-numeric:tabular-nums}
+.price small{display:block;font:400 13px/1.4 var(--body);color:var(--soft);margin-top:6px}
+.tour .btn{min-height:46px;padding:0 18px;font-size:15px}
+.tour .seen{font-size:12.5px;color:var(--soft);opacity:.8}
+.center{display:flex;justify-content:center}
+.widget{background:#fff;border-radius:14px;padding:8px;color:#262626;min-height:120px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:12px;background:rgba(243,236,223,.07);text-decoration:none;border:1px solid transparent}
+.tile:hover{border-color:var(--sun)}
+.tile b{font:400 21px/1.2 var(--display)}
+.tile span{font-size:14.5px;color:var(--soft)}
+.ask{align-items:flex-start;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+#help .btn{min-width:220px}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--ink)}
+@media (max-width:900px){.tours{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media (max-width:600px){.tours{grid-template-columns:1fr}.filters{padding:16px;gap:16px}.chips{gap:7px}.chip{min-height:40px;padding:0 12px;font-size:14.5px;gap:6px}}
+
+
+/* страница «Попутчики» */
+.bar{position:sticky;top:0;background:rgba(6,22,31,.92)}
+.intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,9vh,110px) 0 clamp(48px,8vh,88px)}
+.intro picture{position:absolute;inset:0;z-index:-2}
+.intro picture img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block}
+.intro::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,20,29,.93) 8%,rgba(5,20,29,.72) 52%,rgba(5,20,29,.35)),linear-gradient(rgba(6,22,31,0) 65%,#071b27)}
+.intro .cols{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.intro h1{font-size:clamp(38px,5vw,68px)}
+.intro .say{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.intro .say p{font-size:19px;max-width:33rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* сравнение: один номер, одна неделя, разная цена */
+.cmp{padding:26px 26px 22px;border-radius:16px;background:rgba(5,20,29,.86);border:1px solid rgba(243,236,223,.26);display:flex;flex-direction:column;gap:20px}
+.cmp .what{color:var(--soft);font-size:15.5px}
+.cmp .what b{display:block;color:var(--ink);font:400 22px/1.25 var(--display);margin-bottom:3px}
+.cmp dl{margin:0;display:flex;flex-direction:column;gap:18px}
+.cmp dl div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 14px}
+.cmp dt{font-size:17px}
+.cmp dd{margin:0;font:400 40px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp dl div::after{content:"";grid-column:1/-1;height:10px;border-radius:5px;background:rgba(243,236,223,.5);width:100%}
+.cmp .two dd{color:var(--sun)}
+.cmp .two::after{background:var(--sun);width:var(--w,64%)!important}
+.cmp .save{padding-top:16px;border-top:1px solid var(--line);font-size:18px}
+.cmp .save b{color:var(--sun);font-weight:600}
+.cmp small{color:var(--soft);font-size:13.5px;line-height:1.45}
+
+.page{position:relative;z-index:2;padding-top:clamp(40px,6vw,72px)}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps li{counter-increment:s;padding-top:16px;border-top:1px solid var(--sun);display:flex;flex-direction:column;gap:8px}
+.steps li::before{content:counter(s);font:400 30px/1 var(--display);color:var(--sun)}
+.steps b{font:400 21px/1.25 var(--display)}
+.steps span{color:var(--soft);font-size:16px}
+
+.two-col{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.anketa{display:flex;flex-direction:column;gap:30px}
+.anketa fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.anketa legend{font:400 25px/1.2 var(--display);padding:0;margin-bottom:18px}
+.f{display:flex;flex-direction:column;gap:9px}
+.f>label,.f>.l{font-weight:500;font-size:16.5px}
+.f .opt{color:var(--soft);font-weight:400}
+.f input,.f textarea{width:100%;min-height:52px;padding:11px 14px;border-radius:10px;border:1px solid rgba(243,236,223,.38);background:rgba(243,236,223,.06);color:var(--ink);font:inherit}
+.f textarea{min-height:104px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#9fa9a8;opacity:1}
+.f .e{color:#ffc987;font-size:15px}
+.f .e:empty{display:none}
+.f.bad input{border-color:var(--sun)}
+.pair{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.agree{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;font-size:15.5px;cursor:pointer}
+.f>.agree{font-weight:400;font-size:16px}
+.agree input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--sun)}
+.anketa .peek{padding:4px 0}
+.anketa .btn{width:100%;min-height:58px;font-size:18px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+.picked{display:flex;flex-direction:column;gap:7px;align-items:flex-start;padding:18px 20px;border-radius:14px;border:1px solid var(--sun);background:rgba(255,182,92,.07)}
+.picked .mono{color:var(--sun)}
+.picked .t{font:400 23px/1.25 var(--display)}
+.picked .reset{margin-top:6px;font-size:15.5px}
+
+/* так анкету увидит другой человек */
+.peek{position:sticky;top:90px;display:flex;flex-direction:column;gap:14px}
+.card{border-radius:16px;background:#f3ecdf;color:#14232b;padding:24px 24px 20px;display:flex;flex-direction:column;gap:14px}
+.card .who{font:400 29px/1.15 var(--display);overflow-wrap:anywhere}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 16px;font-size:16px}
+.card dt{color:#55656c}
+.card dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.card .say{margin:0;padding-top:14px;border-top:1px solid rgba(20,35,43,.18);overflow-wrap:anywhere;white-space:pre-line}
+.card .lock{padding-top:14px;border-top:1px dashed rgba(20,35,43,.4);font-size:15px;color:#55656c}
+.peek .hint{color:var(--soft);font-size:15px}
+.done{padding:34px 30px;border-radius:16px;border:1px solid var(--sun);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+
+/* подходящие люди и чат */
+[hidden]{display:none!important}
+#pary{scroll-margin-top:90px;outline:none}
+.mates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mates .card{height:100%}
+.mates .card .btn{margin-top:auto;width:100%}
+.card .fit{align-self:flex-start;padding:5px 11px;border-radius:8px;background:#d9e6dc;color:#1d4a33;font-size:14.5px;font-weight:600}
+.f>.opt{font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chat{border:1px solid rgba(243,236,223,.26);border-radius:16px;background:rgba(5,20,29,.7);display:flex;flex-direction:column;overflow:hidden;max-width:760px;width:100%}
+.ch-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ch-top div{text-align:center;min-width:0}.ch-top b{display:block;font:400 20px/1.2 var(--display)}.ch-top span{color:var(--soft);font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-top .reset{font-size:15px;min-height:40px;justify-self:start}.ch-top .reset:last-child{justify-self:end}
+.ch-tip{padding:11px 18px;background:rgba(255,182,92,.1);font-size:14.5px;color:var(--ink)}
+.ch-log{height:min(46vh,380px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.ch-log p{max-width:82%;padding:10px 14px;border-radius:14px;font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}
+.ch-log .me{align-self:flex-end;background:var(--sun);color:#20140a;border-bottom-right-radius:4px}
+.ch-log .it{align-self:flex-start;background:#f3ecdf;color:#14232b;border-bottom-left-radius:4px}
+.ch-log .typing{opacity:.65}
+.ch-log .sys{align-self:center;text-align:center;color:var(--soft);max-width:100%}
+.ch-q{padding:0 18px 14px}
+.ch-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.ch-in input{min-height:50px;padding:10px 14px;border-radius:10px;border:1px solid rgba(243,236,223,.38);background:rgba(243,236,223,.06);color:var(--ink);font:inherit;width:100%}
+.ch-in input::placeholder{color:#9fa9a8;opacity:1}
+
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px)}
+.rules h3{margin-bottom:16px;font-size:25px}
+.rules ul{margin:0;padding:0 0 0 1.15rem;display:flex;flex-direction:column;gap:12px}
+.rules li::marker{color:var(--sun)}
+.note{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(243,236,223,.05)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;position:relative;font:400 20px/1.3 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 27px/1.1 var(--body);color:var(--sun)}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 20px;max-width:44rem;color:var(--soft)}
+
+@media (max-width:900px){
+  .intro .cols,.two-col,.rules{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro::after{background:linear-gradient(rgba(5,20,29,.62),rgba(5,20,29,.86) 45%,#071b27)}
+  .peek{position:static}
+  .mates{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps{grid-template-columns:1fr;gap:22px}
+  .steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px}
+  .steps li::before{grid-row:1/3}
+  .steps li span{grid-column:2}
+  .cta,.cta .btn{width:100%}
+  .cmp{padding:20px 18px 18px}
+  .cmp dd{font-size:36px}
+  .intro .say p{font-size:17.5px}
+  .chip{min-height:44px}
+  .ch-top{grid-template-columns:1fr auto;gap:4px 12px}.ch-top div{grid-column:1/-1;grid-row:2;text-align:left}
+  .ch-in .btn{padding:0 16px}
+}
+
+/* кабинет: анкета принята, люди и чаты */
+.intro.small{display:none}
+.small + .page{padding-top:clamp(28px,5vw,56px)}
+.reset{background:none;border:0;padding:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--sun);text-underline-offset:5px}
+.sub{display:flex;flex-direction:column;gap:18px;margin-bottom:40px}
+.sub h3{font-size:25px}
+.hint{color:var(--soft);font-size:15.5px}
+.verify{display:flex;flex-direction:column;gap:14px;padding:22px 24px;border-radius:14px;border:1px solid var(--sun);background:rgba(255,182,92,.07);margin-bottom:36px;max-width:760px}
+.verify label{font-size:17px;overflow-wrap:anywhere}
+.verify div{display:grid;grid-template-columns:minmax(0,190px) auto;gap:12px;justify-content:start}
+.verify input{min-height:54px;width:100%;padding:8px 14px;border-radius:10px;border:1px solid rgba(243,236,223,.5);background:rgba(243,236,223,.06);color:var(--ink);font:500 24px/1 var(--mono);letter-spacing:.14em}
+.verify input::placeholder{color:#7f8b8c}
+.verify .e,.ch-e{color:#ffc987;font-size:15.5px}
+.verify .e:empty,.ch-e:empty{display:none}
+.ch-e{padding:0 18px 12px}
+.clist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;max-width:760px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:14px 18px;border:0;border-bottom:1px solid var(--line);background:rgba(5,20,29,.5);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:rgba(243,236,223,.07)}
+.crow b{font:400 20px/1.25 var(--display)}
+.crow .x{grid-row:2;color:var(--soft);font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow.un .x{color:var(--ink);font-weight:500}
+.crow .t{color:var(--soft);font-size:14px;text-align:right}
+.crow i{grid-row:2;grid-column:2;justify-self:end;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--sun);color:#20140a;font:600 14px/24px var(--body);text-align:center}
+.card .fit.half{background:#e6dcc6;color:#5a4417}
+.mine{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-top:26px;border-top:1px solid var(--line)}
+.mine .reset{min-height:44px}
+.ch-why{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px;align-items:flex-start;font-size:16px}
+.ch-log .pend{opacity:.6}
+@media (max-width:560px){.verify{padding:18px 16px}.verify div{grid-template-columns:minmax(0,1fr) auto}.verify input{font-size:21px}}
+.tl{align-self:flex-start;color:inherit;font-weight:600;font-size:15.5px;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:5px}
+.ch-l{padding:10px 18px;border-bottom:1px solid var(--line)}.ch-l:empty{display:none}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./">Двое на острове</a>
+  <nav aria-label="Разделы">
+    <a href="mir.html">Туры по миру</a>
+    <a href="./#tours">На Мадейру</a>
+    <a href="poputchiki.html" aria-current="page">Попутчики</a>
+    <a href="madeira.html">Гид по Мадейре</a>
+    <a href="poezdka.html">Поездка</a>
+  </nav>
+  <a class="lang" href="ua/poputchiki.html">УКР</a>
+  <a class="lang en" href="en/" hreflang="en" lang="en" title="About the project in English">EN</a>
+  <a class="btn tg" href="https://t.me/goryashie_dvoenaostrove">Telegram</a>
+</header>
+<main>
+  <section class="intro" id="intro">
+    <picture><source media="(max-width:760px)" srcset="en/madeira-m.jpg"><img src="en/madeira.jpg" alt="Скалы над океаном на мысе Сан-Лоренсу, восток Мадейры"></picture>
+    <div class="wrap cols">
+      <div class="say">
+        <h1>Вдвоём лететь дешевле</h1>
+        <p>Цены в пакетных турах указаны за человека, когда в номере живут двое. Летите один, и номер целиком оплачиваете вы.</p>
+        <p>Летите без компании? Найдите здесь человека, который хочет туда же и в те же дни. Познакомьтесь в анонимном чате и дальше решайте сами.</p>
+        <div class="cta"><a class="btn" href="#anketa">Найти попутчика</a><a class="btn ghost" href="#kak">Как это работает</a></div>
+      </div>
+      <div class="cmp" id="cmp">
+        <p class="what"><b id="cmp-h">Неделя на Мадейре</b><span id="cmp-w">Garajau Madeira Hotel, 5–12 января 2027, вылет из Ганновера, завтраки</span></p>
+        <dl>
+          <div class="one"><dt>Летите один</dt><dd id="cmp-1">717&nbsp;€</dd></div>
+          <div class="two"><dt>Летите вдвоём, с&nbsp;человека</dt><dd id="cmp-2">457&nbsp;€</dd></div>
+        </dl>
+        <p class="save" id="cmp-s">Отель и рейс те же, а каждый платит <b>на&nbsp;260&nbsp;€ меньше</b>.</p>
+        <small id="cmp-d">Цены TUI на 25.12.2026, меняются каждый день.</small>
+      </div>
+    </div>
+  </section>
+
+  <div class="page"><div class="wrap">
+    <section class="block" id="pary" hidden tabindex="-1">
+      <div class="head" id="pr-head"><h2 id="pr-h"></h2><p id="pr-p"></p></div>
+      <form class="verify" id="vf" hidden novalidate>
+        <label for="v-code" id="v-l"></label>
+        <div><input id="v-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"><button class="btn" type="submit">Подтвердить</button></div>
+        <span class="e" id="v-e" role="alert"></span>
+        <p class="hint">Письма нет? Загляните в «Спам» или <button type="button" class="reset" id="v-again">пришлите код ещё раз</button></p>
+      </form>
+      <div id="lists">
+        <div class="sub" id="cl-w" hidden><h3>Ваши чаты</h3><div class="clist" id="cl"></div></div>
+        <div class="sub" id="m1-w"><h3 id="m1-h"></h3><div class="mates" id="mates"></div></div>
+        <div class="sub" id="m2-w" hidden><h3>Почти подходят</h3><p class="hint">Совпало не всё. Напишите, вдруг человек готов сдвинуть даты или прилететь к вам.</p><div class="mates" id="near"></div></div>
+        <div class="mine" id="mine"><button type="button" class="btn ghost" id="my-edit">Изменить анкету</button><button type="button" class="reset" id="my-del">Удалить анкету</button><span class="hint" id="my-e" role="status"></span></div>
+      </div>
+      <div class="chat" id="chat" hidden>
+        <div class="ch-top"><button type="button" class="reset" id="ch-back">Назад</button><div><b id="ch-n"></b><span id="ch-s"></span></div><button type="button" class="reset" id="ch-bad" aria-expanded="false">Пожаловаться</button></div>
+        <div class="ch-why" id="ch-why" hidden>
+          <p>Что случилось? Чат закроется, и вы больше не увидите друг друга.</p>
+          <div class="chips"><button type="button" class="chip" data-why="money">Просит деньги</button><button type="button" class="chip" data-why="rude">Оскорбляет или пристаёт</button><button type="button" class="chip" data-why="fake">Выдаёт себя за другого</button><button type="button" class="chip" data-why="other">Другое нарушение</button><button type="button" class="chip" data-why="">Жалобы нет, просто не писать</button></div>
+          <button type="button" class="reset" id="why-x">Отмена</button>
+        </div>
+        <p class="ch-tip">Чат анонимный: ни почту, ни телефон собеседник не видит. Не переводите деньги, пока не поговорили по видео.</p>
+        <p class="ch-l" id="ch-l"></p>
+        <div class="ch-log" id="ch-log" role="log" aria-live="polite"></div>
+        <div class="chips ch-q" id="ch-q"></div>
+        <p class="e ch-e" id="ch-e" role="alert"></p>
+        <form class="ch-in" id="ch-f"><label class="sr" for="ch-t">Сообщение</label><input id="ch-t" type="text" maxlength="600" autocomplete="off" placeholder="Сообщение"><button class="btn" type="submit">Отправить</button></form>
+      </div>
+    </section>
+
+    <section class="block" id="anketa">
+      <div class="head"><h2>Анкета попутчика</h2><p>Бесплатно, на пару минут. Без регистрации и паролей.</p></div>
+      <div class="two-col">
+        <form class="anketa" id="pf" novalidate>
+          <fieldset>
+            <legend>Поездка</legend>
+            <div class="picked" id="picked" hidden>
+              <p class="mono">Вы выбрали тур</p>
+              <p class="t" id="pk-h"></p><p id="pk-w"></p>
+              <button type="button" class="reset" id="pk-x">Искать без привязки к туру</button>
+            </div>
+            <div class="f" id="like" hidden><span class="l" id="l-like">Если попутчик найдётся на похожий тур</span><div class="chips" role="group" aria-labelledby="l-like" data-one="like" data-v="1:Покажите|0:Нужен только этот"></div></div>
+            <div class="f free" data-need="to"><span class="l" id="l-to">Куда хотите? Можно выбрать несколько</span><div class="chips" role="group" aria-labelledby="l-to" data-multi="to" data-to></div><span class="e" role="alert"></span></div>
+            <div class="f free" data-need="when"><span class="l" id="l-when">Когда? Можно выбрать несколько</span><div class="chips" role="group" aria-labelledby="l-when" data-multi="when" data-months></div><span class="e" role="alert"></span></div>
+            <div class="f free" data-need="dep"><label for="p-dep">Откуда удобно вылетать</label><input id="p-dep" name="dep" type="text" maxlength="80" placeholder="Например, Ганновер или Берлин"><span class="e" role="alert"></span></div>
+            <div class="f free" data-need="sum"><span class="l" id="l-sum">Бюджет на человека за тур</span><div class="chips" role="group" aria-labelledby="l-sum" data-one="sum" data-v="0:До 300 €|1:До 500 €|2:До 800 €|3:Больше 800 €"></div><span class="e" role="alert"></span></div>
+          </fieldset>
+          <fieldset>
+            <legend>О вас</legend>
+            <div class="pair">
+              <div class="f" data-need="name"><label for="p-name">Имя или ник</label><input id="p-name" name="name" type="text" maxlength="40" autocomplete="nickname"><span class="e" role="alert"></span></div>
+              <div class="f" data-need="age"><label for="p-age">Возраст</label><input id="p-age" name="age" type="text" inputmode="numeric" maxlength="2"><span class="e" role="alert"></span></div>
+            </div>
+            <div class="f" data-need="sex"><span class="l" id="l-sex">Вы</span><div class="chips" role="group" aria-labelledby="l-sex" data-one="sex" data-v="f:Женщина|m:Мужчина"></div><span class="e" role="alert"></span></div>
+            <div class="f" data-need="mate"><span class="l" id="l-mate">С кем готовы жить в одном номере</span><div class="chips" role="group" aria-labelledby="l-mate" data-one="mate" data-v="f:Только с женщиной|m:Только с мужчиной|x:Не важно"></div><span class="e" role="alert"></span></div>
+            <div class="f" data-need="note"><label for="p-note">Пара слов о себе <span class="opt">(необязательно)</span></label><textarea id="p-note" name="note" maxlength="300" placeholder="Рано ли встаёте, курите ли, что любите: походы, пляж, тишину"></textarea><span class="e" role="alert"></span></div>
+          </fieldset>
+          <fieldset id="p-mailbox">
+            <legend>Куда прислать ответ</legend>
+            <div class="f" data-need="contact"><label for="p-contact">Ваша почта</label><input id="p-contact" name="contact" type="email" inputmode="email" maxlength="80" autocomplete="email"><span class="opt">Пришлём код, а потом письмо, когда вам напишут или появится подходящий человек. Попутчики почту не увидят.</span><span class="e" role="alert"></span></div>
+            <div class="f" data-need="ok"><label class="agree"><input type="checkbox" name="ok"><span>Мне есть 18 лет. Даю согласие показывать мою анкету тем, кто ищет попутчика. Почту не показывайте.</span></label><span class="e" role="alert"></span></div>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </fieldset>
+          <div class="f"><button class="btn" type="submit" id="p-go">Найти попутчиков</button><span class="e" id="p-all" role="alert"></span></div>
+          <p class="hint">Анкета удалится сама после поездки. Раньше можно удалить кнопкой. <a href="privacy.html#poputchiki">Как мы храним данные</a></p>
+        </form>
+        <aside class="peek" aria-label="Так вашу анкету увидит возможный попутчик">
+          <h3>Так вас увидит попутчик</h3>
+          <div class="card">
+            <p class="who" id="c-who"></p>
+            <dl id="c-dl"></dl>
+            <p class="say" id="c-note" hidden></p>
+            <p class="lock">Почта скрыта.</p>
+          </div>
+          <p class="hint">Карточка меняется, пока вы заполняете анкету.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="kak">
+      <div class="head"><h2>Как это работает</h2></div>
+      <ol class="steps">
+        <li><b>Заполняете короткую анкету</b><span>Куда, когда, откуда вылет и немного о себе. Почту попутчики не увидят, а телефон мы не спрашиваем.</span></li>
+        <li><b>Сразу видите, кто подходит</b><span>Сайт сам сравнивает направление, даты и город вылета.</span></li>
+        <li><b>Общаетесь в анонимном чате</b><span>Прямо здесь, на сайте. Обмениваться контактами или нет, решаете вы.</span></li>
+        <li><b>Договариваетесь и летите</b><span>Вместе выбираете тур, делите расходы и бронируете.</span></li>
+      </ol>
+    </section>
+
+    <section class="block" id="pravila">
+      <div class="head"><h2>Прежде чем лететь вместе</h2></div>
+      <div class="rules">
+        <div><h3>Безопасность</h3><ul>
+          <li>Созвонитесь по видео, лучше не один раз.</li>
+          <li>Спросите о том, что важно в быту: сон, курение, храп, вечеринки.</li>
+          <li>При бронировании попросите номер с двумя отдельными кроватями.</li>
+          <li>Скажите близким, с кем, куда и на какие даты летите.</li>
+          <li>Если что-то смущает, откажитесь. Объяснять причину не нужно.</li>
+        </ul></div>
+        <div><h3>Деньги</h3><ul>
+          <li>Не переводите деньги человеку, с которым ещё не говорили по видео.</li>
+          <li>Обычно тур на двоих оформляет один человек. Договоритесь письменно, кто сколько платит и когда.</li>
+          <li>Сразу решите, что будет, если один передумает, и прочитайте условия отмены.</li>
+          <li>Медицинскую страховку пусть каждый оформит себе сам.</li>
+        </ul></div>
+      </div>
+      <p class="note">Мы вдохновляем на поездку и помогаем найти компанию. Договариваетесь, платите и летите вы сами. Людей мы не проверяем и в ваших расчётах не участвуем. Если вас обманывают или оскорбляют, нажмите в чате «Пожаловаться».</p>
+    </section>
+
+    <section class="block" id="voprosy">
+      <div class="head"><h2>Частые вопросы</h2></div>
+      <div class="faq">
+        <details><summary>Сколько это стоит?</summary><p>Нисколько. Вы платите только за свой тур, напрямую туроператору.</p></details>
+        <details><summary>Что другие узнают обо мне?</summary><p>Имя или ник, пол, возраст, планы на поездку и то, что вы написали о себе. Почту они не увидят. Телефон вы даёте сами и только если захотите.</p></details>
+        <details><summary>Кто может прочитать переписку?</summary><p>Вы и ваш собеседник. Чат хранится в закрытой таблице сайта. Мы заглядываем в него, если на кого-то пожаловались или что-то сломалось.</p></details>
+        <details><summary>Как мы оплатим один тур на двоих?</summary><p>Обычно тур бронирует и оплачивает один человек, а второй отдаёт ему свою половину. Как именно и когда, договоритесь между собой до брони.</p></details>
+        <details><summary>А если пока никто не подходит?</summary><p>Анкета останется на сайте. Как только появится подходящий человек, вам придёт письмо.</p></details>
+        <details><summary>Это сайт знакомств?</summary><p>Нет. Анкета привязана к поездке, а цель простая: разделить номер и цену.</p></details>
+        <details><summary>Как удалить анкету?</summary><p>Откройте свою анкету по ссылке из письма и нажмите «Удалить анкету». Вместе с ней исчезнут и чаты. После поездки всё удалится само.</p></details>
+      </div>
+    </section>
+
+    <section class="block ask">
+      <div class="head"><h2>Уже есть с кем лететь?</h2><p>Тогда сразу смотрите туры: цены на сайте указаны за человека при поездке вдвоём.</p></div>
+      <div class="cta"><a class="btn" href="mir.html">Туры по миру</a><a class="btn ghost" href="./#tours">Туры на Мадейру</a></div>
+    </section>
+
+    <footer>
+      <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove">Горящие туры | Двое на острове</a></p>
+      <p><a href="privacy.html">Политика конфиденциальности</a></p>
+      <p>Фото: <a href="https://commons.wikimedia.org/wiki/File:Cliffs_and_islets_of_Ponta_de_S%C3%A3o_Louren%C3%A7o_in_Cani%C3%A7al,_Machico,_Madeira,_2023_May.jpg" rel="noopener">мыс Сан-Лоренсу</a>, Simo Räsänen (Ximonic), кадрировано, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</p>
+    </footer>
+  </div></div>
+</main>
+<script>window.LANG="ru";window.BASE="";</script>
+<script src="stats.js?v=2" defer></script>
+<script src="poputchiki.js?v=1" defer></script>
+</body>
+</html>
