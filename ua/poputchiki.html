@@ -268,6 +268,7 @@ footer a{color:var(--ink)}
 @media (max-width:560px){.verify{padding:18px 16px}.verify div{grid-template-columns:minmax(0,1fr) auto}.verify input{font-size:21px}}
 .tl{align-self:flex-start;color:inherit;font-weight:600;font-size:15.5px;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:5px}
 .ch-l{padding:10px 18px;border-bottom:1px solid var(--line)}.ch-l:empty{display:none}
+.verify .hint b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -313,7 +314,8 @@ footer a{color:var(--ink)}
         <label for="v-code" id="v-l"></label>
         <div><input id="v-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"><button class="btn" type="submit">Підтвердити</button></div>
         <span class="e" id="v-e" role="alert"></span>
-        <p class="hint">Листа немає? Перевірте «Спам» або <button type="button" class="reset" id="v-again">надішліть код ще раз</button></p>
+        <p class="hint">Лист надійде з адреси <b>dvoenaostrove@gmail.com</b>. Адреса нова, тому він може потрапити до папки «Спам». Знайдіть його там і натисніть «Не спам», тоді й листи про нові повідомлення не загубляться.</p>
+        <p class="hint">Листа немає й там? <button type="button" class="reset" id="v-again">Надішліть код ще раз</button></p>
       </form>
       <div id="lists">
         <div class="sub" id="cl-w" hidden><h3>Ваші чати</h3><div class="clist" id="cl"></div></div>
@@ -425,7 +427,7 @@ footer a{color:var(--ink)}
         <details><summary>Як ми оплатимо один тур на двох?</summary><p>Зазвичай тур бронює й оплачує одна людина, а друга віддає їй свою половину. Як саме й коли, домовтеся між собою до бронювання.</p></details>
         <details><summary>А якщо поки ніхто не підходить?</summary><p>Анкета залишиться на сайті. Щойно з’явиться людина, яка підходить, вам надійде лист.</p></details>
         <details><summary>Це сайт знайомств?</summary><p>Ні. Анкета прив’язана до подорожі, а мета проста: розділити номер і ціну.</p></details>
-        <details><summary>Як видалити анкету?</summary><p>Відкрийте свою анкету за посиланням із листа й натисніть «Видалити анкету». Разом із нею зникнуть і чати. Після подорожі все видалиться само.</p></details>
+        <details><summary>Як видалити анкету?</summary><p>Відкрийте цю сторінку на тому самому пристрої або перейдіть за посиланням із листа про повідомлення й натисніть «Видалити анкету». Разом із нею зникнуть і чати. Після подорожі все видалиться само.</p></details>
       </div>
     </section>
 
