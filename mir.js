@@ -134,6 +134,31 @@
     return true;
   }
 
+
+  /* ---------- «Летите один»: цена для одного и ссылка на анкету попутчика ----------
+     t.solo: число = цена для одного в евро; 0 = одному этот тур не продают; нет поля = не проверяли */
+  var SOLO = UK ?
+    { pp: 'з людини, якщо летите вдвох', one: 'Летите самі: ', two: 'Лише на двох', ask: 'Летите самі?', find: 'Знайти попутника' } :
+    { pp: 'с человека, если летите вдвоём', one: 'Летите один: ', two: 'Только на двоих', ask: 'Летите один?', find: 'Найти попутчика' };
+  function perTwo(s) { return s.replace(/^(с человека|з людини)/, SOLO.pp).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/ zł/g, '\u00a0zł'); }
+  function soloRow(t) {
+    var UKR = UK, p = document.createElement('p'), s = document.createElement('span'), a = document.createElement('a'), q = new URLSearchParams();
+    p.className = 'solo';
+    s.textContent = t.solo > 0 ? SOLO.one + (/≈/.test(t.price || '') ? '≈\u00a0' : '') + t.solo + '\u00a0€' : t.solo === 0 ? SOLO.two : SOLO.ask;
+    [['h', t.hotel], ['d', t.dest], ['du', t.dest_uk !== t.dest && t.dest_uk], ['w', t.dates], ['wu', t.dates_uk], ['f', t.dep], ['fu', t.dep_uk !== t.dep && t.dep_uk], ['m', t.start], ['e', t.eur], ['s', t.solo], ['u', t.url]].forEach(function (x) { if (x[1] != null && x[1] !== '' && x[1] !== false) q.set(x[0], x[1]); });
+    a.textContent = SOLO.find; a.href = 'poputchiki.html?' + q.toString();
+    p.appendChild(s); p.appendChild(a);
+    return p;
+  }
+
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.tour .foot{flex-direction:column;align-items:stretch;gap:14px}.tour .foot .btn{width:100%;min-height:48px;font-size:16px}.tour .price{font-size:36px}.tour .price small{font-size:15px;color:var(--ink)}' +
+      '.tour{container-type:inline-size}@container (max-width:340px){.tour .solo{flex-direction:column;align-items:flex-start!important}.tour .solo a{min-height:36px!important}}.tour .solo{padding-top:12px!important}.tour .solo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;padding-top:6px;border-top:1px solid var(--line);font-size:15.5px}' +
+      '.tour .solo a{display:inline-flex;align-items:center;min-height:40px;color:var(--sun);font-weight:600;text-decoration:underline;text-underline-offset:4px}';
+    document.head.appendChild(st);
+  })();
+
   /* ---------- карточка ---------- */
   function card(t) {
     var a = el('article', 'tour'), ph = el('div', 'ph'), src = M.photo[t._reg];
@@ -150,11 +175,11 @@
     b.appendChild(el('h3', null, t.hotel));
     b.appendChild(el('p', 'where', [fld(t, 'dest'), fld(t, 'food').toLowerCase()].filter(Boolean).join(' · ')));
     var f = el('div', 'foot'), p = el('p', 'price', t.price);
-    var note = fld(t, 'per');
+    var note = perTwo(fld(t, 'per'));
     if (t.eur && !/€/.test(t.price || '')) note = '≈ ' + t.eur + ' € · ' + note;
     p.appendChild(el('small', null, note));
     var go = el('a', 'btn', T.look); go.href = t.url; go.rel = 'sponsored noopener'; go.target = '_blank';
-    f.appendChild(p); f.appendChild(go); b.appendChild(f);
+    f.appendChild(p); f.appendChild(go); f.appendChild(soloRow(t)); b.appendChild(f);
     if (t._added) b.appendChild(el('p', 'seen', T.priceOn + t._added.split('-').reverse().slice(0, 2).join('.') + T.changes));
     a.appendChild(b);
     return a;

@@ -231,7 +231,7 @@
     });
     var a = $("mates"); a.textContent = ""; full.forEach(function (p) { a.appendChild(mateCard(p)); }); $("m1-w").hidden = !n; $("m1-h").textContent = r.chats.length ? L("Подходят вам", "Підходять вам") : ""; $("m1-h").hidden = !r.chats.length;
     var z = $("near"); z.textContent = ""; near.forEach(function (p) { z.appendChild(mateCard(p)); }); $("m2-w").hidden = !near.length || m.st === "hid";
-    $("my-edit").hidden = m.st === "hid"; delB.textContent = delT; $("my-e").textContent = "";
+    $("my-edit").hidden = m.st === "hid"; delB._ask = 0; delB.textContent = delT; $("my-e").textContent = "";
     if (jump) { var s = $("pary"); s.scrollIntoView(); s.focus({ preventScroll: true }); }
     tick(isNew ? 0 : 15000);
   }
@@ -249,7 +249,7 @@
   $("my-edit").addEventListener("click", function () { $("pary").hidden = true; tick(0); setTour(D.me.tour ? Object.assign({ s: null }, D.me.tour) : null); form(true); $("anketa").scrollIntoView(); });
   var delB = $("my-del"), delT = delB.textContent;
   delB.addEventListener("click", function () {
-    if (delB.textContent === delT) { delB.textContent = L("Точно удалить анкету и чаты?", "Точно видалити анкету й чати?"); return; }
+    if (!delB._ask) { delB._ask = 1; delB.textContent = L("Точно удалить анкету и чаты?", "Точно видалити анкету й чати?"); return; }
     $("my-e").textContent = L("Удаляем…", "Видаляємо…");
     api("del", {}).then(function (r) { if (!r.ok) { $("my-e").textContent = why(r.err); return; } forget(); tick(0); $("pary").hidden = true; $("intro").classList.remove("small"); setTour(null); f.reset(); S.sex = S.mate = S.sum = ""; S.to = []; S.when = []; form(false); $("p-all").textContent = L("Анкета и чаты удалены.", "Анкету й чати видалено."); $("anketa").scrollIntoView(); });
   });
@@ -271,7 +271,7 @@
   }
   function put(r) {
     var w = $("ch-log").querySelector(".wait"); if (w) w.remove();
-    (r.m || []).forEach(function (m) { if (m.i <= last) return; last = m.i; if (m.my) { var p = $("ch-log").querySelector(".me.pend"); if (p && p.textContent === m.x) { p.classList.remove("pend"); return; } } line(m.x, m.my ? "me" : "it"); if (!m.my) hot = Date.now(); });
+    (r.m || []).forEach(function (m) { if (m.i <= last) return; last = m.i; if (m.my) { var p = $("ch-log").querySelector(".me.pend"); if (p && p._x === m.x) { p.classList.remove("pend"); return; } } line(m.x, m.my ? "me" : "it"); if (!m.my) hot = Date.now(); });
     if (r.st) shut();
   }
   function shut() { if ($("ch-f").hidden) return; $("ch-f").hidden = $("ch-q").hidden = $("ch-bad").hidden = true; line(T.err.end, "sys"); }
@@ -290,7 +290,7 @@
   function tick(ms) { clearTimeout(timer); if (ms) timer = setTimeout(function () { if (document.hidden) return; poll(); }, ms); }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && ME && D && D.me.st === "ok" && !$("pary").hidden) { hot = Date.now(); tick(300); } });
   function say(t) {
-    var p = line(t, "me pend"); hot = Date.now(); $("ch-e").textContent = ""; var to = who, me = loading;
+    var p = line(t, "me pend"); p._x = t; hot = Date.now(); $("ch-e").textContent = ""; var to = who, me = loading;
     api("say", { w: to.id, x: t, i: last }).then(function (r) {
       if (me !== loading) return;
       if (!r.ok) { p.remove(); $("ch-e").textContent = why(r.err); if (r.err === "end" || r.err === "left") shut(); else if (!$("ch-t").value) $("ch-t").value = t; return; }

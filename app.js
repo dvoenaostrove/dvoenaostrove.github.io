@@ -114,6 +114,29 @@
 
   /* ---------- карточка тура ---------- */
   function el(tag, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text != null) x.textContent = text; return x; }
+
+  /* ---------- «Летите один»: цена для одного и ссылка на анкету попутчика ----------
+     t.solo: число = цена для одного в евро; 0 = одному этот тур не продают; нет поля = не проверяли */
+  var SOLO = LANG === "uk" ?
+    { pp: 'з людини, якщо летите вдвох', one: 'Летите самі: ', two: 'Лише на двох', ask: 'Летите самі?', find: 'Знайти попутника' } :
+    { pp: 'с человека, если летите вдвоём', one: 'Летите один: ', two: 'Только на двоих', ask: 'Летите один?', find: 'Найти попутчика' };
+  function perTwo(s) { return s.replace(/^(с человека|з людини)/, SOLO.pp).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/ zł/g, '\u00a0zł'); }
+  function soloRow(t) {
+    var UKR = LANG === "uk", p = document.createElement('p'), s = document.createElement('span'), a = document.createElement('a'), q = new URLSearchParams();
+    p.className = 'solo';
+    s.textContent = t.solo > 0 ? SOLO.one + (/≈/.test(t.price || '') ? '≈\u00a0' : '') + t.solo + '\u00a0€' : t.solo === 0 ? SOLO.two : SOLO.ask;
+    [['h', t.hotel], ['d', t.dest], ['du', t.dest_uk !== t.dest && t.dest_uk], ['w', t.dates], ['wu', t.dates_uk], ['f', t.dep], ['fu', t.dep_uk !== t.dep && t.dep_uk], ['m', t.start], ['e', t.eur], ['s', t.solo], ['u', t.url]].forEach(function (x) { if (x[1] != null && x[1] !== '' && x[1] !== false) q.set(x[0], x[1]); });
+    a.textContent = SOLO.find; a.href = 'poputchiki.html?' + q.toString();
+    p.appendChild(s); p.appendChild(a);
+    return p;
+  }
+
+  (function () {
+    var st = document.createElement("style");
+    st.textContent = ".tour .solo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;margin:12px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:15.5px}" +
+      ".tour .solo a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}";
+    document.head.appendChild(st);
+  })();
   function card(t, showFrom) {
     var a = el("article", "tour");
     var dest = (showFrom ? (FLAG[t.country] || "") + " " : "") + f(t, "dest") +
@@ -127,13 +150,14 @@
     a.appendChild(ul);
     var row = el("div", "row");
     var p = el("div", "price", tr(t.price));
-    p.appendChild(el("span", "per", f(t, "per")));
+    p.appendChild(el("span", "per", perTwo(f(t, "per"))));
     row.appendChild(p);
     var go = el("a", "go", TX.look);
     go.href = t.url; go.rel = "sponsored noopener"; go.target = "_blank";
     go.setAttribute("data-mad", /Мадейр/.test(t.dest || "") ? "1" : "0");
     row.appendChild(go);
     a.appendChild(row);
+    a.appendChild(soloRow(t));
     if (t._added) a.appendChild(el("p", "seen", TX.price + t._added.split("-").reverse().join(".") + TX.changes));
     return a;
   }
