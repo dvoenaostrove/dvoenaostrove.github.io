@@ -69,7 +69,7 @@ p{margin:0}
 @media (max-width:1020px){.rail{display:none}.hud{display:block}}
 @media (max-width:760px){.hud{display:none!important}}
 
-.stop{position:relative;z-index:2;min-height:118vh;display:flex;align-items:center;padding:90px clamp(18px,6vw,96px)}
+.stop{position:relative;z-index:2;min-height:60vh;display:flex;align-items:center;padding:10vh clamp(18px,6vw,96px)}
 .stop .inner{position:relative;isolation:isolate;max-width:31rem;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
 .stop .inner::before{content:"";position:absolute;inset:-70px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(4,18,26,.72),rgba(4,18,26,0));pointer-events:none}
 .stop p.text{color:var(--ink);font-size:18px;max-width:29rem;text-shadow:0 1px 14px rgba(6,22,31,.8)}
@@ -83,14 +83,14 @@ p{margin:0}
 .from{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .from b{font:400 40px/1 var(--display);color:var(--sun);font-variant-numeric:tabular-nums}
 .from span{color:var(--soft);font-size:15px}
-.hero{min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:clamp(56px,10vh,110px)}
+.hero{padding-top:90px;min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:clamp(56px,10vh,110px)}
 .hero .inner{max-width:38rem;gap:22px}
 .hero p.text{font-size:19px;max-width:32rem}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .cue{display:flex;align-items:center;gap:12px;color:var(--soft);margin-top:10px}
 .cue::before{content:"";width:1px;height:34px;background:linear-gradient(var(--sun),transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
-.js .rise>*{opacity:.28;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js .rise>*{opacity:.5;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*45ms)}
 .js .rise.in>*{opacity:1;transform:none}
 .rise>:nth-child(2){--i:1}.rise>:nth-child(3){--i:2}.rise>:nth-child(4){--i:3}.rise>:nth-child(5){--i:4}.rise>:nth-child(6){--i:5}
 
@@ -115,8 +115,8 @@ p{margin:0}
 .flat .hero{min-height:100svh}
 
 @media (max-width:760px){
-  .stop{align-items:flex-end;min-height:112vh;padding-bottom:19vh}
-  .hero{min-height:100svh;padding-bottom:40px}
+  .stop{min-height:56vh;padding-top:7vh;padding-bottom:7vh}
+  .hero{min-height:100svh;padding-top:90px;padding-bottom:40px}
   .stop .inner{gap:14px}
   .stop .inner::before{inset:-90px -24px -80px;background:linear-gradient(rgba(4,18,26,0),rgba(4,18,26,.8) 36%,rgba(4,18,26,.8) 75%,rgba(4,18,26,0))}
   .stop p.text,.hero p.text{font-size:16.5px}
@@ -130,7 +130,7 @@ p{margin:0}
   .flat .pin .card{transform:none}
 }
 
-.land{position:relative;z-index:4;padding:16vh 0 0;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.82) 16rem)}
+.land{position:relative;z-index:4;padding:9vh 0 0;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.82) 9rem)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
 .block{padding:0 0 clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:26px;scroll-margin-top:88px}
 .head{display:flex;flex-direction:column;gap:12px;max-width:42rem}
@@ -527,7 +527,7 @@ footer a{color:var(--ink)}
 window.MIR={"tx":{"reg":{"madeira":"Мадейра","canary":"Канары","mallorca":"Майорка","tunisia":"Тунис","malta":"Мальта","turkey":"Турция","egypt":"Египет","africa":"Африка","india":"Индия","thailand":"Таиланд","philippines":"Филиппины","mexico":"Мексика","dominicana":"Доминикана","samerica":"Южная Америка","cyprus":"Кипр","morocco":"Марокко","caboverde":"Кабо-Верде","uae":"ОАЭ","maldives":"Мальдивы"},"from":{"de":"Из Германии","pl":"Из Польши","uk":"Из Англии","pt":"Из Португалии","ca":"Из Канады","us":"Из США","other":"Из других стран"},"any":{"to":"Все направления","from":"Откуда угодно","max":"Любой"},"fTo":"Куда","fFrom":"Откуда летите","fMax":"Бюджет на человека","fSort":"Порядок","sortPrice":"Сначала дешёвые","sortNew":"Сначала новые","upTo":"до ","dep":"Вылет: ","look":"Смотреть тур","priceOn":"Цена на ","changes":", меняется каждый день","found":"Нашли ","tours":["тур","тура","туров"],"now":" сейчас","fromPrice":"от ≈","none":"По этим фильтрам сейчас пусто. Уберите один из них или оставьте заявку ниже, подберём.","reset":"Сбросить фильтры","more":"Показать ещё","fail":"Не получилось загрузить туры. Обновите страницу или загляните в наш Telegram: там все туры."},"photo":{"canary":"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Playa_Papagayo_2014_02.jpg/960px-Playa_Papagayo_2014_02.jpg","mallorca":"https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Cala_Molins.jpg/960px-Cala_Molins.jpg","tunisia":"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Djerba_el_mouradi_menzel_hotel_beach-5.jpg/960px-Djerba_el_mouradi_menzel_hotel_beach-5.jpg","malta":"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg/960px-Malta_-_Ghajnsielem_-_Comino_-_Blue_Lagoon_%28Comino%29_04_ies.jpg","turkey":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg/960px-Kleopatra_Beach%2C_Alanya%2C_T%C3%BCrkiye.jpg","egypt":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Red_sea_coast%2C_Makadi_bay.jpg/960px-Red_sea_coast%2C_Makadi_bay.jpg","dominicana":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg/960px-Playa_Bibijagua%2C_Punta_Cana_23000%2C_Dominican_Republic_-_panoramio_%283%29.jpg","mexico":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cancun_Strand_Luftbild_%2822179809191%29.jpg/960px-Cancun_Strand_Luftbild_%2822179809191%29.jpg","madeira":"sat-s.jpg","thailand":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Karon_View_Point_05.jpg/960px-Karon_View_Point_05.jpg","india":"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sunloungers_at_Palolem_beach.jpg/960px-Sunloungers_at_Palolem_beach.jpg","philippines":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Boracay_White_Beach_in_day_%28985286231%29.jpg/960px-Boracay_White_Beach_in_day_%28985286231%29.jpg","africa":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/White_sandy_beach_at_Nungwi%2C_Zanzibar.jpg/960px-White_sandy_beach_at_Nungwi%2C_Zanzibar.jpg","samerica":"https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rio_de_Janeiro%2C_Copacabana_Beach%2C_Morro_da_Urca%2C_and_Cristo_Redentor_from_P%C3%A3o_de_A%C3%A7%C3%BAcar_%2815929750801%29.jpg/960px-Rio_de_Janeiro%2C_Copacabana_Beach%2C_Morro_da_Urca%2C_and_Cristo_Redentor_from_P%C3%A3o_de_A%C3%A7%C3%BAcar_%2815929750801%29.jpg","cyprus":"https://upload.wikimedia.org/wikipedia/commons/9/99/Nissi_Beach%2C_Ayia_Napa_-_panoramio.jpg","morocco":"https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Beach_of_Agadir_from_Kasbah_of_Agadir_Oufella.jpg/960px-Beach_of_Agadir_from_Kasbah_of_Agadir_Oufella.jpg","caboverde":"https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Sal_Sta_Maria_beach_hotel.jpg/960px-Sal_Sta_Maria_beach_hotel.jpg","uae":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Burj_Al_Arab_and_Jumeirah_Beach_%289601659067%29.jpg/960px-Burj_Al_Arab_and_Jumeirah_Beach_%289601659067%29.jpg","maldives":"https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Maldives%2C_your_perfect_holiday_destination_-_Flickr_-_nattu.jpg/960px-Maldives%2C_your_perfect_holiday_destination_-_Flickr_-_nattu.jpg"}};</script>
 <script src="stats.js?v=3" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="globe.js?v=2"></script>
+<script src="globe.js?v=3"></script>
 <script src="mir.js?v=5"></script>
 <script src="help.js?v=1p" defer></script>
 </body>

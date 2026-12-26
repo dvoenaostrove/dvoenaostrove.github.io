@@ -37,15 +37,31 @@
   var hud = document.getElementById('hud');
   var veil = document.getElementById('veil');
   var centers = [];
+  /* текст читают не по центру: на телефоне он ниже середины, над ним остаётся видна картинка */
+  function line() { return innerHeight * (innerWidth <= 760 ? 0.66 : 0.5); }
+  var inners = sections.map(function (s) { return s.querySelector('.inner'); });
   function measure() {
+    var L = line();
     centers = sections.map(function (s, i) {
-      var r = s.getBoundingClientRect(), top = r.top + scrollY;
-      return i === K.length - 1 ? top + innerHeight * 0.35 : top + r.height / 2;
+      var top = s.getBoundingClientRect().top + scrollY;
+      if (i === 0) return top + L;                                      // в самом верху страницы всегда первая сцена
+      if (i === K.length - 1) return top + L - innerHeight * 0.15;
+      var r = inners[i].getBoundingClientRect(); return r.top + scrollY + r.height / 2;
+    });
+  }
+  /* прочитанный текст уходит вверх и гаснет, чтобы не спорить со следующим и с картинкой */
+  function fade() {
+    var H = innerHeight, small = innerWidth <= 760;
+    inners.forEach(function (n, i) {
+      if (!n || i === K.length - 1) return;
+      var b = n.getBoundingClientRect(); if (b.bottom < -80 || b.top > H) return;
+      var o = smooth(small ? 0.32 : 0.08, small ? 0.5 : 0.26, b.bottom / H);
+      n.style.opacity = o.toFixed(3); n.style.visibility = o < 0.01 ? 'hidden' : '';
     });
   }
   function smooth(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
   function routePos() {
-    var c = scrollY + innerHeight / 2;
+    var c = scrollY + line();
     if (c <= centers[0]) return 0;
     for (var i = 0; i < centers.length - 1; i++) {
       if (c < centers[i + 1]) return i + smooth(0.16, 0.84, (c - centers[i]) / (centers[i + 1] - centers[i]));
@@ -66,25 +82,27 @@
   }
   railBtns.forEach(function (b, n) {
     b.addEventListener('click', function () {
-      scrollTo({ top: centers[n] - innerHeight / 2, behavior: reduce ? 'auto' : 'smooth' });
+      scrollTo({ top: centers[n] - line(), behavior: reduce ? 'auto' : 'smooth' });
     });
   });
   var go = document.getElementById('fly');
   if (go) go.addEventListener('click', function (ev) {
     ev.preventDefault();
-    scrollTo({ top: centers[1] - innerHeight / 2, behavior: reduce ? 'auto' : 'smooth' });
+    scrollTo({ top: centers[1] - line(), behavior: reduce ? 'auto' : 'smooth' });
   });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); });
-    }, { rootMargin: '0px 0px -22% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.02 });
     [].forEach.call(document.querySelectorAll('.rise'), function (el) { io.observe(el); });
     root.classList.add('js');
   }
   measure();
   chrome(routePos());
-  addEventListener('scroll', function () { chrome(routePos()); }, { passive: true });
-  addEventListener('resize', function () { measure(); chrome(routePos()); });
+  addEventListener('scroll', function () { chrome(routePos()); fade(); }, { passive: true });
+  addEventListener('resize', function () { measure(); chrome(routePos()); fade(); });
+  if (window.ResizeObserver) new ResizeObserver(function () { measure(); chrome(routePos()); }).observe(document.body);   // туры подгрузились, высота изменилась
+  window.stopTop = function (n) { measure(); return centers[n] - line(); };
   addEventListener('load', measure);
 
   /* ---------- фото у точек ---------- */
@@ -311,10 +329,14 @@
     if (!el._vis) { el.style.visibility = 'visible'; el._vis = 1; }
   }
 
+  var fNow = -1;
   function draw(now) {
     var time = (now || 0) / 1000;
     U.uTime.value = reduce ? 0 : time;
-    var f = routePos();
+    var goal = routePos();
+    fNow = STILL || reduce || fNow < 0 ? goal : fNow + (goal - fNow) * 0.13;             // шар догоняет текст плавно, без рывков
+    if (Math.abs(goal - fNow) < 0.0004) fNow = goal;
+    var f = fNow;
     var i = Math.min(K.length - 2, Math.floor(f)), t = f - i, A = K[i], B = K[i + 1];
     slerp(A.v, B.v, t, dir).normalize();
     if (!reduce && !STILL) {                                                       // шар чуть дышит, даже когда страницу не листают
