@@ -114,7 +114,7 @@ footer a{color:var(--ink)}
     <div class="col">
       <h1>Privacy policy</h1>
       <p class="upd">Updated 28 December 2026</p>
-      <p class="lead">This website is run by Viktor Efremov, Madeira, Portugal, who is responsible for your data. You can write to him with the <a href="#contact">form at the bottom of the page</a>.</p>
+      <p class="lead">This website is run by Viktor Efremov, Madeira, Portugal, who is responsible for your data. You can write to him at <a href="mailto:dvoenaostrove@gmail.com">dvoenaostrove@gmail.com</a> or with the <a href="#contact">form at the bottom of the page</a>.</p>
       <ul class="short">
         <li><span>Your name, phone number and email are used only to reply to you or to find you a travel companion.</span></li>
         <li><span>We don’t sell data or send advertising to these contacts.</span></li>
@@ -175,11 +175,13 @@ footer a{color:var(--ink)}
             <tr><th scope="row"><code>dn_sid</code>, <code>dn_src</code></th><td data-h="What it is for">our counter: the number of the visit and where you came from</td><td data-h="How long">while the tab is open</td></tr>
             <tr><th scope="row"><code>dn_lang</code>, <code>dn_trip</code></th><td data-h="What it is for">the language of the website and your ticks in the trip checklist</td><td data-h="How long">until you clear the site’s data</td></tr>
             <tr><th scope="row"><code>dn_off</code></th><td data-h="What it is for">your choice not to be counted, if you pressed the button above</td><td data-h="How long">until you clear the site’s data</td></tr>
+            <tr><th scope="row"><code>dn_avia</code></th><td data-h="What it is for">your consent to the flight search</td><td data-h="How long">until you withdraw your consent or clear the site’s data</td></tr>
             <tr><th scope="row"><code>dn_mate</code></th><td data-h="What it is for">access to your travel companion profile without a password, and the email address the code was sent to</td><td data-h="How long">until you delete the profile or the site’s data</td></tr>
             <tr><th scope="row"><code>_sp_id</code>, <code>_sp_ses</code>, <code>cascoon_booking</code> and <code>snowplow</code> records</th><td data-h="What it is for">the Aviasales flight search: its operation and statistics</td><td data-h="How long">from half an hour to 400 days</td></tr>
           </tbody>
         </table>
-        <p>The flight search is on the pages with flights, worldwide holidays and the trip checklist. It belongs to Aviasales and Travelpayouts, which have their own policies: <a href="https://www.aviasales.com/privacy" rel="noopener">Aviasales</a>, <a href="https://support.travelpayouts.com/hc/en-us/articles/360004121052-Privacy-Policy" rel="noopener">Travelpayouts</a>.</p>
+        <p id="aviasales">The flight search is on the pages with flights, worldwide holidays, the trip checklist and holidays by country. It loads only if you agree by pressing the button; until then Aviasales stores nothing in your browser. Legal basis: your consent (Article 6(1)(a) GDPR). You can withdraw it with the button under the search or here. The search belongs to Aviasales and Travelpayouts, which have their own policies: <a href="https://www.aviasales.com/privacy" rel="noopener">Aviasales</a>, <a href="https://support.travelpayouts.com/hc/en-us/articles/360004121052-Privacy-Policy" rel="noopener">Travelpayouts</a>.</p>
+        <div class="off" hidden><button class="btn ghost" type="button" id="avia-off">Withdraw consent to the Aviasales search</button><span id="avia-msg" role="status" data-done="Done. Your consent is withdrawn and the search records on our site are deleted."></span></div>
         <p>You can delete all these records in your browser settings, under site data and cookies.</p>
       </section>
       <section>
@@ -192,7 +194,7 @@ footer a{color:var(--ink)}
       </section>
       <section>
         <h2>Your rights</h2>
-        <p>You can ask us to show you the data we hold about you, send you a copy, correct it, delete it or limit how we use it. You can also object to its use. Write to us with the form below and give the phone number or email address from your request so that we can find it. We will answer within a month.</p>
+        <p>You can ask us to show you the data we hold about you, send you a copy, correct it, delete it or limit how we use it. You can also object to its use. Write to dvoenaostrove@gmail.com or use the form below, and give the phone number or email address from your request so that we can find it. We will answer within a month.</p>
         <p>If you are not satisfied with the answer, you can complain to the Portuguese data protection authority (<a href="https://www.cnpd.pt/" rel="noopener">CNPD</a>) or to the authority of the country where you live.</p>
       </section>
       <section id="contact">
@@ -216,5 +218,6 @@ footer a{color:var(--ink)}
 </main>
 <script src="../contact.js?v=1" defer></script>
 <script src="../stats.js?v=3" defer></script>
+<script defer src="../flights.js?v=1"></script>
 </body>
 </html>

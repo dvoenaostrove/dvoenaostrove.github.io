@@ -117,7 +117,7 @@ footer a{color:var(--ink)}
     <div class="col">
       <h1>Політика конфіденційності</h1>
       <p class="upd">Оновлено 28 грудня 2026 року</p>
-      <p class="lead">Цей сайт веде Віктор Єфремов, Мадейра, Португалія. Він відповідає і за ваші дані. Написати йому можна через <a href="#pismo">форму внизу сторінки</a>.</p>
+      <p class="lead">Цей сайт веде Віктор Єфремов, Мадейра, Португалія. Він відповідає і за ваші дані. Написати йому можна на <a href="mailto:dvoenaostrove@gmail.com">dvoenaostrove@gmail.com</a> або через <a href="#pismo">форму внизу сторінки</a>.</p>
       <ul class="short">
         <li><span>Ім’я, телефон і пошта потрібні, лише щоб вам відповісти або знайти попутника.</span></li>
         <li><span>Дані ми не продаємо і рекламу на ці контакти не надсилаємо.</span></li>
@@ -178,11 +178,13 @@ footer a{color:var(--ink)}
             <tr><th scope="row"><code>dn_sid</code>, <code>dn_src</code></th><td data-h="Для чого">наш лічильник: номер візиту і звідки ви прийшли</td><td data-h="Як довго">доки відкрита вкладка</td></tr>
             <tr><th scope="row"><code>dn_lang</code>, <code>dn_trip</code></th><td data-h="Для чого">мова сайту й позначки на сторінці «Подорож»</td><td data-h="Як довго">доки ви не очистите дані сайту</td></tr>
             <tr><th scope="row"><code>dn_off</code></th><td data-h="Для чого">ваша відмова від лічильника, якщо ви натиснули «Не рахувати мої відвідування»</td><td data-h="Як довго">доки ви не очистите дані сайту</td></tr>
+            <tr><th scope="row"><code>dn_avia</code></th><td data-h="Для чого">ваша згода на пошук авіаквитків</td><td data-h="Як довго">доки ви не відкличете згоду або не очистите дані сайту</td></tr>
             <tr><th scope="row"><code>dn_mate</code></th><td data-h="Для чого">вхід до вашої анкети попутника без пароля та адреса пошти, на яку надіслано код</td><td data-h="Як довго">доки ви не видалите анкету або дані сайту</td></tr>
             <tr><th scope="row"><code>_sp_id</code>, <code>_sp_ses</code>, <code>cascoon_booking</code> і записи <code>snowplow</code></th><td data-h="Для чого">пошук авіаквитків Aviasales: його робота і статистика</td><td data-h="Як довго">від пів години до 400 днів</td></tr>
           </tbody>
         </table>
-        <p>Пошук авіаквитків є на сторінках «Авіаквитки», «Тури світом» і «Подорож». Він належить Aviasales і Travelpayouts, і в них свої політики: <a href="https://www.aviasales.com/privacy" rel="noopener">Aviasales</a>, <a href="https://support.travelpayouts.com/hc/en-us/articles/360004121052-Privacy-Policy" rel="noopener">Travelpayouts</a>.</p>
+        <p id="aviasales">Пошук авіаквитків є на сторінках «Авіаквитки», «Тури світом», «Подорож» і на сторінках турів за країнами. Він завантажується, лише якщо ви натиснули «Погоджуюсь, показати пошук», до цього Aviasales нічого у вашому браузері не зберігає. Підстава: ваша згода (стаття 6(1)(a) GDPR). Відкликати її можна кнопкою під пошуком або тут. Пошук належить Aviasales і Travelpayouts, і в них свої політики: <a href="https://www.aviasales.com/privacy" rel="noopener">Aviasales</a>, <a href="https://support.travelpayouts.com/hc/en-us/articles/360004121052-Privacy-Policy" rel="noopener">Travelpayouts</a>.</p>
+        <div class="off" hidden><button class="btn ghost" type="button" id="avia-off">Відкликати згоду на пошук Aviasales</button><span id="avia-msg" role="status" data-done="Готово. Згоду відкликано, записи пошуку на нашому сайті видалено."></span></div>
         <p>Видалити всі ці записи можна в налаштуваннях браузера, у розділі з даними сайтів і файлами cookie.</p>
       </section>
       <section>
@@ -195,7 +197,7 @@ footer a{color:var(--ink)}
       </section>
       <section>
         <h2>Ваші права</h2>
-        <p>Ви можете попросити показати дані, які в нас про вас є, надіслати їх копію, виправити їх, видалити або обмежити їх використання. Ви також можете заперечити проти обробки. Напишіть через форму нижче і вкажіть телефон або пошту із заявки, щоб ми її знайшли. Відповімо протягом місяця.</p>
+        <p>Ви можете попросити показати дані, які в нас про вас є, надіслати їх копію, виправити їх, видалити або обмежити їх використання. Ви також можете заперечити проти обробки. Напишіть на dvoenaostrove@gmail.com або через форму нижче і вкажіть телефон або пошту із заявки, щоб ми її знайшли. Відповімо протягом місяця.</p>
         <p>Якщо відповідь вас не влаштує, можна поскаржитися до португальської комісії із захисту даних (<a href="https://www.cnpd.pt/" rel="noopener">CNPD</a>) або до такого самого органу країни, де ви живете.</p>
       </section>
       <section id="pismo">
@@ -219,5 +221,6 @@ footer a{color:var(--ink)}
 </main>
 <script src="../contact.js?v=1" defer></script>
 <script src="../stats.js?v=3" defer></script>
+<script defer src="../flights.js?v=1"></script>
 </body>
 </html>
