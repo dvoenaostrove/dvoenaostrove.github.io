@@ -50,13 +50,13 @@
    "dates_uk": "5 січня – 12 січня",
    "food": "Завтраки",
    "food_uk": "Сніданки",
-   "price": "471 €",
+   "price": "486 €",
    "per": "с человека",
    "per_uk": "з людини",
-   "eur": 471,
+   "eur": 486,
    "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FFlag-Hotel-Madeira---Ribeira-Brava%2F64892%2Foffer%2F%3FstartDate%3D2027-01-05%26endDate%3D2027-01-12%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE",
    "start": "2027-01-05",
-   "solo": 663
+   "solo": 678
   },
   {
    "country": "de",
@@ -69,32 +69,13 @@
    "dates_uk": "19 січня – 26 січня",
    "food": "Без питания",
    "food_uk": "Без харчування",
-   "price": "422 €",
+   "price": "421 €",
    "per": "с человека",
    "per_uk": "з людини",
-   "eur": 422,
+   "eur": 421,
    "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FResidencial-Gordon%2F79547%2Foffer%2F%3FstartDate%3D2027-01-19%26endDate%3D2027-01-26%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE",
    "start": "2027-01-19",
    "solo": 0
-  },
-  {
-   "country": "de",
-   "dest": "Мадейра, Канису",
-   "dest_uk": "Мадейра, Канісу",
-   "hotel": "Hotel Garajau Madeira",
-   "dep": "Ганновер",
-   "dep_uk": "Ганновер",
-   "dates": "5 января – 12 января",
-   "dates_uk": "5 січня – 12 січня",
-   "food": "Завтраки",
-   "food_uk": "Сніданки",
-   "price": "457 €",
-   "per": "с человека",
-   "per_uk": "з людини",
-   "eur": 457,
-   "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FGarajau-Madeira-Hotel%2F2210%2Foffer%2F%3FstartDate%3D2027-01-05%26endDate%3D2027-01-12%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE",
-   "start": "2027-01-05",
-   "solo": 717
   },
   {
    "country": "de",
@@ -107,13 +88,13 @@
    "dates_uk": "5 січня – 12 січня",
    "food": "Завтраки",
    "food_uk": "Сніданки",
-   "price": "470 €",
+   "price": "485 €",
    "per": "с человека",
    "per_uk": "з людини",
-   "eur": 470,
+   "eur": 485,
    "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FAlojamento-Central-II%2F917303%2Foffer%2F%3FstartDate%3D2027-01-05%26endDate%3D2027-01-12%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE",
    "start": "2027-01-05",
-   "solo": 644
+   "solo": 659
   },
   {
    "country": "de",
@@ -126,13 +107,13 @@
    "dates_uk": "5 січня – 12 січня",
    "food": "Завтраки",
    "food_uk": "Сніданки",
-   "price": "480 €",
+   "price": "495 €",
    "per": "с человека",
    "per_uk": "з людини",
-   "eur": 480,
+   "eur": 495,
    "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FEstalagem-do-Vale%2F52982%2Foffer%2F%3FstartDate%3D2027-01-05%26endDate%3D2027-01-12%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE",
    "start": "2027-01-05",
-   "solo": 692
+   "solo": 707
   },
   {
    "country": "de",
@@ -145,13 +126,13 @@
    "dates_uk": "5 січня – 12 січня",
    "food": "Завтраки",
    "food_uk": "Сніданки",
-   "price": "481 €",
+   "price": "496 €",
    "per": "с человека",
    "per_uk": "з людини",
-   "eur": 481,
+   "eur": 496,
    "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FHotel-Encumeada%2F12132%2Foffer%2F%3FstartDate%3D2027-01-05%26endDate%3D2027-01-12%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE",
    "start": "2027-01-05",
-   "solo": 676
+   "solo": 691
   },
   {
    "country": "de",
@@ -164,13 +145,13 @@
    "dates_uk": "5 січня – 12 січня",
    "food": "Без питания",
    "food_uk": "Без харчування",
-   "price": "487 €",
+   "price": "502 €",
    "per": "с человека",
    "per_uk": "з людини",
-   "eur": 487,
+   "eur": 502,
    "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FApartamentos-Tur%25C3%25ADsticos-Vitoria-By-Petit-Hotels-Funchal%2F800390%2Foffer%2F%3FstartDate%3D2027-01-05%26endDate%3D2027-01-12%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE",
    "start": "2027-01-05",
-   "solo": 777
+   "solo": 792
   },
   {
    "country": "de",
@@ -193,25 +174,6 @@
   },
   {
    "country": "pl",
-   "dest": "Мадейра, Гаражау",
-   "dest_uk": "Мадейра, Гаражау",
-   "hotel": "Garajau Madeira Ocean Nature Apartments",
-   "dep": "Гданьск",
-   "dep_uk": "Гданськ",
-   "dates": "20 января – 27 января",
-   "dates_uk": "20 січня – 27 січня",
-   "food": "Завтраки",
-   "food_uk": "Сніданки",
-   "price": "422 €",
-   "per": "с человека (3 589 zł за двоих)",
-   "per_uk": "з людини (3 589 zł за двох)",
-   "eur": 422,
-   "url": "https://www.wakacje.pl/oferty/portugalia/madera/garajau/garajau-madeira-ocean-nature-apartments-ex-dom-pedro-garajau-800908.html?od-2027-01-20,7-dni,BB,z-gdanska",
-   "start": "2027-01-20",
-   "solo": 774
-  },
-  {
-   "country": "pl",
    "dest": "Мадейра, Сан-Висенте",
    "dest_uk": "Мадейра, Сан-Вісенте",
    "hotel": "Calamar",
@@ -228,25 +190,6 @@
    "url": "https://www.wakacje.pl/oferty/portugalia/madera/sao-vicente/calamar-729122.html?od-2027-01-09,7-dni,BB,z-katowic",
    "start": "2027-01-09",
    "solo": 0
-  },
-  {
-   "country": "pl",
-   "dest": "Мадейра, Машику",
-   "dest_uk": "Мадейра, Машику",
-   "hotel": "Dom Pedro Madeira Ocean Beach",
-   "dep": "Гданьск",
-   "dep_uk": "Гданськ",
-   "dates": "20 января – 27 января",
-   "dates_uk": "20 січня – 27 січня",
-   "food": "Завтраки",
-   "food_uk": "Сніданки",
-   "price": "463 €",
-   "per": "с человека (3 938 zł за двоих)",
-   "per_uk": "з людини (3 938 zł за двох)",
-   "eur": 463,
-   "url": "https://www.wakacje.pl/oferty/portugalia/madera/machico/dom-pedro-madeira-ocean-beach-1136003.html?od-2027-01-20,7-dni,BB,z-gdanska",
-   "start": "2027-01-20",
-   "solo": 670
   },
   {
    "country": "other",

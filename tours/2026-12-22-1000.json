@@ -57,27 +57,15 @@
    "country": "de",
    "dest": "Мадейра",
    "hotel": "Estalagem do Vale",
-   "dep": "Штутгарт",
+   "dep": "Мюнхен",
    "dates": "26 января – 2 февраля",
    "food": "Завтраки",
    "price": "486 €",
    "per": "с человека",
    "eur": 486,
    "url": "https://www.awin1.com/cread.php?awinmid=10102&awinaffid=3189998&clickref=site&ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FEstalagem-do-Vale%2F52982%2Foffer%2F%3FsearchScope%3DPACKAGE%26startDate%3D2027-01-26%26endDate%3D2027-02-02%26duration%3D7%26travellers%3D2",
-   "start": "2027-01-26"
-  },
-  {
-   "country": "uk",
-   "dest": "Мадейра",
-   "hotel": "Hyatt Ziva Madeira 5*",
-   "dep": "Лондон-Лутон",
-   "dates": "с 8 февраля, 7 ночей",
-   "food": "Завтраки",
-   "price": "£422",
-   "per": "с человека",
-   "eur": 490,
-   "url": "https://www.thomascook.com/holidays/portugal/madeira/machico/hyatt-ziva-madeira-214746/",
-   "start": "2027-02-08"
+   "start": "2027-01-26",
+   "dep_uk": "Мюнхен"
   },
   {
    "country": "uk",
