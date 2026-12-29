@@ -73,7 +73,7 @@
     "Заполните отмеченные поля.": "Fill in the marked fields.",
     "Выбрал тот же тур": "Chose the same holiday", "направление": "destination", "даты": "dates", "город вылета": "departure city", "страна вылета": "departure country", " и ": " and ", "Совпали ": "Matches: ", ", города рядом": ", cities nearby",
     "Открыть этот тур": "Open this holiday", "Тот же тур": "Same holiday", "Написать": "Write",
-    "Мы отправили код на ": "We’ve sent a code to ", "вашу почту": "your email", ". Введите его: после этого вас увидят попутчики, и вы сможете им писать.": ". Enter it here: after that other travellers will see you and you can write to them.",
+    "Мы отправили код на ": "We’ve sent a code to ", "вашу почту": "your email", ". Введите его: после этого вас увидят попутчики, и вы сможете им писать.": ". Enter it here: after that other travellers will see you and you can write to them. The email is in Russian for now: your code is the six digits in the subject line.",
     "Анкета скрыта": "Your profile is hidden", "На вас пожаловались два разных человека, поэтому сайт скрыл анкету. Если это ошибка, напишите нам через форму на странице «Политика конфиденциальности».": "Two different people reported you, so the site hid your profile. If this is a mistake, write to us using the form on the Privacy policy page.",
     "Осталось подтвердить почту": "Just confirm your email", "Вы в списке попутчиков": "You’re on the list of travel buddies",
     "Напишите тому, кто понравился. Можно сразу нескольким.": "Write to anyone you like. You can write to several people.", "Пока никто не совпал полностью. Как только появится подходящий человек, мы пришлём письмо.": "No full match yet. As soon as someone suitable appears, we’ll email you.",

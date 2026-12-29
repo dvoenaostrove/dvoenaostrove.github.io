@@ -11,12 +11,12 @@
              : [["mir.html", "Горящие туры по миру"], ["#tours", "Туры на Мадейру"], ["avia.html", "Авиабилеты"], ["madeira.html", "Гид по Мадейре"], ["poputchiki.html", "Найти попутчика"], ["poezdka.html", "Собрать поездку"]];
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
 
-  var st = el("style"), W = old ? "" : "@media (max-width:1020px)";
+  var st = el("style"), W = old ? "" : "@media (max-width:1180px)";
   st.textContent =
     ".mn-b{display:none;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#ffb454;color:#20140a;font:inherit;font-size:16px;font-weight:600;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}" +
     ".mn-b i{width:18px;height:12px;border-top:2px solid;border-bottom:2px solid;position:relative}.mn-b i::after{content:'';position:absolute;left:0;right:0;top:3px;border-top:2px solid}" +
     (old ? "header.bar .mn-b{display:inline-flex;margin-left:8px}header.bar nav{display:none!important}header.bar .wrap{min-height:58px}@media(max-width:520px){header.bar .logo{font-size:17px!important}header.bar .logo::before{content:none!important}}"
-         : W + "{header.bar .mn-b{display:inline-flex}header.bar .tg,header.bar .en{display:none}}") +
+         : W + "{header.bar .mn-b{display:inline-flex}header.bar .tg,header.bar nav{display:none}}") +
     "header.bar .lang{min-height:44px;display:inline-flex;align-items:center}" + "@media (max-width:520px){header.bar .en{display:none}}" +
     ".mn{position:fixed;inset:0 0 0 auto;margin:0;width:min(420px,100vw);max-width:none;height:100vh;height:100dvh;max-height:none;border:0;padding:0;background:#071a26;color:#f3ecdf;overflow-y:auto;overscroll-behavior:contain;font-family:inherit;color-scheme:dark}" +
     ".mn::backdrop{background:rgba(3,12,18,.62)}.mn-in{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;padding:9px clamp(16px,5vw,24px) max(24px,env(safe-area-inset-bottom))}" +
