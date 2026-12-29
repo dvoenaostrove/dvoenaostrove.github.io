@@ -2,7 +2,13 @@
    Согласие хранится в браузере (dn_avia), отозвать его можно под поиском и на странице политики. */
 (function () {
   var UK = (document.documentElement.lang || "ru").slice(0, 2) === "uk";
-  var T = UK ? {
+  var EN = (document.documentElement.lang || "").slice(0, 2) === "en";
+  var T = EN ? {
+    h: "Aviasales flight search",
+    p: "If you turn the search on, Aviasales will save cookies and other records in your browser, for the search to work and for statistics. We don’t load it without your consent.",
+    go: "I agree, show the search", more: "Read more", off: "Turn the search off and withdraw consent", wait: "Loading the search…",
+    err: "The search didn’t load. Your browser or connection may be blocking it."
+  } : UK ? {
     h: "Пошук авіаквитків Aviasales",
     p: "Якщо ввімкнути пошук, Aviasales збереже у вашому браузері файли cookie та інші записи: для роботи пошуку й статистики. Без вашої згоди ми його не завантажуємо.",
     go: "Погоджуюсь, показати пошук", more: "Докладніше", off: "Вимкнути пошук і відкликати згоду", wait: "Завантажуємо пошук…",
@@ -44,7 +50,7 @@
   function ask(box) {
     box.textContent = "";
     var a = el("div", "fl-ask"); a.appendChild(el("b", null, T.h));
-    var p = el("p", null, T.p + " "), m = el("a", null, T.more); m.href = (UK ? "/ua/" : "/") + "privacy.html#aviasales"; p.appendChild(m); a.appendChild(p);
+    var p = el("p", null, T.p + " "), m = el("a", null, T.more); m.href = (EN ? "/en/" : UK ? "/ua/" : "/") + "privacy.html#aviasales"; p.appendChild(m); a.appendChild(p);
     var b = el("button", "fl-go", T.go); b.type = "button";
     b.addEventListener("click", function () { set(true); boxes.forEach(load); box.tabIndex = -1; box.focus({ preventScroll: true }); });
     a.appendChild(b); box.appendChild(a);

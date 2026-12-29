@@ -12,6 +12,7 @@
       var p = (q.get("src") || q.get("utm_source") || "").toLowerCase();
       var map = { tiktok: "TikTok", tt: "TikTok", tg: "Telegram", telegram: "Telegram", ig: "Instagram", instagram: "Instagram", yt: "YouTube", youtube: "YouTube", fb: "Facebook", facebook: "Facebook", car: "Наклейка в машине", qr: "QR-код" };
       if (p) src = map[p] || p;
+      else if (q.get("tour")) src = "Прислал друг";
       else if (/musical_ly|bytedance|tiktok/i.test(ua) || /tiktok/.test(h)) src = "TikTok";
       else if (/telegram/i.test(ua) || /(^|\.)t\.me$|telegram/.test(h)) src = "Telegram";
       else if (/instagram/i.test(ua) || /instagram/.test(h)) src = "Instagram";
@@ -27,10 +28,11 @@
     var sid = sessionStorage.getItem("dn_sid"); if (!sid) { sid = rnd(6); sessionStorage.setItem("dn_sid", sid); }
     var send = function (page, ref) {
       if (localStorage.getItem("dn_off") === "1") return;
-      var body = JSON.stringify({ t: "pv", p: page, s: src, r: ref, m: /Mobi|Android|iPhone/i.test(ua) ? 1 : 0, l: document.documentElement.lang === "uk" ? "uk" : "ru", v: vid, k: sid });
+      var body = JSON.stringify({ t: "pv", p: page, s: src, r: ref, m: /Mobi|Android|iPhone/i.test(ua) ? 1 : 0, l: /^(uk|en)/.test(document.documentElement.lang) ? document.documentElement.lang.slice(0, 2) : "ru", v: vid, k: sid });
       if (navigator.sendBeacon) navigator.sendBeacon(EP, new Blob([body], { type: "text/plain" }));
       else fetch(EP, { method: "POST", mode: "no-cors", keepalive: true, body: body });
     };
+    window.dnStat = function (name) { send("Клик: " + String(name).slice(0, 60), ""); };
     send(location.pathname, h && !own ? h : "");
     /* нажатия на внешние ссылки: какой тур или сервис открыли. В таблице это строки «Клик: …» */
     document.addEventListener("click", function (ev) {

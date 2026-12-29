@@ -3,265 +3,514 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two on the Island: a travel project from Madeira</title>
-<meta name="description" content="Dvoe na ostrove publishes package holidays every day for people who speak Russian and Ukrainian. Who watches, how offers are published and how to get in touch.">
+<title>Two on the Island: Madeira from people who live here</title>
+<meta name="description" content="We live on Madeira: last-minute package holidays to the island, a day tour with us, a guide to trails and beaches, car hire, transfers and excursions.">
 <link rel="canonical" href="https://dvoenaostrove.com/en/">
+<link rel="alternate" hreflang="ru" href="https://dvoenaostrove.com/">
+<link rel="alternate" hreflang="uk" href="https://dvoenaostrove.com/ua/">
+<link rel="alternate" hreflang="en" href="https://dvoenaostrove.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://dvoenaostrove.com/en/">
+<link rel="icon" type="image/png" href="https://dvoenaostrove.com/icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Two on the Island: a travel project from Madeira">
-<meta property="og:description" content="Package holidays every day for people who speak Russian and Ukrainian.">
+<meta property="og:site_name" content="Two on the Island">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Two on the Island: Madeira from people who live here">
+<meta property="og:description" content="We live on Madeira: last-minute package holidays to the island, a day tour with us, a guide to trails and beaches, car hire, transfers and excursions.">
 <meta property="og:url" content="https://dvoenaostrove.com/en/">
-<meta property="og:image" content="https://dvoenaostrove.com/en/madeira.jpg">
+<meta property="og:image" content="https://dvoenaostrove.com/og/madeira-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Prata&display=swap" rel="stylesheet">
 <style>
-/* Тот же мир, что на главной: ночной океан, тёплый белый текст, солнце как единственный акцент. */
+/* Один мир: ночной Атлантик. Остров на весь экран позади, текст слева (на телефоне внизу), справа шкала дня. */
 :root{
   color-scheme:dark;
-  --deep:#06161f; --ink:#f3ecdf; --soft:#c4c6c2; --sun:#ffb65c; --sea:#5fd0e8;
+  --deep:#06161f;            /* ночной океан: фон и подложки */
+  --ink:#f3ecdf;             /* тёплый белый: текст */
+  --soft:#c4c6c2;            /* приглушённый текст */
+  --sun:#ffb65c;             /* солнце: единственный акцент */
+  --sea:#5fd0e8;             /* фирменный бирюзовый: фокус и ссылки */
   --line:rgba(243,236,223,.2);
   --display:"Prata","Times New Roman",Georgia,serif;
   --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--deep) linear-gradient(#071c28,#04121a 70%) fixed;color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--deep) linear-gradient(#0b2a3a,#06161f 70%) fixed;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:4px}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
-h1{font-size:clamp(42px,6.4vw,92px);line-height:1.04}
-h2{font-size:clamp(30px,4.1vw,56px);line-height:1.1}
+h1{font-size:clamp(40px,6.2vw,88px);line-height:1.05}
+h2{font-size:clamp(30px,4.1vw,58px);line-height:1.1}
+h3{font-size:24px;line-height:1.2}
 p{margin:0}
 .mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--sun);color:#20140a;font-weight:600;text-decoration:none;text-align:center;border:0;font-family:inherit;font-size:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:10px;background:var(--sun);color:#20140a;font-weight:600;text-decoration:none;text-align:center}
 .btn:hover{background:#ffc87f}
-.btn:disabled{opacity:.6;cursor:default}
 .btn.ghost{background:rgba(6,22,31,.45);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
 .btn.ghost:hover{border-color:var(--ink);background:rgba(6,22,31,.7)}
-.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:62px;padding:0 clamp(16px,4vw,48px);background:rgba(6,22,31,.88)}
-.logo{font:400 20px/1 var(--display);text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
-.logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
-.bar nav{display:flex;gap:2px}
-.bar nav a{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
-.bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
-.bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
-.bar .lang:hover{border-color:var(--sun)}
-.bar .tg{min-height:40px;padding:0 16px;font-size:15px}
-@media (max-width:900px){.bar nav{display:none}}
-.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
-.field{display:block;margin-top:18px}
-.field span{display:block;margin-bottom:8px;font:500 12.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.field input,.field textarea{display:block;width:100%;min-height:52px;padding:11px 14px;border-radius:10px;border:1px solid rgba(243,236,223,.32);background:rgba(243,236,223,.06);color:var(--ink);font:inherit;font-size:17px}
-.field textarea{min-height:132px;resize:vertical}
-.form{max-width:36rem}
-.form .btn{margin-top:20px;min-width:200px}
-.form .note{margin-top:14px;font-size:14.5px;color:var(--soft)}
-.form .msg{margin-top:10px;min-height:1.6em;color:var(--sun)}
-.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-footer{margin-top:clamp(64px,10vw,112px);padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
-footer a{color:var(--ink)}
-
-.hero{position:relative;isolation:isolate;min-height:min(100svh,1000px);display:flex;align-items:flex-end}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 18%;z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(6,22,31,0) 52%,#071a25 99%),linear-gradient(90deg,rgba(4,18,26,.82),rgba(4,18,26,.5) 38%,rgba(4,18,26,0) 70%)}
-.hero .wrap{width:100%;padding-top:132px;padding-bottom:clamp(40px,8vh,84px)}
-.hero .inner{max-width:37rem;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
-.hero p.text{font-size:19px;text-shadow:0 1px 14px rgba(6,22,31,.7)}
-.hero h1{text-shadow:0 2px 30px rgba(6,22,31,.5)}
-.log{display:flex;flex-wrap:wrap;gap:0 10px}
-.log span:first-child{color:var(--sun)}
-.log span+span::before{content:"·";margin-right:10px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-.nums{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px}
-.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
-.nums dd{margin:0;font:400 clamp(36px,4.4vw,56px)/1 var(--display)}
-.nums dt{color:var(--soft);font-size:15.5px;line-height:1.4}
-.src{margin-top:18px;color:var(--soft);font-size:14px}
-.block{padding-top:clamp(72px,10vw,128px);scroll-margin-top:0}
-.head{display:flex;flex-direction:column;gap:14px;max-width:42rem;margin-bottom:clamp(26px,4vw,44px)}
-.head p{color:var(--soft)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(32px,6vw,84px);align-items:start}
-.two .head{margin:0}
-.geo{width:100%;border-collapse:collapse;font-size:16px}
-.geo caption{text-align:left;padding-bottom:14px;color:var(--soft);font-size:14.5px;line-height:1.45}
-.geo th,.geo td{padding:6px 0;text-align:left;font-weight:400;vertical-align:middle}
-.geo th{width:11.2rem;padding-right:12px}
-.geo td.n{width:4.1rem;text-align:right;font-variant-numeric:tabular-nums}
-.geo .b{display:block;height:10px;border-radius:0 4px 4px 0;background:rgba(243,236,223,.34)}
-.geo .eu .b{background:var(--sun)}
-.geo small{margin-left:8px;padding:2px 5px 1px;border:1px solid var(--line);border-radius:4px;font:500 11px/1 var(--mono);color:var(--soft);vertical-align:1px}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:26px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);counter-increment:s}
-.steps li::before{content:"0" counter(s);font:500 13px/1.9 var(--mono);color:var(--sun)}
-.steps b{display:block;font:400 23px/1.25 var(--display);margin-bottom:5px}
-.steps span{color:var(--soft)}
-.rules{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;color:var(--soft)}
-.rules b{color:var(--ink);font-weight:500}
-.ex{margin:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px 26px;align-items:start}
-.ex img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
-.ex figcaption{grid-column:1/-1;color:var(--soft);font-size:14.5px}
-.ex ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.ex li{padding:10px 0;border-top:1px solid var(--line)}
-.ex li:first-child{border-top:0;padding-top:0}
-.ex li i{display:block;font-style:normal;color:var(--soft);font-size:14px;line-height:1.4}
-.ex li b{display:block;font-weight:500;font-size:15.5px;line-height:1.4}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.tile{display:flex;flex-direction:column;gap:5px;padding:18px;border-radius:12px;background:rgba(243,236,223,.07);text-decoration:none;border:1px solid transparent}
-.tile:hover{border-color:var(--sun)}
-.tile b{font:400 21px/1.2 var(--display)}
-.tile span{font-size:14.5px;line-height:1.45;color:var(--soft)}
-@media (max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){
-  .hero img{object-position:50% 0}
-  .hero::before{background:linear-gradient(rgba(6,22,31,0) 26%,rgba(6,22,31,.86) 62%,#071a25 99%)}
-  .hero p.text{font-size:17px}
-  .cta,.cta .btn{width:100%}
-  .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
-  .ex{grid-template-columns:minmax(0,1fr)}
-  .ex img{max-width:320px}
-}
-@media (max-width:560px){.bar .tg{display:none}.geo th{width:9.4rem}}
-@media (max-width:420px){.tiles{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+
+<style>
+#scene{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;opacity:0;transition:opacity 1.4s ease}
+.scene-on #scene{opacity:1}
+#veil{position:fixed;inset:0;z-index:1;background:var(--deep);opacity:0;pointer-events:none}
+.bar{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;gap:8px;min-height:62px;padding:0 clamp(16px,4vw,48px);background:linear-gradient(rgba(6,22,31,.7),rgba(6,22,31,0));transition:background .4s}
+.landed .bar{background:rgba(6,22,31,.88)}
+.logo{font:400 20px/1 var(--display);text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 14px var(--sun)}
+.bar nav{display:flex;gap:2px}
+.bar nav a{white-space:nowrap;font-size:15px;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--soft)}
+.bar nav a:hover{color:var(--ink);background:rgba(243,236,223,.08)}
+.bar .lang{font:500 12.5px/1 var(--mono);letter-spacing:.06em;text-decoration:none;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+.bar .tg{min-height:40px;padding:0 16px;font-size:15px}
+@media (max-width:480px){.bar .en{display:none}}
+@media (max-width:1020px){.bar nav{display:none}}
+</style>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="veil"></div>
 <header class="bar">
-  <a class="logo" href="../">Dvoe na ostrove</a>
+  <a class="logo" href="">Two on the Island</a>
   <nav aria-label="Sections">
-    <a href="#audience">Audience</a>
-    <a href="#how">How it works</a>
-    <a href="#website">Website</a>
+    <a href="#tours">Tours</a>
+    <a href="mir.html">Worldwide</a>
+    <a href="avia.html">Flights</a>
+    <a href="madeira.html">Madeira</a>
+    <a href="poputchiki.html">Travel buddies</a>
+    <a href="poezdka.html">Trip planner</a>
   </nav>
   <a class="lang" href="../" hreflang="ru" lang="ru">РУС</a>
-  <a class="lang" href="../ua/" hreflang="uk" lang="uk">УКР</a>
-  <a class="btn tg" href="#contact">Write to me</a>
+  <a class="lang en" href="../ua/" hreflang="uk" lang="uk">УКР</a>
+  <a class="btn tg" href="https://t.me/goryashie_dvoenaostrove">Telegram</a>
 </header>
+<script src="../en.js?v=1"></script>
+<script defer src="../menu.js?v=2"></script>
+<script src="../share.js?v=1"></script>
 
-<main>
-  <section class="hero">
-    <picture>
-      <source media="(max-width:760px)" srcset="madeira-m.jpg">
-      <img src="madeira.jpg" width="1896" height="970" alt="Cliffs above the ocean at Ponta de São Lourenço, the eastern tip of Madeira" fetchpriority="high">
-    </picture>
-    <div class="wrap">
-      <div class="inner">
-        <p class="mono log"><span>Madeira</span><span>32°45′ N</span><span>16°57′ W</span></p>
-        <h1>Two on the Island</h1>
-        <p class="text">I’m Viktor Efremov. I live on Madeira, and every day I publish package holidays for people who speak Russian and Ukrainian. In Russian the project is called <span lang="ru">«Двое&nbsp;на&nbsp;острове»</span>, Dvoe&nbsp;na&nbsp;ostrove.</p>
-        <div class="cta"><a class="btn" href="#contact">Write to me</a><a class="btn ghost" href="#website">See the website</a></div>
-      </div>
+<style>
+.rail{position:fixed;right:clamp(14px,2.4vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);transition:opacity .4s}
+.rail button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:flex-end;gap:1px;padding:8px 16px 8px 10px;color:var(--soft);position:relative;text-shadow:0 1px 10px rgba(6,22,31,.9)}
+.rail button b{font:500 12.5px/1.3 var(--mono);letter-spacing:.06em}
+.rail button span{font-size:13px;line-height:1.3;opacity:.85}
+.rail button::after{content:"";position:absolute;right:-1px;top:50%;width:7px;height:1px;background:var(--soft)}
+.rail button:hover{color:var(--ink)}
+.rail button[aria-current="true"]{color:var(--ink)}
+.rail button[aria-current="true"] b{color:var(--sun)}
+.rail button[aria-current="true"]::after{width:14px;height:2px;background:var(--sun)}
+.rail button:focus-visible{outline:2px solid var(--sea);outline-offset:-2px;border-radius:6px}
+.hud{display:none;position:fixed;left:16px;top:70px;z-index:20;padding:7px 11px;border-radius:8px;background:rgba(6,22,31,.6);border:1px solid var(--line);color:var(--ink);transition:opacity .4s}
+.landed .rail,.landed .hud{opacity:0;pointer-events:none}
+@media (max-width:1020px){.rail{display:none}.hud{display:block}}
+</style>
+<nav class="rail" aria-label="One day on the island">
+  <button type="button"><b>06:40</b><span>Before sunrise</span></button>
+  <button type="button"><b>07:50</b><span>Pico do Arieiro</span></button>
+  <button type="button"><b>11:30</b><span>São Lourenço</span></button>
+  <button type="button"><b>15:00</b><span>Fanal</span></button>
+  <button type="button"><b>18:40</b><span>Porto Moniz</span></button>
+  <button type="button"><b>21:30</b><span>Funchal</span></button>
+</nav>
+<p id="hud" class="hud mono">06:40 · before sunrise</p>
+
+<style>
+.stop{position:relative;z-index:2;min-height:66vh;display:flex;align-items:center;padding:12vh clamp(18px,6vw,96px)}
+.stop .inner{position:relative;isolation:isolate;max-width:33rem;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.stop .inner::before{content:"";position:absolute;inset:-70px -110px;z-index:-1;background:radial-gradient(closest-side,rgba(6,22,31,.66),rgba(6,22,31,0));pointer-events:none}
+.stop p.text{color:var(--ink);font-size:18px;max-width:30rem;text-shadow:0 1px 14px rgba(6,22,31,.8)}
+.stop h1,.stop h2{text-shadow:0 2px 30px rgba(6,22,31,.55)}
+.log{display:flex;flex-wrap:wrap;gap:0 10px;color:var(--soft)}
+.log span:first-child{color:var(--sun)}
+.log span+span::before{content:"·";margin-right:10px;color:var(--soft)}
+.more{font-weight:600;text-decoration:none;border-bottom:1px solid var(--sun);padding-bottom:3px}
+.more::after{content:" →";color:var(--sun)}
+.more:hover{color:var(--sun)}
+.hero{padding-top:90px;min-height:100vh;min-height:100svh;align-items:flex-end;padding-bottom:clamp(56px,10vh,110px)}
+.hero .inner{max-width:40rem;gap:22px}
+.hero p.text{font-size:19px;max-width:33rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+/* развилка на первом экране: вниз про Мадейру, кнопка для остального мира */
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.path{display:flex;flex-direction:column;gap:5px;padding:16px 18px 17px;border-radius:12px;text-decoration:none;background:var(--sun);color:#20140a}
+.path:hover{background:#ffc87f}
+.path .mono{font-size:11.5px;opacity:.78}
+.path b{font:400 25px/1.15 var(--display)}
+.path b i{font-style:normal}
+.path .t{font-size:14.5px;line-height:1.38}
+.path.alt{background:rgba(6,22,31,.6);color:var(--ink);border:1px solid rgba(243,236,223,.45)}
+.path.alt:hover{background:rgba(6,22,31,.8);border-color:var(--ink)}
+.path.alt .mono{color:var(--sun);opacity:1}
+.path.alt b i{color:var(--sun)}
+.path .arr{display:inline-block;animation:nudge 1.7s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+/* самые дешёвые туры на первом экране */
+.hot{width:100%;display:flex;flex-direction:column;gap:8px}
+.hot[hidden]{display:none}
+.hot .cap{font-size:15px;line-height:1.35;color:var(--ink)}
+.hot .cap b{font-weight:600}
+.hot .cap span{color:var(--soft)}
+.hot .rows{display:flex;flex-direction:column;gap:8px}
+.hot .row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:72px;padding-right:14px;border-radius:12px;overflow:hidden;text-decoration:none;background:rgba(6,22,31,.78);border:1px solid rgba(243,236,223,.28)}
+.hot .row:hover{border-color:var(--sun)}
+.hot .row img{width:72px;height:100%;min-height:72px;object-fit:cover;display:block}
+.hot .row .i{display:flex;flex-direction:column;gap:2px;padding:8px 0}
+.hot .row .i b{font-weight:600;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hot .row .i span{font-size:13.5px;line-height:1.3;color:var(--soft)}
+.hot .row .p{font:400 25px/1 var(--display);color:var(--sun);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hot .row .p i{font:600 17px/1 var(--body);font-style:normal;margin-left:6px;color:var(--ink)}
+.cue{display:flex;align-items:center;gap:12px;color:var(--soft);margin-top:10px}
+.cue::before{content:"";width:1px;height:34px;background:linear-gradient(var(--sun),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+.js .rise>*{opacity:.5;transform:translateY(12px);transition:opacity .5s cubic-bezier(.2,.7,.2,1),transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*45ms)}
+.js .rise.in>*{opacity:1;transform:none}
+.rise>:nth-child(2){--i:1}.rise>:nth-child(3){--i:2}.rise>:nth-child(4){--i:3}.rise>:nth-child(5){--i:4}.rise>:nth-child(6){--i:5}
+@media (max-width:760px){
+  .stop{min-height:58vh;padding-top:9vh;padding-bottom:9vh}
+  .hero{min-height:100svh;padding-top:90px;padding-bottom:40px}
+  .stop .inner::before{inset:-90px -24px -80px;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.74) 38%,rgba(6,22,31,.74) 75%,rgba(6,22,31,0))}
+  .stop p.text,.hero p.text{font-size:17px}
+  .cta .btn{width:100%}
+  .fork{grid-template-columns:1fr;gap:10px}
+  .path{padding:13px 16px 14px}
+  .path b{font-size:22px}
+  .hero{padding-top:116px}
+  .hero h1{font-size:30px}
+  .hero .inner{gap:14px}
+  .hero .log,.hero p.text{display:none}
+  .hero .fork{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .path{padding:12px 13px}
+  .hero .path b{font-size:18px}
+  .hero .path .t{display:none}
+  .hero .path .mono{font-size:11px;letter-spacing:.03em}
+}
+</style>
+<section id="top" class="stop hero" data-log="06:40 · before sunrise">
+  <div class="inner rise">
+    <p class="mono log"><span>Madeira</span><span>32°45′ N</span><span>16°57′ W</span></p>
+    <h1>The island we live on</h1>
+    <p class="text">We live on Madeira and look for good-value holidays every day. Everything for a trip to the island is here: packages, hotels, car hire, transfers and excursions.</p>
+    <div class="hot" id="hot" hidden>
+      <p class="cap"><b>Cheapest holidays to Madeira</b><br><span>Flights and hotel, per person, two sharing</span></p>
+      <div class="rows" id="hot-rows"></div>
     </div>
-  </section>
+    <div class="fork">
+      <a class="path" id="godown" href="#arieiro">
+        <span class="mono">Going to Madeira?</span>
+        <b>Scroll down <i class="arr" aria-hidden="true">↓</i></b>
+        <span class="t">Everything about the island: holidays, trails, car hire and excursions.</span>
+      </a>
+      <a class="path alt" href="mir.html">
+        <span class="mono">Somewhere else?</span>
+        <b><span id="world-t">Last-minute deals worldwide</span> <i aria-hidden="true">→</i></b>
+        <span class="t">Egypt, the Canaries, Turkey, Thailand and more.</span>
+      </a>
+    </div>
+    <a class="more" href="avia.html">Only need flights? Search worldwide</a>
+    <a class="more" href="https://t.me/goryashie_dvoenaostrove">New deals every day on Telegram</a>
+  </div>
+</section>
 
+<section id="arieiro" class="stop" data-log="07:50 · Pico do Arieiro · 1,818 m">
+  <div class="inner rise">
+    <p class="mono log"><span>07:50</span><span>Pico do Arieiro</span><span>1,818 m</span></p>
+    <h2>Sunrise above the clouds</h2>
+    <p class="text">People drive up while it is still dark. The sun rises out of the ocean and the clouds lie below like a second sea. The trail to Pico Ruivo, the highest point of the island, starts here.</p>
+    <a class="more" href="madeira.html">Trails and online booking</a>
+  </div>
+</section>
+
+<section id="lourenco" class="stop" data-log="11:30 · Ponta de São Lourenço">
+  <div class="inner rise">
+    <p class="mono log"><span>11:30</span><span>Ponta de São Lourenço</span><span>the eastern tip</span></p>
+    <h2>The edge of the island</h2>
+    <p class="text">A narrow headland without a single tree: red cliffs and the ocean on both sides. The trail is about 3 km each way with no shade, so bring water.</p>
+    <a class="more" href="https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe">Car hire at a fair price</a>
+  </div>
+</section>
+
+<section id="fanal" class="stop" data-log="15:00 · Fanal · 1,150 m">
+  <div class="inner rise">
+    <p class="mono log"><span>15:00</span><span>Fanal</span><span>1,150 m</span></p>
+    <h2>Laurel forest in the mist</h2>
+    <p class="text">In the north, clouds catch on the plateau. The centuries-old laurels of Fanal stand in mist almost every day, with cows grazing between them. Madeira’s laurel forest is a UNESCO World Heritage site.</p>
+    <a class="more" href="madeira.html">Madeira guide</a>
+  </div>
+</section>
+
+<section id="moniz" class="stop" data-log="18:40 · Porto Moniz">
+  <div class="inner rise">
+    <p class="mono log"><span>18:40</span><span>Porto Moniz</span><span>the north-west</span></p>
+    <h2>Sunset in the lava pools</h2>
+    <p class="text">The ocean fills these pools in the old lava by itself. The water stays calm even when waves break behind the rocks. People leave towards sunset, and that is the best time.</p>
+    <a class="more" href="madeira.html">Beaches and ocean pools</a>
+  </div>
+</section>
+
+<section id="funchal" class="stop" data-log="21:30 · Funchal">
+  <div class="inner rise">
+    <p class="mono log"><span>21:30</span><span>Funchal</span><span>the south coast</span></p>
+    <h2>In the evening the city climbs the slopes</h2>
+    <p class="text">Funchal rises like an amphitheatre above the bay. When it gets dark, the lights climb almost up to the clouds. All that’s left is to fly here.</p>
+    <a class="more" href="#tours">See the latest deals</a>
+  </div>
+</section>
+
+<style>
+.land{position:relative;z-index:2;padding:9vh 0 0;background:linear-gradient(rgba(6,22,31,0),rgba(6,22,31,.8) 9rem)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+.block{padding:0 0 clamp(64px,10vw,120px);display:flex;flex-direction:column;gap:26px}
+.head{display:flex;flex-direction:column;gap:12px;max-width:42rem}
+.head .mono{color:var(--sun)}
+.head p:last-child{color:var(--soft)}
+.tours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tour{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid var(--line);border-radius:14px;background:rgba(243,236,223,.05)}
+.tour .mono{color:var(--soft)}
+.tour .where{color:var(--soft);font-size:15px}
+.tour .foot{margin-top:auto;padding-top:14px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price{font:400 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.price small{display:block;font:400 13px/1.4 var(--body);color:var(--soft);margin-top:6px}
+.tour .btn{min-height:46px;padding:0 18px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none}
+.chip:hover{border-color:var(--sun)}
+.chip b{font-weight:600}
+.chip span{font-size:14px;color:var(--soft)}
+.pocket{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.pocket ul{list-style:none;margin:0;padding:0}
+.pocket li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.pocket li span{color:var(--soft);font-size:15px;text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:12px;background:rgba(243,236,223,.07);text-decoration:none;border:1px solid transparent}
+.tile:hover{border-color:var(--sun)}
+.tile b{font:400 21px/1.2 var(--display)}
+.tile span{font-size:14.5px;color:var(--soft)}
+.ask{align-items:flex-start;padding-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+footer{padding:28px 0 44px;border-top:1px solid var(--line);color:var(--soft);font-size:13.5px;display:flex;flex-direction:column;gap:10px}
+footer a{color:var(--ink)}
+@media (max-width:900px){.tours{grid-template-columns:1fr}.pocket{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="tours" class="land">
   <div class="wrap">
-    <section aria-label="Reach">
-      <dl class="nums">
-        <div><dt>TikTok video views in 28 days</dt><dd>6.1M</dd></div>
-        <div><dt>people who watched them</dt><dd>1.4M</dd></div>
-        <div><dt>TikTok followers</dt><dd>79.6K</dd></div>
-        <div><dt>YouTube subscribers</dt><dd>4.2K</dd></div>
-      </dl>
-      <p class="src">Figures from TikTok Studio and YouTube, 24 December 2026.</p>
-    </section>
-
-    <section class="block" id="audience">
-      <div class="two">
-        <div class="head">
-          <h2>Who watches</h2>
-          <p>Russian and Ukrainian speakers. More than half are between 35 and 54, and two in three are men.</p>
-          <p>In the last 28 days about a quarter of a million of them watched from five EU countries: Germany, Poland, Latvia, Lithuania and Czechia.</p>
-          <p>Choosing a holiday is easier in your own language. The website describes each offer in Russian and Ukrainian, and the button leads to the website that sells it.</p>
-        </div>
-        <table class="geo">
-          <caption>Where TikTok viewers live, share of viewers in the last 28 days. EU countries are highlighted.</caption>
-          <tbody>
-            <tr><th scope="row">Ukraine</th><td><span class="b" style="width:100.0%"></span></td><td class="n">28.2%</td></tr>
-            <tr><th scope="row">Belarus</th><td><span class="b" style="width:58.5%"></span></td><td class="n">16.5%</td></tr>
-            <tr><th scope="row">Kazakhstan</th><td><span class="b" style="width:35.5%"></span></td><td class="n">10.0%</td></tr>
-            <tr><th scope="row">Russia</th><td><span class="b" style="width:34.0%"></span></td><td class="n">9.6%</td></tr>
-            <tr class="eu"><th scope="row">Germany<small>EU</small></th><td><span class="b" style="width:21.3%"></span></td><td class="n">6.0%</td></tr>
-            <tr class="eu"><th scope="row">Poland<small>EU</small></th><td><span class="b" style="width:13.5%"></span></td><td class="n">3.8%</td></tr>
-            <tr class="eu"><th scope="row">Latvia<small>EU</small></th><td><span class="b" style="width:12.8%"></span></td><td class="n">3.6%</td></tr>
-            <tr><th scope="row">Moldova</th><td><span class="b" style="width:11.7%"></span></td><td class="n">3.3%</td></tr>
-            <tr class="eu"><th scope="row">Lithuania<small>EU</small></th><td><span class="b" style="width:9.2%"></span></td><td class="n">2.6%</td></tr>
-            <tr class="eu"><th scope="row">Czechia<small>EU</small></th><td><span class="b" style="width:5.7%"></span></td><td class="n">1.6%</td></tr>
-            <tr><th scope="row">Other countries</th><td><span class="b" style="width:52.5%"></span></td><td class="n">14.8%</td></tr>
-          </tbody>
-        </table>
+    <section class="block">
+      <div class="head rise">
+        <p class="mono">Latest last-minute deals</p>
+        <h2>All that’s left is to fly here</h2>
+        <p>We add new finds every day. Here are the latest holidays to Madeira: flights and hotel.</p>
       </div>
-    </section>
-
-    <section class="block" id="how">
-      <div class="head"><h2>How a holiday reaches them</h2></div>
-      <div class="two">
-        <div>
-          <ol class="steps">
-            <li><div><b>The price is checked</b><span>Every morning, on the websites of tour operators and agencies.</span></div></li>
-            <li><div><b>The offer is published</b><span>On the website in Russian and Ukrainian, and in the Telegram channel: departure, dates, hotel, meals and price.</span></div></li>
-            <li><div><b>The reader books with you</b><span>The button opens the seller’s website. Booking and payment happen there.</span></div></li>
-          </ol>
-          <div class="rules">
-            <p><b>Departures so far:</b> Germany, Poland, the UK, Portugal, Switzerland, Italy, Canada and the USA.</p>
-            <p><b>Not used:</b> paid search, brand bidding, voucher codes, cashback.</p>
-          </div>
-        </div>
-        <figure class="ex">
-          <img src="card.jpg" width="648" height="854" loading="lazy" alt="A tour card from the website, in Russian: Bristol to Lanzarote, HL Rio Playa Blanca, £475 per person">
-          <ul>
-            <li><i lang="ru">Вылет: Бристоль · с 7 января, 7 ночей</i><b>Departs from Bristol on 7 January, 7 nights</b></li>
-            <li><i>HL Rio Playa Blanca 4*</i><b>Hotel</b></li>
-            <li><i lang="ru">Лансароте · всё включено</i><b>Lanzarote, all inclusive</b></li>
-            <li><i lang="ru">£475 · с человека</i><b>Price per person</b></li>
-            <li><i lang="ru">Смотреть тур</i><b>View the holiday: opens the seller’s page</b></li>
-            <li><i lang="ru">Цена на 22.12, меняется каждый день</i><b>Price on 22 December, changes daily</b></li>
-          </ul>
-          <figcaption>A card from the website in December 2026, with a translation.</figcaption>
-        </figure>
+      <div class="tours" id="mad-tours">
+        <article class="tour">
+          <p class="mono">From Frankfurt · 10–17 January</p>
+          <h3>Hotel Imperatriz 3*</h3>
+          <p class="where">Madeira, Funchal · room only</p>
+          <div class="foot"><p class="price">518 €<small>per person</small></p>
+          <a class="btn" href="https://www.awin1.com/cread.php?awinmid=10102&amp;awinaffid=3189998&amp;clickref=site&amp;ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FImperatriz%2F14720%2Foffer%2F%3FstartDate%3D2027-01-10%26endDate%3D2027-01-17%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DFRA">View deal</a></div>
+        </article>
+        <article class="tour">
+          <p class="mono">From Hanover · 10–17 January</p>
+          <h3>Hotel Orquídea 3*</h3>
+          <p class="where">Madeira, Funchal · breakfast</p>
+          <div class="foot"><p class="price">530 €<small>per person</small></p>
+          <a class="btn" href="https://www.awin1.com/cread.php?awinmid=10102&amp;awinaffid=3189998&amp;clickref=site&amp;ued=https%3A%2F%2Fwww.tui.com%2Fpauschalreisen%2Fsuchen%2Fangebote%2FHotel-Orquidea%2F28479%2Foffer%2F%3FstartDate%3D2027-01-10%26endDate%3D2027-01-17%26duration%3D7%26travellers%3D2%26searchScope%3DPACKAGE%26departureAirports%3DHAJ">View deal</a></div>
+        </article>
+        <article class="tour">
+          <p class="mono">From Katowice · 9–17 January</p>
+          <h3>Calamar 3*</h3>
+          <p class="where">Madeira, São Vicente · breakfast</p>
+          <div class="foot"><p class="price">1829 zł<small>per person</small></p>
+          <a class="btn" href="https://www.wakacje.pl/oferty/portugalia/madera/sao-vicente/calamar-729122.html?od-2027-01-09,7-dni,BB,z-katowic">View deal</a></div>
+        </article>
       </div>
+      <a class="more" href="mir.html?to=madeira#all">All holidays to Madeira</a>
+      <a class="more" href="https://t.me/goryashie_dvoenaostrove">All deals every day on Telegram</a>
     </section>
 
-    <section class="block" id="website">
+    <section class="block ask" id="help">
       <div class="head">
-        <h2>What is on the website</h2>
-        <p>It opened in December 2026. The pages are in Russian and Ukrainian, and your browser can translate them.</p>
+        <p class="mono">We’ll do it for you</p>
+        <h2>Don’t want to sort it out yourself?</h2>
+        <p>Car hire, insurance, flights, hotels, excursions: we’ll arrange it for you.</p>
+      </div>
+      <a class="btn" href="#help" data-help>Leave it to us</a>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <p class="mono">Not Madeira?</p>
+        <h2>Last-minute deals worldwide</h2>
+        <p>Egypt, the Canaries, Malta and other destinations, with departures from Germany, Poland, the UK and Portugal, are on their own page.</p>
+      </div>
+      <p><a class="btn ghost" href="mir.html">See deals worldwide</a></p>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <p class="mono">A tour with us</p>
+        <h2>We’ll show you the island ourselves</h2>
+        <p>A full day around Madeira with us: just the two of you or a group of up to 8.</p>
+      </div>
+      <div id="ourtour"></div>
+    </section>
+
+    <section class="block pocket">
+      <div class="head">
+        <p class="mono">From people who live on the island</p>
+        <h2>Madeira in your pocket</h2>
+        <p>Everything you need here, on one page. Open it on your phone right on the trail.</p>
+        <p><a class="btn" href="madeira.html">Open the Madeira guide</a></p>
+        <p><a class="more" href="madeira-price.html">What a week on Madeira costs</a></p>
+        <p><a class="more" href="madeira-january.html">Madeira in January</a></p>
+      </div>
+      <ul>
+        <li><b>Trails and levadas</b><span>book and pay online</span></li>
+        <li><b>Fishing</b><span>how to get a licence</span></li>
+        <li><b>Beaches and pools</b><span>where to swim in the ocean</span></li>
+        <li><b>Weather</b><span>different in the south and the north</span></li>
+        <li><b>Car hire and excursions</b><span>what we use ourselves</span></li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <div class="head">
+        <h2>Already on your way?</h2>
+        <p>What we use ourselves.</p>
       </div>
       <div class="tiles">
-        <a class="tile" href="../mir.html"><b>Holidays worldwide</b><span>Daily offers and a 3D globe with resorts</span></a>
-        <a class="tile" href="../"><b>Holidays on Madeira</b><span>The island in 3D, package holidays and a private day tour</span></a>
-        <a class="tile" href="../madeira.html"><b>Madeira guide</b><span>Trails, swimming spots, weather and car hire</span></a>
-        <a class="tile" href="../avia.html"><b>Flights</b><span>Flight search by Aviasales</span></a>
+        <a class="tile" href="https://discovercars.tpx.li/faEFiLD8?erid=2VtzqvcoaHe"><b>Car hire</b><span>Hire at a fair price</span></a>
+        <a class="tile" href="https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL"><b>Transfer</b><span>Airport taxi booked ahead</span></a>
+        <a class="tile" href="https://www.viator.com/Madeira/d5392-ttd?pid=P00337599&amp;mcid=42383&amp;medium=link&amp;campaign=site"><b>Excursions</b><span>Boats, dolphins, levadas</span></a>
+        <a class="tile" href="https://airalo.tpx.li/3yz2uCuh?erid=2VtzqvpfUYQ"><b>Internet</b><span>eSIM for your trip</span></a>
       </div>
+      <p><a class="more" href="poputchiki.html">Travelling alone? Find a travel buddy</a></p>
+      <a class="more" href="poezdka.html">Plan the whole trip step by step</a>
     </section>
 
-    <section class="block" id="contact">
-      <div class="two">
-        <div class="head">
-          <h2>Write to me</h2>
-          <p>About a partnership, the website or your personal data. I’ll reply by email.</p>
-        </div>
-        <form class="form" id="contact-form" novalidate>
-          <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" maxlength="60" required></label>
-          <label class="field"><span>Your email</span><input type="email" name="mail" autocomplete="email" inputmode="email" maxlength="120" required></label>
-          <label class="field"><span>Message</span><textarea name="note" rows="5" maxlength="2000" required></textarea></label>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit">Send</button>
-          <p class="note">I use your details only to reply. <a href="privacy.html">Privacy policy</a></p>
-          <p class="msg" role="alert"></p>
-        </form>
+    <section class="block ask">
+      <div class="head">
+        <h2>Didn’t find your holiday?</h2>
+        <p>Write in the comments on our channel where you fly from, when, how many of you there are and your budget. We’ll look for a deal and post it.</p>
       </div>
+      <a class="btn" href="https://t.me/goryashie_dvoenaostrove">Write on Telegram</a>
     </section>
 
     <footer>
-      <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · YouTube: <a href="https://www.youtube.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove" lang="ru">Горящие туры | Двое на острове</a></p>
-      <p><a href="privacy.html">Privacy policy</a> · <a href="../" hreflang="ru" lang="ru">Русский</a> · <a href="../ua/" hreflang="uk" lang="uk">Українська</a></p>
-      <p>Links to holidays and travel services on this website are affiliate links: if you book through them, we earn a commission and your price stays the same.</p>
-      <p>Photos: <a href="https://commons.wikimedia.org/wiki/File:Cliffs_and_islets_of_Ponta_de_S%C3%A3o_Louren%C3%A7o_in_Cani%C3%A7al,_Machico,_Madeira,_2023_May.jpg" rel="noopener">Ponta de São Lourenço</a> by Simo Räsänen (Ximonic), cropped, and <a href="https://commons.wikimedia.org/wiki/File:Playa_Papagayo_2014_02.jpg" rel="noopener">Playa Papagayo</a> by Axel Cotón Gutiérrez, both <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</p>
+      <p>TikTok: <a href="https://www.tiktok.com/@dvoenaostrove">@dvoenaostrove</a> · Telegram: <a href="https://t.me/goryashie_dvoenaostrove" lang="ru">Горящие туры | Двое на острове</a></p>
+      <p><a href="privacy.html" style="font-size:16px;font-weight:600">Privacy policy</a> · <a href="partners.html">For partners</a></p>
+      <p>Links on this site are affiliate links: if you buy something, we get a small commission and your price stays the same.</p>
+      <p>Advertising. Discover Car Hire Ltd., tax ID LV40103690968; GetYourGuide Deutschland GmbH, tax ID DE276456081; IT Travel LP, tax ID SL024264; Airgsm Pte Ltd, tax ID 201836421Z.</p>
+      <p>Relief: open elevation data Terrain Tiles (SRTM, EU-DEM). Island image: Sentinel-2 cloudless, EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016).</p>
+      <p>Photos next to the deals at the top: <a href="https://commons.wikimedia.org/wiki/File:Cliffs_and_islets_of_Ponta_de_S%C3%A3o_Louren%C3%A7o_in_Cani%C3%A7al,_Machico,_Madeira,_2023_May.jpg" rel="noopener">Ponta de São Lourenço</a>, by Simo Räsänen (Ximonic), cropped, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener license">CC BY-SA 4.0</a>.</p>
     </footer>
   </div>
 </main>
-<script src="../contact.js?v=1" defer></script>
-<script src="../stats.js?v=3" defer></script>
+
+<script>window.LANG="en";window.BASE="../";</script>
+<script>
+/* карточка «Листайте вниз» плавно везёт к первой остановке на острове */
+(function () {
+  var a = document.getElementById("godown"), s = document.getElementById("arieiro"); if (!a || !s) return;
+  a.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    var r = s.getBoundingClientRect(), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollTo({ top: window.stopTop ? stopTop(1) : r.top + scrollY + r.height / 2 - innerHeight / 2, behavior: calm ? "auto" : "smooth" });
+  });
+})();
+</script>
+<script>
+/* свежие туры на Мадейру из папки tours (те же файлы, что читает остальной сайт) */
+(function () {
+  var box = document.getElementById("mad-tours"); if (!box || !window.fetch) return;
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  fetch("https://api.github.com/repos/dvoenaostrove/dvoenaostrove.github.io/contents/tours", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (a) {
+      var names = a.map(function (x) { return x.name; }).filter(function (n) { return /^\d{4}-\d{2}-\d{2}.*\.json$/.test(n); }).sort().reverse().slice(0, 24);
+      return Promise.all(names.map(function (n) { return fetch("../tours/" + n, { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }));
+    })
+    .then(function (files) {
+      var today = new Date().toISOString().slice(0, 10), seen = {}, out = [], world = 0;
+      var yd = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+      var lastDay = files.reduce(function (m, fl) { var d = (fl && fl.date) || ""; return d >= yd && d > m ? d : m; }, "");
+      files.forEach(function (fl) {
+        if (!fl || !fl.tours) return;
+        fl.tours.forEach(function (t) {
+          var until = t.until || t.start, key = (t.hotel || "") + "|" + (t.dep || "");
+          if ((fl.date || "") === lastDay && t.eur > 0 && !(until && until < today) && !/Мадейр/.test(t.dest || "") && (!world || t.eur < world)) world = t.eur;
+          if (!/^https:\/\//.test(t.url || "") || (until && until < today) || seen[t.url] || seen[key] || !/Мадейр/.test(t.dest || "")) return;
+          seen[t.url] = seen[key] = 1; t._d = fl.date || ""; out.push(t);
+        });
+      });
+      /* подборка обновляется каждый день: свежие (сегодня и вчера) и сначала дешёвые */
+      var fresh = out.filter(function (t) { return t._d >= yd; });
+      /* если за последний день набралось хотя бы три тура, вчерашние цены не показываем */
+      var last = fresh.reduce(function (m, t) { return t._d > m ? t._d : m; }, ""), newest = fresh.filter(function (t) { return t._d === last; });
+      if (newest.length >= 3) fresh = newest;
+      /* первый экран: три самых дешёвых тура в разных отелях, только с ценами за сегодня и вчера */
+      (function () {
+        var w = document.getElementById("world-t"); if (w && world) w.textContent = "Deals worldwide from " + world + "\u00a0€";
+        var hot = document.getElementById("hot"), rows = document.getElementById("hot-rows"), used = {}, n = 0; if (!hot || !rows) return;
+        fresh.sort(function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); }).forEach(function (t) {
+          if (n >= 3 || !(t.eur > 0) || used[t.hotel]) return;
+          used[t.hotel] = 1; n++;
+          var a = el("a", "row"), im = el("img"), i = el("span", "i"), p = el("span", "p", t.eur + "\u00a0€");
+          a.href = t.url; a.rel = "sponsored noopener"; a.target = "_blank"; a.setAttribute("data-tour", t.hotel || "");
+          im.src = "../hot" + n + ".jpg"; im.alt = ""; im.width = 72; im.height = 72;
+          i.appendChild(el("b", null, EN.fld(t, "dest").replace(/^[^,]+,\s*/, "")));
+          i.appendChild(el("span", null, "✈\u00a0" + [EN.fld(t, "dep"), EN.fld(t, "dates")].filter(Boolean).join(" · ")));
+          p.appendChild(el("i", null, "→"));
+          a.appendChild(im); a.appendChild(i); a.appendChild(p); rows.appendChild(a);
+        });
+        if (n) hot.hidden = false;
+      })();
+      if (fresh.length >= 3) out = fresh.slice();
+      out.sort(function (a, b) { return (a.eur || 9e9) - (b.eur || 9e9); });
+      if (!out.length) return;
+      box.textContent = "";
+
+      /* ---------- «Летите один»: цена для одного и ссылка на анкету попутчика ----------
+         t.solo: число = цена для одного в евро; 0 = одному этот тур не продают; нет поля = не проверяли */
+      var SOLO = true ? { pp: 'per person, two sharing', one: 'Going alone: ', two: 'For two only', ask: 'Going alone?', find: 'Find a travel buddy' } : false ?
+        { pp: 'з людини, якщо летите вдвох', one: 'Летите самі: ', two: 'Лише на двох', ask: 'Летите самі?', find: 'Знайти попутника' } :
+        { pp: 'с человека, если летите вдвоём', one: 'Летите один: ', two: 'Только на двоих', ask: 'Летите один?', find: 'Найти попутчика' };
+      function perTwo(s) { return s.replace(/^(per person)/, SOLO.pp).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/ zł/g, '\u00a0zł'); }
+      function soloRow(t) {
+        var UKR = false, p = document.createElement('p'), s = document.createElement('span'), a = document.createElement('a'), q = new URLSearchParams();
+        p.className = 'solo';
+        s.textContent = t.solo > 0 ? SOLO.one + (/≈/.test(t.price || '') ? '≈\u00a0' : '') + t.solo + '\u00a0€' : t.solo === 0 ? SOLO.two : SOLO.ask;
+        [['h', t.hotel], ['d', t.dest], ['du', t.dest_uk !== t.dest && t.dest_uk], ['w', t.dates], ['wu', t.dates_uk], ['f', t.dep], ['fu', t.dep_uk !== t.dep && t.dep_uk], ['m', t.start], ['e', t.eur], ['s', t.solo], ['u', t.url]].forEach(function (x) { if (x[1] != null && x[1] !== '' && x[1] !== false) q.set(x[0], x[1]); });
+        a.textContent = SOLO.find; a.href = 'poputchiki.html?' + q.toString();
+        p.appendChild(s); p.appendChild(a);
+        return p;
+      }
+
+      (function () {
+        var st = document.createElement('style');
+        st.textContent = '.tour .foot.foot{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:14px}.tour .foot .solo{margin:0}.tour .foot .btn{width:100%;min-height:48px;font-size:16px}.tour .price{font-size:36px}.tour .price small{font-size:15px;color:var(--ink)}' +
+          '.tour{container-type:inline-size}@container (max-width:340px){.tour .solo{flex-direction:column;align-items:flex-start!important}.tour .solo a{min-height:36px!important}}.tour .solo{padding-top:12px!important}.tour .solo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 14px;padding-top:6px;border-top:1px solid var(--line);font-size:15.5px}' +
+          '.tour .solo a{display:inline-flex;align-items:center;min-height:40px;color:var(--sun);font-weight:600;text-decoration:underline;text-underline-offset:4px}';
+        document.head.appendChild(st);
+      })();
+      out.slice(0, 6).forEach(function (t) {
+        var a = el("article", "tour");
+        a.appendChild(el("p", "mono", [t.dep ? "From " + EN.fld(t, "dep") : "", EN.fld(t, "dates")].filter(Boolean).join(" · ")));
+        a.appendChild(el("h3", null, t.hotel));
+        a.appendChild(el("p", "where", [EN.fld(t, "dest"), EN.fld(t, "food").toLowerCase()].filter(Boolean).join(" · ")));
+        var f = el("div", "foot"), p = el("p", "price", EN.tr(t.price)); p.appendChild(el("small", null, perTwo(EN.fld(t, "per"))));
+        var go = el("a", "btn", "View deal"); go.href = t.url; go.rel = "sponsored noopener"; go.target = "_blank";
+        f.appendChild(p); f.appendChild(go); f.appendChild(soloRow(t)); a.appendChild(f); box.appendChild(a);
+      });
+    }).catch(function () {});
+})();
+</script>
+<script src="../tour.js?v=3"></script>
+<script src="../help.js?v=2" defer></script>
+<script src="../stats.js?v=4" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../island.js?v=3"></script>
 </body>
 </html>

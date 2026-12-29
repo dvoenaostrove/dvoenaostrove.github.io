@@ -2,7 +2,25 @@
 (function () {
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwWSW3b_JBXwRSuh2veCal_BtkfYe6LcTR-cn5C8jzsnsTkqzhj_QMSq4IM-uoxwwNk/exec"; /* адрес приёма заявок (Google Apps Script) */
   var UK = (window.LANG || "ru") === "uk";
-  var T = UK ? {
+  var EN = window.LANG === "en";
+  var T = EN ? {
+    h: "Madeira with us", tag: "A day tour by Two on the Island",
+    lead: "A full day around the island with people who made it their home.",
+    li: ["🗺 A route made for you: we agree it in advance or go where the weather is best that day",
+      "⏱ From 8 hours: ocean, mountains, viewpoints, places not in the guidebook",
+      "📍 We pick you up and bring you back to the same place",
+      "🪪 Tours are led by licensed island guides"],
+    p2h: "Two people", p2: "We go by car or convertible, as agreed",
+    p6h: "A group of up to 8", p6: "We go in a comfortable minibus",
+    all: "The price is for everyone, not per person.", book: "Book",
+    fh: "Tour request", fp: "Leave your contact details. Viktor will write to you and agree the route. You pay after you’ve talked, not on this site.",
+    date: "Tour date", ppl: "How many of you", cab: "I’d like a convertible", name: "Your name", phone: "Phone number with country code",
+    via: "Where should we contact you?", send: "Send request", sending: "Sending…", total: "Price for everyone: ",
+    ok: "We’ve got your request!", okp: "Viktor will be in touch soon.",
+    err: "That didn’t go through. Try again or write to us on Telegram.",
+    need: "Fill in the date, your name and phone number.", close: "Close", tg: "Write on Telegram",
+    pol: "We only use your phone number to answer this request.", pola: "Privacy policy"
+  } : UK ? {
     h: "Мадейра з нами", tag: "Авторський тур від «Двоє на острові»",
     lead: "Цілий день островом із тими, для кого він став домом.",
     li: ["🗺 Маршрут під вас: узгодимо заздалегідь або їдемо туди, де сьогодні найкраща погода",
@@ -139,7 +157,7 @@
     var go = el("button", "btn-main", T.send); go.type = "submit"; f.appendChild(go);
     var msg = el("p", "msg"); msg.setAttribute("role", "alert"); f.appendChild(msg);
     var pol = el("p", "of-pol", T.pol + " "), pa = el("a", null, T.pola);
-    pa.href = UK ? "/ua/privacy.html" : "/privacy.html"; pa.target = "_blank"; pa.rel = "noopener"; pol.appendChild(pa); f.appendChild(pol);
+    pa.href = EN ? "/en/privacy.html" : UK ? "/ua/privacy.html" : "/privacy.html"; pa.target = "_blank"; pa.rel = "noopener"; pol.appendChild(pa); f.appendChild(pol);
 
     function upd() {
       btns.forEach(function (o, i) { o.setAttribute("aria-pressed", i + 1 === n ? "true" : "false"); });
@@ -154,7 +172,7 @@
       var phone = ph.value.replace(/[^\d+]/g, "");
       if (!d.value || !nm.value.trim() || phone.length < 8) { msg.textContent = T.need; return; }
       if (hp.value) { done(); return; }
-      var data = { date: d.value, people: n, price: price(n), cabrio: cab.checked, name: nm.value.trim(), phone: phone, via: via, lang: UK ? "uk" : "ru", page: location.href };
+      var data = { date: d.value, people: n, price: price(n), cabrio: cab.checked, name: nm.value.trim(), phone: phone, via: via, lang: EN ? "en" : UK ? "uk" : "ru", page: location.href };
       go.disabled = true; go.textContent = T.sending;
       if (!ENDPOINT) { fail(); return; }
       fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })

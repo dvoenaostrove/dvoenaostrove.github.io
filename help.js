@@ -4,7 +4,18 @@
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbwWSW3b_JBXwRSuh2veCal_BtkfYe6LcTR-cn5C8jzsnsTkqzhj_QMSq4IM-uoxwwNk/exec";
   var TG = "https://t.me/goryashie_dvoenaostrove";
   var UK = (window.LANG || "ru") === "uk";
-  var T = UK ? {
+  var EN = window.LANG === "en";
+  var T = EN ? {
+    h: "We’ll do it for you",
+    p: "Leave your phone number. Viktor will call or write, and together you’ll decide what to book and what it will cost. You don’t pay anything on this site.",
+    need: "What do you need?", needs: ["Holiday", "Flights", "Hotel", "Car hire", "Insurance", "Excursions"],
+    name: "Your name", phone: "Phone number with country code", via: "How should we contact you?", call: "Phone call",
+    note: "Where and when would you like to go? (optional)", send: "Send request", sending: "Sending…",
+    ok: "We’ve got your request!", okp: "Viktor will be in touch soon.",
+    err: "That didn’t go through. Try again or write to us on Telegram.",
+    bad: "Enter your name and a phone number with the country code.", close: "Close", tg: "Write on Telegram",
+    pol: "We only use your phone number to answer this request.", pola: "Privacy policy"
+  } : UK ? {
     h: "Зробимо за вас",
     p: "Залиште телефон. Віктор зателефонує або напише, і ви разом вирішите, що забронювати і скільки це коштуватиме. На сайті нічого платити не потрібно.",
     need: "Що потрібно", needs: ["Тур", "Квитки", "Готель", "Авто", "Страховка", "Екскурсії"],
@@ -90,7 +101,7 @@
     var go = el("button", "hb-go", T.send); go.type = "submit"; f.appendChild(go);
     var msg = el("p", "hb-msg"); msg.setAttribute("role", "alert"); f.appendChild(msg);
     var pol = el("p", "hb-pol", T.pol + " "), pa = el("a", null, T.pola);
-    pa.href = UK ? "/ua/privacy.html" : "/privacy.html"; pa.target = "_blank"; pa.rel = "noopener"; pol.appendChild(pa); f.appendChild(pol);
+    pa.href = EN ? "/en/privacy.html" : UK ? "/ua/privacy.html" : "/privacy.html"; pa.target = "_blank"; pa.rel = "noopener"; pol.appendChild(pa); f.appendChild(pol);
 
     f.addEventListener("submit", function (e) {
       e.preventDefault(); msg.textContent = "";
@@ -99,7 +110,7 @@
       if (hp.value) { done(); return; }
       var data = { t: "help", name: nm.value.trim(), phone: phone, via: via,
         need: T.needs.filter(function (n) { return need[n]; }).join(", "), note: note.value.trim(),
-        lang: UK ? "uk" : "ru", page: location.pathname };
+        lang: EN ? "en" : UK ? "uk" : "ru", page: location.pathname };
       go.disabled = true; go.textContent = T.sending;
       fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
         .then(done, fail);

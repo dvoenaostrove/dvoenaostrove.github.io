@@ -2,11 +2,11 @@
    Сервер: Google Apps Script в аккаунте сайта (dvoenaostrove). Ключ от анкеты хранится в этом браузере (dn_mate) и в ссылке из письма. */
 (function () {
   var EP = window.PT_EP || "https://script.google.com/macros/s/AKfycbyyf0ukkn_AhG1JzUyx1iNSJY0glKKoPkrxbOT10Xe7RK8uQD06UYDtjNFdh7nPTEA/exec";
-  var UK = window.LANG === "uk", N = "\u00a0";
+  var UK = window.LANG === "uk", EN = window.LANG === "en" && window.EN, LX = EN ? 2 : UK ? 1 : 0, N = "\u00a0";
   var $ = function (id) { return document.getElementById(id); }, f = $("pf");
-  function L(r, u) { return UK ? u : r; }
+  function L(r, u) { if (EN) return Array.isArray(r) ? r.map(function (x) { return EN_MATE[x] || x; }) : r in EN_MATE ? EN_MATE[r] : r; return UK ? u : r; }
   var M = L(["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"], ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"]);
-  var TO = { madeira: ["Мадейра","Мадейра"], canary: ["Канары","Канари"], egypt: ["Египет","Єгипет"], turkey: ["Турция","Туреччина"], tunisia: ["Тунис","Туніс"], malta: ["Мальта","Мальта"], far: ["Дальние страны","Далекі країни"], any: ["Куда угодно","Куди завгодно"] };
+  var TO = { madeira: ["Мадейра","Мадейра","Madeira"], canary: ["Канары","Канари","Canaries"], egypt: ["Египет","Єгипет","Egypt"], turkey: ["Турция","Туреччина","Turkey"], tunisia: ["Тунис","Туніс","Tunisia"], malta: ["Мальта","Мальта","Malta"], far: ["Дальние страны","Далекі країни","Long-haul"], any: ["Куда угодно","Куди завгодно","Anywhere"] };
   var RU2KEY = { "мадейра": "madeira", "канары": "canary", "египет": "egypt", "турция": "turkey", "тунис": "tunisia", "мальта": "malta" };
   var FAR = "таиланд|доминикана|занзибар|кения|танзания|шри-ланка|мальдивы|вьетнам|индонезия|бали|филиппины|индия|куба|мексика|маврикий|сейшелы|бразилия|ямайка|гамбия|кабо-верде|намибия|юар|япония|малайзия|камбоджа|перу|коста-рика|панама".split("|");
   var T = {
@@ -32,33 +32,33 @@
    "de.sued:мюнхен|münchen|munich|muenchen,нюрнберг|nürnberg|nuremberg,штутгарт|stuttgart,мемминген|меммінген|memmingen,карлсруэ|карлсруе|karlsruhe,фридрихсхафен|фрідріхсгафен|friedrichshafen,фрайбург|freiburg,аугсбург|augsburg,ульм|ulm;" +
    "de.:германия|німеччина|germany|deutschland;" +
    "pl.mid:варшава|warszawa|warsaw,модлин|модлін|modlin,радом|radom,лодзь|łódź|lodz,люблин|люблін|lublin;pl.sud:катовице|катовіце|katowice,краков|краків|kraków|krakow,вроцлав|wrocław|wroclaw,жешув|rzeszów|rzeszow;pl.nor:гданьск|гданськ|gdańsk|gdansk,познань|poznań|poznan,быдгощ|бидгощ|bydgoszcz,щецин|szczecin;pl.:польша|польща|poland|polska;" +
-   "at.wien:вена|відень|wien|vienna,братислава|bratislava;at.west:зальцбург|salzburg,инсбрук|інсбрук|innsbruck,линц|лінц|linz;at.sud:грац|graz;at.:австрия|австрія;" +
-   "ch.:цюрих|цюріх|zürich|zurich,женева|geneva|genève,базель|basel,берн|bern,швейцария|швейцарія;cz.:прага|praha|prague,брно|brno,острава|ostrava,чехия|чехія;hu.:будапешт|budapest,венгрия|угорщина;sk.:кошице|кошиці|košice,словакия|словаччина;" +
-   "lt.:вильнюс|вільнюс|vilnius,каунас|kaunas,литва;lv.:рига|riga,латвия|латвія;ee.:таллин|таллінн|tallinn,эстония|естонія;" +
-   "nl.:амстердам|amsterdam,эйндховен|ейндговен|eindhoven,роттердам|rotterdam,нидерланды|нідерланди|голландия;be.:брюссель|brussels|bruxelles,шарлеруа|charleroi,бельгия|бельгія;fr.:париж|paris,лион|ліон|lyon,марсель|marseille,ницца|ніцца|nice,страсбург|strasbourg,франция|франція;" +
-   "gb.:лондон|london,манчестер|manchester,бирмингем|бірмінгем|birmingham,эдинбург|единбург|edinburgh,бристоль|bristol,ливерпуль|liverpool,англия|англія|великобритания|велика британія;ie.:дублин|дублін|dublin,ирландия|ірландія;" +
-   "pt.:лиссабон|лісабон|lisboa|lisbon,порту|porto,фару|faro,фуншал|funchal,португалия|португалія;es.:мадрид|madrid,барселона|barcelona,валенсия|валенсія|valencia,малага|málaga|malaga,аликанте|аліканте|alicante,испания|іспанія;it.:рим|rome|roma,милан|мілан|milano|milan,бергамо|bergamo,болонья|bologna,неаполь|napoli|naples,венеция|венеція|venezia,италия|італія;" +
-   "dk.:копенгаген|copenhagen|københavn,дания|данія;se.:стокгольм|stockholm,гётеборг|гетеборг|göteborg,швеция|швеція;no.:осло|oslo,норвегия|норвегія;fi.:хельсинки|гельсінкі|helsinki,финляндия|фінляндія;" +
-   "ro.:бухарест|bucharest,клуж|cluj,румыния|румунія;md.:кишинев|кишинёв|кишинів|chisinau,молдова;bg.:софия|софія|sofia,варна|varna,болгария|болгарія;gr.:афины|афіни|athens,салоники|салоніки,греция|греція;rs.:белград|belgrade,сербия|сербія;hr.:загреб|zagreb,хорватия|хорватія;lu.:люксембург|luxembourg")
+   "at.wien:вена|відень|wien|vienna,братислава|bratislava;at.west:зальцбург|salzburg,инсбрук|інсбрук|innsbruck,линц|лінц|linz;at.sud:грац|graz;at.:австрия|австрія|austria;" +
+   "ch.:цюрих|цюріх|zürich|zurich,женева|geneva|genève,базель|basel,берн|bern,швейцария|швейцарія|switzerland;cz.:прага|praha|prague,брно|brno,острава|ostrava,чехия|чехія|czechia|czech republic;hu.:будапешт|budapest,венгрия|угорщина|hungary;sk.:кошице|кошиці|košice,словакия|словаччина|slovakia;" +
+   "lt.:вильнюс|вільнюс|vilnius,каунас|kaunas,литва|lithuania;lv.:рига|riga,латвия|латвія|latvia;ee.:таллин|таллінн|tallinn,эстония|естонія|estonia;" +
+   "nl.:амстердам|amsterdam,эйндховен|ейндговен|eindhoven,роттердам|rotterdam,нидерланды|нідерланди|голландия|netherlands|holland;be.:брюссель|brussels|bruxelles,шарлеруа|charleroi,бельгия|бельгія|belgium;fr.:париж|paris,лион|ліон|lyon,марсель|marseille,ницца|ніцца|nice,страсбург|strasbourg,франция|франція|france;" +
+   "gb.:лондон|london,манчестер|manchester,бирмингем|бірмінгем|birmingham,эдинбург|единбург|edinburgh,бристоль|bristol,ливерпуль|liverpool,англия|англія|великобритания|велика британія|england|united kingdom|uk;ie.:дублин|дублін|dublin,ирландия|ірландія|ireland;" +
+   "pt.:лиссабон|лісабон|lisboa|lisbon,порту|porto,фару|faro,фуншал|funchal,португалия|португалія|portugal;es.:мадрид|madrid,барселона|barcelona,валенсия|валенсія|valencia,малага|málaga|malaga,аликанте|аліканте|alicante,испания|іспанія|spain;it.:рим|rome|roma,милан|мілан|milano|milan,бергамо|bergamo,болонья|bologna,неаполь|napoli|naples,венеция|венеція|venezia,италия|італія|italy;" +
+   "dk.:копенгаген|copenhagen|københavn,дания|данія|denmark;se.:стокгольм|stockholm,гётеборг|гетеборг|göteborg,швеция|швеція|sweden;no.:осло|oslo,норвегия|норвегія|norway;fi.:хельсинки|гельсінкі|helsinki,финляндия|фінляндія|finland;" +
+   "ro.:бухарест|bucharest,клуж|cluj,румыния|румунія|romania;md.:кишинев|кишинёв|кишинів|chisinau,молдова|moldova;bg.:софия|софія|sofia,варна|varna,болгария|болгарія|bulgaria;gr.:афины|афіни|athens,салоники|салоніки,греция|греція|greece;rs.:белград|belgrade,сербия|сербія|serbia;hr.:загреб|zagreb,хорватия|хорватія|croatia;lu.:люксембург|luxembourg")
     .split(";").forEach(function (g) { var p = g.split(":"), h = p[0].split("."); p[1].split(",").forEach(function (c) { var n = c.split("|"); var land = /^(германия|польша|австрия|швейцария|чехия|венгрия|словакия|литва|латвия|эстония|нидерланды|бельгия|франция|англия|ирландия|португалия|испания|италия|дания|швеция|норвегия|финляндия|румыния|молдова|болгария|греция|сербия|хорватия)$/.test(n[0]); n.forEach(function (x) { CITY[x] = h[0] + "." + h[1] + "." + (land ? "" : /^[а-яё -]+$/.test(n[0]) ? n[0] : ""); }); }); });
   CITY["дюссельдорф"] = CITY["düsseldorf"] = CITY["duesseldorf"] = CITY["dusseldorf"] = "de.nrw.дюссельдорф";
   /* «Ганновер или Берлин», «из Варшавы»: ищем название по началу слова, чтобы падежи не мешали */
   function cities(s) {
     s = " " + s.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-яіїєґ0-9äöüßłńóżźćęąśéèøå-]+/g, " ") + " "; var out = [];
-    if (/(любо|угодно|будь-як|завгодно|без разниц|не важно)/.test(s)) return ["any"];
+    if (/(любо|угодно|будь-як|завгодно|без разниц|не важно| any | anywhere |doesn.t matter)/.test(s)) return ["any"];
     for (var k in CITY) { var q = k.replace(/ё/g, "е"), stem = q.length > 4 && /[а-яіїєґ]$/.test(q) ? q.slice(0, q.length > 6 ? -2 : -1) : q, re = new RegExp(" " + stem.replace(/[-]/g, "\\-") + (stem === q ? "(а|у|е|ом|і)?" : "[а-яіїєґ]{0,3}") + " "); if (re.test(s) && out.indexOf(CITY[k]) < 0) out.push(CITY[k]); }
     return out.slice(0, 8);
   }
 
   /* ---------- анкета ---------- */
   var S = { to: [], when: [], sum: "", sex: "", mate: "", like: "1" }, tour = null, edit = false;
-  f.querySelector("[data-to]").dataset.v = Object.keys(TO).map(function (k) { return k + ":" + TO[k][UK ? 1 : 0]; }).join("|");
+  f.querySelector("[data-to]").dataset.v = Object.keys(TO).map(function (k) { return k + ":" + TO[k][LX]; }).join("|");
   /* сегодня и пять следующих месяцев; в последние дни месяца начинаем со следующего */
   var mm = f.querySelector("[data-months]"), now = new Date(), s0 = now.getMonth() + (now.getDate() > 20 ? 1 : 0), ml = [];
   for (var i = 0; i < 6; i++) { var y = now.getFullYear() + Math.floor((s0 + i) / 12), m = (s0 + i) % 12; ml.push(y + "-" + ("0" + (m + 1)).slice(-2) + ":" + M[m]); }
   ml.push("any:" + T.any); mm.dataset.v = ml.join("|");
-  function mon(k) { return k === "any" ? T.any.toLowerCase() : M[+k.slice(5) - 1].toLowerCase(); }
-  function toName(k) { return TO[k] ? TO[k][UK ? 1 : 0] : k.charAt(0).toUpperCase() + k.slice(1); }
+  function mon(k) { return k === "any" ? T.any.toLowerCase() : EN ? M[+k.slice(5) - 1] : M[+k.slice(5) - 1].toLowerCase(); }
+  function toName(k) { return TO[k] ? TO[k][LX] : EN ? EN.tr(k.charAt(0).toUpperCase() + k.slice(1)) : k.charAt(0).toUpperCase() + k.slice(1); }
   function sumName(n) { return n > 2 ? L("больше", "понад") + " 800" + N + "€" : L("до ", "до ") + [300, 500, 800][n] + N + "€"; }
 
   var groups = [];
@@ -87,7 +87,7 @@
   /* тур, с карточки которого пришёл человек: показываем его цены и не спрашиваем направление, даты и бюджет */
   var keep = {}; ["cmp-h", "cmp-w", "cmp-1", "cmp-2", "cmp-s", "cmp-d"].forEach(function (id) { keep[id] = $(id).innerHTML; });
   function eur(n) { return n + N + "€"; }
-  function loc(t, k) { return (UK && t[k + "u"]) || t[k] || ""; }
+  function loc(t, k) { if (EN) return EN.tr(t[k]); return (UK && t[k + "u"]) || t[k] || ""; }
   function setTour(t) {
     tour = t;
     f.querySelectorAll(".free").forEach(function (x) { x.hidden = !!t; });
@@ -103,7 +103,7 @@
     var s = $("cmp-s"); s.textContent = "";
     if (t.s > t.e) {
       $("cmp-1").textContent = eur(t.s); two.style.setProperty("--w", Math.round(t.e / t.s * 100) + "%");
-      var b = document.createElement("b"); b.textContent = "на" + N + eur(t.s - t.e) + L(" меньше", " менше");
+      var b = document.createElement("b"); b.textContent = (EN ? "" : "на" + N) + eur(t.s - t.e) + L(" меньше", " менше");
       s.append(L("Отель и рейс те же, а каждый платит ", "Готель і рейс ті самі, а кожен платить "), b, ".");
     } else {
       one.hidden = true;
@@ -159,7 +159,7 @@
     return bad;
   }
   function pack() {
-    var o = { lang: UK ? "uk" : "ru", n: val("name"), age: val("age"), sex: S.sex, mate: S.mate, note: val("note"), like: +S.like };
+    var o = { lang: EN ? "en" : UK ? "uk" : "ru", n: val("name"), age: val("age"), sex: S.sex, mate: S.mate, note: val("note"), like: +S.like };
     if (tour) { var t = {}; ["h", "d", "du", "w", "wu", "f", "fu", "start", "e", "u"].forEach(function (k) { t[k] = tour[k]; }); var k = tourKey(tour); o.tour = t; o.to = FAR.indexOf(k) > -1 ? [k, "far"] : [k]; o.dep = tour.f; o.from = cities(tour.f); }
     else { o.to = S.to; o.when = S.when; o.dep = val("dep"); o.from = cities(o.dep); o.sum = +S.sum; }
     return o;
@@ -221,7 +221,7 @@
     if (m.st === "hid") { $("pr-h").textContent = L("Анкета скрыта", "Анкету приховано"); $("pr-p").textContent = L("На вас пожаловались два разных человека, поэтому сайт скрыл анкету. Если это ошибка, напишите нам через форму на странице «Политика конфиденциальности».", "На вас поскаржилися двоє різних людей, тому сайт приховав анкету. Якщо це помилка, напишіть нам через форму на сторінці «Політика конфіденційності»."); }
     else {
       var n = full.length;
-      $("pr-h").textContent = n ? L("Вам " + plural(n, "подходит ", "подходят ", "подходят ") + n + plural(n, " человек", " человека", " человек"), "Вам " + plural(n, "підходить ", "підходять ", "підходять ") + n + plural(n, " людина", " людини", " людей")) : isNew ? L("Осталось подтвердить почту", "Залишилося підтвердити пошту") : L("Вы в списке попутчиков", "Ви у списку попутників");
+      $("pr-h").textContent = n && EN ? "You have " + n + (n === 1 ? " match" : " matches") : n ? L("Вам " + plural(n, "подходит ", "подходят ", "подходят ") + n + plural(n, " человек", " человека", " человек"), "Вам " + plural(n, "підходить ", "підходять ", "підходять ") + n + plural(n, " людина", " людини", " людей")) : isNew ? L("Осталось подтвердить почту", "Залишилося підтвердити пошту") : L("Вы в списке попутчиков", "Ви у списку попутників");
       $("pr-p").textContent = n ? L("Напишите тому, кто понравился. Можно сразу нескольким.", "Напишіть тому, хто сподобався. Можна одразу кільком.") : L("Пока никто не совпал полностью. Как только появится подходящий человек, мы пришлём письмо.", "Поки ніхто не збігся повністю. Щойно з’явиться людина, яка підходить, ми надішлемо лист.");
     }
     $("cl-w").hidden = !r.chats.length; var cl = $("cl"); cl.textContent = "";

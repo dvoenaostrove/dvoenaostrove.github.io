@@ -4,7 +4,7 @@
   var DAYS = 21;
   var LANG = window.LANG || "ru";
   var BASE = window.BASE || "";
-  var UK = LANG === "uk";
+  var UK = LANG === "uk", EN = LANG === "en" && window.EN;
 
   /* ---------- запоминаем язык ---------- */
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -33,7 +33,13 @@
       empty: "Свіжі тури звідси з'являться найближчими днями. А поки зазирніть у пошук нижче або напишіть нам — підберемо.",
       cheapFrom: "від ", sheetH: "Тур відкрився в новій вкладці", sheetP: "Що ще знадобиться в подорожі:",
       kit: [["Трансфер з аеропорту", "kiwitaxi"], ["Авто", "car"], ["Екскурсії", "tours"], ["Інтернет eSIM", "esim"]],
-      allTrip: "Зібрати всю подорож крок за кроком", close: "Закрити" }
+      allTrip: "Зібрати всю подорож крок за кроком", close: "Закрити" },
+    en: { from: { de: "from Germany", uk: "from the UK", pl: "from Poland", pt: "from Portugal", ca: "from Canada", us: "from the USA", other: "" },
+      dep: "From ", look: "View deal", price: "Price on ", changes: ", changes every day", from_: "departing ",
+      empty: "New deals from here will appear in the next few days. Meanwhile, try the search below or write to us and we’ll look for one.",
+      cheapFrom: "from ", sheetH: "The deal opened in a new tab", sheetP: "What else you may need for the trip:",
+      kit: [["Airport transfer", "kiwitaxi"], ["Car hire", "car"], ["Excursions", "tours"], ["eSIM internet", "esim"]],
+      allTrip: "Plan the whole trip step by step", close: "Close" }
   }[LANG];
   var LINKS = {
     kiwitaxi: "https://kiwitaxi.tpx.li/8NBKgBsg?erid=2VtzqvfmYrL",
@@ -61,11 +67,12 @@
     ["от ", "від "]
   ];
   function tr(s) {
+    if (EN) return EN.tr(s);
     if (!UK || !s) return s || "";
     DICT.forEach(function (p) { s = s.split(p[0]).join(p[1]); });
     return s;
   }
-  function f(t, k) { return UK && t[k + "_uk"] ? t[k + "_uk"] : tr(t[k]); }
+  function f(t, k) { if (EN) return EN.fld(t, k); return UK && t[k + "_uk"] ? t[k + "_uk"] : tr(t[k]); }
 
   /* ---------- загрузка туров ---------- */
   function iso(d) { return d.toISOString().slice(0, 10); }
@@ -100,8 +107,9 @@
             var until = t.until || t.start;
             if (!t.url || !/^https:\/\//.test(t.url)) return;
             if (until && until < today) return;
-            if (seen[t.url]) return;
-            seen[t.url] = 1;
+            var same = [t.hotel, t.dep, t.start, t.country].join("|");   /* тот же тур за прошлый день: оставляем свежую цену */
+            if (seen[t.url] || seen[same]) return;
+            seen[t.url] = seen[same] = 1;
             t._added = fl.date || names[i].slice(0, 10);
             out.push(t);
           });
@@ -117,10 +125,10 @@
 
   /* ---------- «Летите один»: цена для одного и ссылка на анкету попутчика ----------
      t.solo: число = цена для одного в евро; 0 = одному этот тур не продают; нет поля = не проверяли */
-  var SOLO = LANG === "uk" ?
+  var SOLO = LANG === "en" ? { pp: 'per person, two sharing', one: 'Going alone: ', two: 'For two only', ask: 'Going alone?', find: 'Find a travel buddy' } : LANG === "uk" ?
     { pp: 'з людини, якщо летите вдвох', one: 'Летите самі: ', two: 'Лише на двох', ask: 'Летите самі?', find: 'Знайти попутника' } :
     { pp: 'с человека, если летите вдвоём', one: 'Летите один: ', two: 'Только на двоих', ask: 'Летите один?', find: 'Найти попутчика' };
-  function perTwo(s) { return s.replace(/^(с человека|з людини)/, SOLO.pp).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/ zł/g, '\u00a0zł'); }
+  function perTwo(s) { return s.replace(/^(с человека|з людини|per person)/, SOLO.pp).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/ zł/g, '\u00a0zł'); }
   function soloRow(t) {
     var UKR = LANG === "uk", p = document.createElement('p'), s = document.createElement('span'), a = document.createElement('a'), q = new URLSearchParams();
     p.className = 'solo';
@@ -142,7 +150,7 @@
     var dest = (showFrom ? (FLAG[t.country] || "") + " " : "") + f(t, "dest") +
       (showFrom && TX.from[t.country] ? " · " + TX.from_ + TX.from[t.country] : "");
     a.appendChild(el("div", "dest", dest));
-    a.appendChild(el("h3", null, t.hotel));
+    a.appendChild(el("h3", null, EN ? EN.tr(t.hotel) : t.hotel));
     var ul = el("ul");
     if (t.dep) ul.appendChild(el("li", null, "✈️ " + TX.dep + f(t, "dep")));
     if (t.dates) ul.appendChild(el("li", null, "📅 " + f(t, "dates")));

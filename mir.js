@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var M = window.MIR; if (!M || !window.fetch) return;
-  var T = M.tx, UK = window.LANG === 'uk', BASE = window.BASE || '';
+  var T = M.tx, UK = window.LANG === 'uk', EN = window.LANG === 'en' && window.EN, BASE = window.BASE || '';
   var REPO = 'dvoenaostrove/dvoenaostrove.github.io', DAYS = 21, FRESH = 1, PAGE = 12;   // FRESH: показываем туры за сегодня и вчера
 
   /* к какому направлению относится тур (по названию направления на русском) */
@@ -32,9 +32,10 @@
   var BUDGET = [300, 500, 800];
 
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
-  function fld(t, k) { return UK && t[k + '_uk'] ? t[k + '_uk'] : (t[k] || ''); }
+  function fld(t, k) { if (EN) return EN.fld(t, k); return UK && t[k + '_uk'] ? t[k + '_uk'] : (t[k] || ''); }
   function iso(d) { return d.toISOString().slice(0, 10); }
   function plural(n, f) {                                   // f: [1 тур, 2 тура, 5 туров]
+    if (EN) return n + ' ' + (n === 1 ? f[0] : f[1]);
     var a = n % 10, b = n % 100;
     return n + ' ' + (a === 1 && b !== 11 ? f[0] : a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2]);
   }
@@ -45,7 +46,7 @@
   }
   function regionName(id, t) {
     if (T.reg[id]) return T.reg[id];
-    return t ? fld(t, 'dest').split(',')[0].split('—')[0].trim() : id.slice(2);
+    return t ? fld(t, 'dest').split(',')[0].split('—')[0].trim() : EN ? EN.tr(id.slice(2)) : id.slice(2);
   }
 
   /* ---------- загрузка ---------- */
@@ -71,7 +72,7 @@
         return fetch(BASE + 'tours/' + n, { cache: 'no-cache' })
           .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
       })).then(function (files) {
-        var today = iso(new Date()), all = [];
+        var today = iso(new Date()), all = [], sh = new URLSearchParams(location.search).get('tour'); GONE = !!sh;
         files.forEach(function (fl, i) {                     // файлы идут от новых к старым
           if (!fl || !fl.tours) return;
           var added = fl.date || list[i].slice(0, 10);
@@ -79,6 +80,7 @@
             var until = t.until || t.start;
             if (!/^https:\/\//.test(t.url || '') || (until && until < today)) return;
             t._added = added;
+            if (sh && !SHARED && window.shareId && shareId(t.hotel, t.dep, t.start) === sh) { SHARED = t; GONE = false; }
             all.push(t);
           });
         });
@@ -123,7 +125,7 @@
     history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
   }
 
-  var all = [];
+  var all = [], SHARED = null, GONE = false;
   var box = document.getElementById('list'), fbox = document.getElementById('filters'),
     info = document.getElementById('found'), moreBtn = document.getElementById('more');
 
@@ -137,10 +139,10 @@
 
   /* ---------- «Летите один»: цена для одного и ссылка на анкету попутчика ----------
      t.solo: число = цена для одного в евро; 0 = одному этот тур не продают; нет поля = не проверяли */
-  var SOLO = UK ?
+  var SOLO = EN ? { pp: 'per person, two sharing', one: 'Going alone: ', two: 'For two only', ask: 'Going alone?', find: 'Find a travel buddy' } : UK ?
     { pp: 'з людини, якщо летите вдвох', one: 'Летите самі: ', two: 'Лише на двох', ask: 'Летите самі?', find: 'Знайти попутника' } :
     { pp: 'с человека, если летите вдвоём', one: 'Летите один: ', two: 'Только на двоих', ask: 'Летите один?', find: 'Найти попутчика' };
-  function perTwo(s) { return s.replace(/^(с человека|з людини)/, SOLO.pp).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/ zł/g, '\u00a0zł'); }
+  function perTwo(s) { return s.replace(/^(с человека|з людини|per person)/, SOLO.pp).replace(/(\d) (?=\d{3}\b)/g, '$1\u00a0').replace(/ zł/g, '\u00a0zł'); }
   function soloRow(t) {
     var UKR = UK, p = document.createElement('p'), s = document.createElement('span'), a = document.createElement('a'), q = new URLSearchParams();
     p.className = 'solo';
@@ -172,9 +174,9 @@
     a.appendChild(ph);
     var b = el('div', 'body');
     b.appendChild(el('p', 'mono', [t.dep ? T.dep + fld(t, 'dep') : '', fld(t, 'dates')].filter(Boolean).join(' · ')));
-    b.appendChild(el('h3', null, t.hotel));
+    b.appendChild(el('h3', null, EN ? EN.tr(t.hotel) : t.hotel));
     b.appendChild(el('p', 'where', [fld(t, 'dest'), fld(t, 'food').toLowerCase()].filter(Boolean).join(' · ')));
-    var f = el('div', 'foot'), p = el('p', 'price', t.price);
+    var f = el('div', 'foot'), p = el('p', 'price', EN ? EN.tr(t.price) : t.price);
     var note = perTwo(fld(t, 'per'));
     if (t.eur && !/€/.test(t.price || '')) note = '≈ ' + t.eur + ' € · ' + note;
     p.appendChild(el('small', null, note));
@@ -186,7 +188,7 @@
   }
 
   /* ---------- фильтры свёрнуты: сначала туры, кнопки открывает тот, кому они нужны ---------- */
-  var FT = UK ? { open: 'Фільтри', close: 'Сховати фільтри', show: 'Показати ', drop: 'Прибрати: ' } : { open: 'Фильтры', close: 'Скрыть фильтры', show: 'Показать ', drop: 'Убрать: ' };
+  var FT = EN ? { open: 'Filters', close: 'Hide filters', show: 'Show ', drop: 'Remove: ' } : UK ? { open: 'Фільтри', close: 'Сховати фільтри', show: 'Показати ', drop: 'Прибрати: ' } : { open: 'Фильтры', close: 'Скрыть фильтры', show: 'Показать ', drop: 'Убрать: ' };
   var bar = el('div', 'fbar'), tog = el('button', 'btn ghost ftog'), picked = el('div', 'chips');
   tog.type = 'button'; tog.setAttribute('aria-controls', 'filters');
   fbox.parentNode.insertBefore(bar, fbox); bar.appendChild(tog); bar.appendChild(info); bar.appendChild(picked);
@@ -280,6 +282,19 @@
   }
   moreBtn.addEventListener('click', function () { st.shown += PAGE; render(); });
 
+  /* ---------- пришли по ссылке друга: этот тур показываем первым ---------- */
+  function gift() {
+    var G = EN ? { h: 'A friend sent you this deal', no: 'The deal your friend sent is no longer available', p: 'Below are other fresh deals.' } :
+      UK ? { h: 'Цей тур вам надіслав друг', no: 'Тур, який вам надіслали, уже не продається', p: 'Нижче інші свіжі тури.' } :
+      { h: 'Этот тур вам прислал друг', no: 'Тур, который вам прислали, уже не продаётся', p: 'Ниже другие свежие туры.' };
+    var w = el('div', 'gift'); w.id = 'gift';
+    w.appendChild(el('h3', null, SHARED ? G.h : G.no)); w.appendChild(el('p', null, G.p));
+    if (SHARED) { var g = el('div', 'tours'); g.appendChild(card(SHARED)); w.insertBefore(g, w.lastChild); }
+    bar.parentNode.insertBefore(w, bar);
+    var go = function () { scrollTo({ top: w.getBoundingClientRect().top + scrollY - 84, behavior: 'auto' }); };
+    go(); setTimeout(go, 700); setTimeout(go, 1800);
+  }
+
   /* ---------- цены у курортов на шаре ---------- */
   function stops() {
     var best = {}, n = {};
@@ -310,6 +325,8 @@
 
   load().then(function (list) {
     all = list;
+    if (SHARED) SHARED._reg = region(SHARED);
+    if (SHARED || GONE) gift();
     if (!all.length) throw 0;
     stops(); render();
     document.getElementById('all').classList.add('ready');

@@ -5,7 +5,7 @@
   var UK = window.LANG === "uk";
   var BASE = window.BASE || "";
   var BOOK = "https://simplifica.madeira.gov.pt/services/78-82-259";
-  var TX = UK
+  var TX = window.LANG === "en" ? { book: "Book and pay", km: "km", fail: "The map didn’t load. Refresh the page." } : UK
     ? { book: "Забронювати й оплатити", km: "км", fail: "Не вдалося завантажити карту. Оновіть сторінку." }
     : { book: "Забронировать и оплатить", km: "км", fail: "Не удалось загрузить карту. Обновите страницу." };
   var COLORS = ["#d7263d", "#1b998b", "#2e86ab", "#f46036", "#7b2cbf", "#0f8b8d", "#c1121f", "#3a86ff", "#e36414", "#5f0f40"];
