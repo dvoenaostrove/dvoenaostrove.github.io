@@ -83,7 +83,7 @@
 
     function field(label, input) { var l = el("label", null, label); l.htmlFor = input.id; f.appendChild(l); f.appendChild(input); return input; }
     var nm = el("input"); nm.type = "text"; nm.id = "hb-name"; nm.autocomplete = "given-name"; nm.maxLength = 60; field(T.name, nm);
-    var ph = el("input"); ph.type = "tel"; ph.id = "hb-phone"; ph.autocomplete = "tel"; ph.placeholder = "+"; ph.maxLength = 25; field(T.phone, ph);
+    var ph = el("input"); ph.type = "tel"; ph.id = "hb-phone"; ph.autocomplete = "tel"; ph.placeholder = "+"; ph.maxLength = 25; field(T.phone, ph); dnPhone.load();
 
     f.appendChild(el("p", "hb-l", T.via));
     var via = "Telegram", vo = el("div", "hb-opts"), vb = []; vo.setAttribute("role", "group"); vo.setAttribute("aria-label", T.via);
@@ -105,16 +105,19 @@
 
     f.addEventListener("submit", function (e) {
       e.preventDefault(); msg.textContent = "";
-      var phone = ph.value.replace(/[^\d+]/g, "");
-      if (!nm.value.trim() || phone.length < 8) { msg.textContent = T.bad; (nm.value.trim() ? ph : nm).focus(); return; }
+      if (!nm.value.trim() || !ph.value.trim()) { msg.textContent = T.bad; (nm.value.trim() ? ph : nm).focus(); return; }
       if (hp.value) { done(); return; }
+      if (dnAsk.full()) { msg.textContent = dnPhoneText.many; var ta = el("a", null, dnPhoneText.tg); ta.href = TG; msg.appendChild(ta); return; }
+      go.disabled = true; go.textContent = T.sending; ph.removeAttribute("aria-invalid");
+      dnPhone(ph.value, via).then(function (r) { if (r.ok) return post(r.num); go.disabled = false; go.textContent = T.send; msg.textContent = dnPhoneText[r.why]; ph.setAttribute("aria-invalid", "true"); ph.focus(); });
+    });
+    function post(phone) {
       var data = { t: "help", name: nm.value.trim(), phone: phone, via: via,
         need: T.needs.filter(function (n) { return need[n]; }).join(", "), note: note.value.trim(),
         lang: EN ? "en" : UK ? "uk" : "ru", page: location.pathname };
-      go.disabled = true; go.textContent = T.sending;
       fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
-        .then(done, fail);
-    });
+        .then(function () { dnAsk.add(); done(); }, fail);
+    }
     function fail() {
       go.disabled = false; go.textContent = T.send; msg.textContent = T.err + " ";
       var a = el("a", null, T.tg); a.href = TG; msg.appendChild(a);

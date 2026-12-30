@@ -141,7 +141,7 @@
     cabL.appendChild(cab); cabL.appendChild(document.createTextNode(T.cab)); cabL.style.marginTop = "14px"; f.appendChild(cabL);
 
     var nm = el("input"); nm.type = "text"; nm.id = "of-name"; nm.autocomplete = "given-name"; nm.maxLength = 60; field(T.name, nm);
-    var ph = el("input"); ph.type = "tel"; ph.id = "of-phone"; ph.autocomplete = "tel"; ph.placeholder = "+"; ph.maxLength = 25; field(T.phone, ph);
+    var ph = el("input"); ph.type = "tel"; ph.id = "of-phone"; ph.autocomplete = "tel"; ph.placeholder = "+"; ph.maxLength = 25; field(T.phone, ph); dnPhone.load();
 
     f.appendChild(el("label", null, T.via));
     var via = "Telegram", vo = el("div", "opts"), vb = [];
@@ -169,15 +169,18 @@
 
     f.addEventListener("submit", function (e) {
       e.preventDefault(); msg.textContent = "";
-      var phone = ph.value.replace(/[^\d+]/g, "");
-      if (!d.value || !nm.value.trim() || phone.length < 8) { msg.textContent = T.need; return; }
+      if (!d.value || !nm.value.trim() || !ph.value.trim()) { msg.textContent = T.need; return; }
       if (hp.value) { done(); return; }
+      if (dnAsk.full()) { msg.textContent = dnPhoneText.many; var ta = el("a", null, dnPhoneText.tg); ta.href = TG; msg.appendChild(ta); return; }
+      go.disabled = true; go.textContent = T.sending; ph.removeAttribute("aria-invalid");
+      dnPhone(ph.value, via).then(function (r) { if (r.ok) return post(r.num); go.disabled = false; go.textContent = T.send; msg.textContent = dnPhoneText[r.why]; ph.setAttribute("aria-invalid", "true"); ph.focus(); });
+    });
+    function post(phone) {
       var data = { date: d.value, people: n, price: price(n), cabrio: cab.checked, name: nm.value.trim(), phone: phone, via: via, lang: EN ? "en" : UK ? "uk" : "ru", page: location.href };
-      go.disabled = true; go.textContent = T.sending;
       if (!ENDPOINT) { fail(); return; }
       fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
-        .then(done, fail);
-    });
+        .then(function () { dnAsk.add(); done(); }, fail);
+    }
     function fail() {
       go.disabled = false; go.textContent = T.send; msg.textContent = T.err + " ";
       var a = el("a", null, T.tg); a.href = TG; msg.appendChild(a);
