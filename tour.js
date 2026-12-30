@@ -179,14 +179,18 @@
       var data = { date: d.value, people: n, price: price(n), cabrio: cab.checked, name: nm.value.trim(), phone: phone, via: via, lang: EN ? "en" : UK ? "uk" : "ru", page: location.href };
       if (!ENDPOINT) { fail(); return; }
       fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
-        .then(function () { dnAsk.add(); done(); }, fail);
+        .then(function () { dnAsk.add(); done(data); }, fail);
     }
     function fail() {
       go.disabled = false; go.textContent = T.send; msg.textContent = T.err + " ";
       var a = el("a", null, T.tg); a.href = TG; msg.appendChild(a);
     }
-    function done() {
+    function done(q) {
       s.textContent = "";
+      if (q) {
+        dnConfirm(s, { name: q.name, via: q.via, cls: "btn-main", sub: "sub", what: (EN ? "“" + T.h + "”" : "«" + T.h + "»") + ", " + q.date.split("-").reverse().join(".") + ", " + q.people + " " + (EN ? (q.people > 1 ? "people" : "person") : UK ? "ос." : "чел.") });
+        var c = el("button", "opt", T.close); c.type = "button"; c.style.marginTop = "16px"; c.addEventListener("click", close); s.appendChild(c); return;
+      }
       s.appendChild(el("h2", null, T.ok)); s.appendChild(el("p", "sub", T.okp));
       var b = el("button", "btn-main", T.close); b.type = "button"; b.addEventListener("click", close); s.appendChild(b); b.focus();
     }

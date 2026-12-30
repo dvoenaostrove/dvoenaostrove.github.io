@@ -41,6 +41,32 @@
       return !plus ? { ok: false, why: "code" } : /^\+[1-9]\d{8,14}$/.test(n) ? { ok: true, num: n } : { ok: false, why: "bad" };
     });
   };
+  /* последний шаг заявки: человек пишет Виктору из своего мессенджера, так видно, что номер настоящий. Заявка к этому моменту уже отправлена.
+     dnConfirm(окно, {name, what, via, cls, sub}) */
+  var C = L === "en" ? {
+    h: "One last step", p: "Please confirm it’s you: press the button and send the ready-made message. Viktor will reply right there.",
+    b: "Confirm in ", n: "Didn’t open? Don’t worry, Viktor already has your request.",
+    m: function (o) { return "Hello Viktor! This is " + o.name + ". I confirm my request: " + o.what + "."; }
+  } : L === "uk" ? {
+    h: "Залишився один крок", p: "Підтвердьте, що це ви: натисніть кнопку й надішліть готове повідомлення. Віктор відповість вам там же.",
+    b: "Підтвердити в ", n: "Не відкрилося? Нічого страшного, заявка вже у Віктора.",
+    m: function (o) { return "Вітаю, Вікторе! Це " + o.name + ". Підтверджую заявку: " + o.what + "."; }
+  } : {
+    h: "Остался один шаг", p: "Подтвердите, что это вы: нажмите кнопку и отправьте готовое сообщение. Виктор ответит вам там же.",
+    b: "Подтвердить в ", n: "Не открылось? Ничего страшного, заявка уже у Виктора.",
+    m: function (o) { return "Здравствуйте, Виктор! Это " + o.name + ". Подтверждаю заявку: " + o.what + "."; }
+  };
+  window.dnConfirm = function (box, o) {
+    var t = encodeURIComponent(C.m(o).replace(/\.\.$/, ".")), num = ["351", "912", "459", "584"].join("");
+    function add(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; box.appendChild(e); return e; }
+    add("h2", "", C.h); add("p", o.sub, C.p);
+    var first = null;
+    (o.via === "WhatsApp" || o.via === "Telegram" ? [o.via] : ["WhatsApp", "Telegram"]).forEach(function (v) {
+      var a = add("a", o.cls, C.b + v); a.href = v === "WhatsApp" ? "https://wa.me/" + num + "?text=" + t : "https://t.me/+" + num + "?text=" + t;
+      a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "text-decoration:none;margin-top:16px"; first = first || a;
+    });
+    add("p", o.sub, C.n).style.margin = "14px 0 0"; first.focus();
+  };
   window.dnPhone.load = function () { load().catch(function () {}); };
   function sent() { try { return JSON.parse(localStorage.getItem("dn_ask") || "[]").filter(function (t) { return t > Date.now() - 864e5; }); } catch (e) { return []; } }
   window.dnAsk = { full: function () { return sent().length >= 2; }, add: function () { try { localStorage.setItem("dn_ask", JSON.stringify(sent().concat(Date.now()))); } catch (e) {} } };
