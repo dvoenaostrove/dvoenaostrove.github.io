@@ -15,7 +15,7 @@
     all: "The price is for everyone, not per person.", book: "Book",
     fh: "Tour request", fp: "Leave your contact details. Viktor will write to you and agree the route. You pay after you’ve talked, not on this site.",
     date: "Tour date", ppl: "How many of you", cab: "I’d like a convertible", name: "Your name", phone: "Phone number with country code",
-    via: "Where should we contact you?", send: "Send request", sending: "Sending…", total: "Price for everyone: ",
+    via: "Where should we contact you?", send: "Next", sending: "Checking the number…", total: "Price for everyone: ",
     ok: "We’ve got your request!", okp: "Viktor will be in touch soon.",
     err: "That didn’t go through. Try again or write to us on Telegram.",
     need: "Fill in the date, your name and phone number.", close: "Close", tg: "Write on Telegram",
@@ -32,7 +32,7 @@
     all: "Ціна за всіх, а не з людини.", book: "Забронювати",
     fh: "Заявка на тур", fp: "Залиште контакт — Віктор напише вам і узгодить маршрут. Оплата після розмови, не на сайті.",
     date: "Дата туру", ppl: "Скільки вас", cab: "Хочу кабріолет", name: "Ваше ім'я", phone: "Телефон із кодом країни",
-    via: "Де з вами зв'язатися", send: "Надіслати заявку", sending: "Надсилаємо…", total: "Ціна за всіх: ",
+    via: "Де з вами зв'язатися", send: "Далі", sending: "Перевіряємо номер…", total: "Ціна за всіх: ",
     ok: "Заявку прийнято!", okp: "Віктор зв'яжеться з вами найближчим часом.",
     err: "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.",
     need: "Заповніть дату, ім'я та телефон.", close: "Закрити", tg: "Написати в Telegram",
@@ -49,7 +49,7 @@
     all: "Цена за всех, а не с человека.", book: "Забронировать",
     fh: "Заявка на тур", fp: "Оставьте контакт — Виктор напишет вам и согласует маршрут. Оплата после разговора, не на сайте.",
     date: "Дата тура", ppl: "Сколько вас", cab: "Хочу кабриолет", name: "Ваше имя", phone: "Телефон с кодом страны",
-    via: "Где с вами связаться", send: "Отправить заявку", sending: "Отправляем…", total: "Цена за всех: ",
+    via: "Где с вами связаться", send: "Дальше", sending: "Проверяем номер…", total: "Цена за всех: ",
     ok: "Заявка принята!", okp: "Виктор свяжется с вами в ближайшее время.",
     err: "Не получилось отправить. Попробуйте ещё раз или напишите нам в Telegram.",
     need: "Заполните дату, имя и телефон.", close: "Закрыть", tg: "Написать в Telegram",
@@ -173,22 +173,18 @@
       if (hp.value) { done(); return; }
       if (dnAsk.full()) { msg.textContent = dnPhoneText.many; var ta = el("a", null, dnPhoneText.tg); ta.href = TG; msg.appendChild(ta); return; }
       go.disabled = true; go.textContent = T.sending; ph.removeAttribute("aria-invalid");
-      dnPhone(ph.value, via).then(function (r) { if (r.ok) return post(r.num); go.disabled = false; go.textContent = T.send; msg.textContent = dnPhoneText[r.why]; ph.setAttribute("aria-invalid", "true"); ph.focus(); });
+      dnPhone(ph.value, via).then(function (r) { if (r.ok) return ask(r.num); go.disabled = false; go.textContent = T.send; msg.textContent = dnPhoneText[r.why]; ph.setAttribute("aria-invalid", "true"); ph.focus(); });
     });
-    function post(phone) {
+    function ask(phone) {
       var data = { date: d.value, people: n, price: price(n), cabrio: cab.checked, name: nm.value.trim(), phone: phone, via: via, lang: EN ? "en" : UK ? "uk" : "ru", page: location.href };
-      if (!ENDPOINT) { fail(); return; }
-      fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) })
-        .then(function () { dnAsk.add(); done(data); }, fail);
+      done(data, function () {        /* уходит, только когда человек нажал «Подтвердить»; keepalive: страница может закрыться, пока открывается чат */
+        return fetch(ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+      });
     }
-    function fail() {
-      go.disabled = false; go.textContent = T.send; msg.textContent = T.err + " ";
-      var a = el("a", null, T.tg); a.href = TG; msg.appendChild(a);
-    }
-    function done(q) {
+    function done(q, send) {
       s.textContent = "";
       if (q) {
-        dnConfirm(s, { name: q.name, via: q.via, cls: "btn-main", sub: "sub", what: (EN ? "“" + T.h + "”" : "«" + T.h + "»") + ", " + q.date.split("-").reverse().join(".") + ", " + q.people + " " + (EN ? (q.people > 1 ? "people" : "person") : UK ? "ос." : "чел.") });
+        dnConfirm(s, { send: send, name: q.name, via: q.via, cls: "btn-main", sub: "sub", what: (EN ? "“" + T.h + "”" : "«" + T.h + "»") + ", " + q.date.split("-").reverse().join(".") + ", " + q.people + " " + (EN ? (q.people > 1 ? "people" : "person") : UK ? "ос." : "чел.") });
         var c = el("button", "opt", T.close); c.type = "button"; c.style.marginTop = "16px"; c.addEventListener("click", close); s.appendChild(c); return;
       }
       s.appendChild(el("h2", null, T.ok)); s.appendChild(el("p", "sub", T.okp));

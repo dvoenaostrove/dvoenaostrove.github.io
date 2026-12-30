@@ -41,31 +41,41 @@
       return !plus ? { ok: false, why: "code" } : /^\+[1-9]\d{8,14}$/.test(n) ? { ok: true, num: n } : { ok: false, why: "bad" };
     });
   };
-  /* последний шаг заявки: человек пишет Виктору из своего мессенджера, так видно, что номер настоящий. Заявка к этому моменту уже отправлена.
-     dnConfirm(окно, {name, what, via, cls, sub}) */
+  /* последний шаг заявки: человек пишет Виктору из своего мессенджера, так видно, что номер настоящий. Заявка уходит только по нажатию этой кнопки (решение Виктора от 30.12.2026).
+     dnConfirm(окно, {name, what, via, cls, sub, send}); send() -> Promise отправки */
   var C = L === "en" ? {
-    h: "One last step", p: "Please confirm it’s you: press the button and send the ready-made message. Viktor will reply right there.",
-    b: "Confirm in ", n: "Didn’t open? Don’t worry, Viktor already has your request.",
+    h: "One last step", p: "Press the button to send your request. A chat with Viktor will open with a ready-made message: send it, and he will reply right there.",
+    b: "Confirm in ", n: "Your request won’t be sent without this step.",
+    h2: "Your request has been sent", p2: "Now send the ready-made message in the chat, and Viktor will reply right there.", n2: "The chat didn’t open? Press the button again. Viktor already has your request.",
+    e: "We couldn’t send the request. Send the message in the chat or press the button again.",
     m: function (o) { return "Hello Viktor! This is " + o.name + ". I confirm my request: " + o.what + "."; }
   } : L === "uk" ? {
-    h: "Залишився один крок", p: "Підтвердьте, що це ви: натисніть кнопку й надішліть готове повідомлення. Віктор відповість вам там же.",
-    b: "Підтвердити в ", n: "Не відкрилося? Нічого страшного, заявка вже у Віктора.",
+    h: "Залишився один крок", p: "Натисніть кнопку, щоб надіслати заявку. Відкриється чат з Віктором і готовим повідомленням: надішліть його, і він відповість вам там же.",
+    b: "Підтвердити в ", n: "Без цього кроку заявка не надійде.",
+    h2: "Заявку надіслано", p2: "Тепер надішліть готове повідомлення в чаті, і Віктор відповість вам там же.", n2: "Чат не відкрився? Натисніть кнопку ще раз. Заявка вже у Віктора.",
+    e: "Не вдалося надіслати заявку. Надішліть повідомлення в чаті або натисніть кнопку ще раз.",
     m: function (o) { return "Вітаю, Вікторе! Це " + o.name + ". Підтверджую заявку: " + o.what + "."; }
   } : {
-    h: "Остался один шаг", p: "Подтвердите, что это вы: нажмите кнопку и отправьте готовое сообщение. Виктор ответит вам там же.",
-    b: "Подтвердить в ", n: "Не открылось? Ничего страшного, заявка уже у Виктора.",
+    h: "Остался один шаг", p: "Нажмите кнопку, чтобы отправить заявку. Откроется чат с Виктором и готовым сообщением: отправьте его, и он ответит вам там же.",
+    b: "Подтвердить в ", n: "Без этого шага заявка не отправится.",
+    h2: "Заявка отправлена", p2: "Теперь отправьте готовое сообщение в чате, и Виктор ответит вам там же.", n2: "Чат не открылся? Нажмите кнопку ещё раз. Заявка уже у Виктора.",
+    e: "Не получилось отправить заявку. Отправьте сообщение в чате или нажмите кнопку ещё раз.",
     m: function (o) { return "Здравствуйте, Виктор! Это " + o.name + ". Подтверждаю заявку: " + o.what + "."; }
   };
   window.dnConfirm = function (box, o) {
     var t = encodeURIComponent(C.m(o).replace(/\.\.$/, ".")), num = ["351", "912", "459", "584"].join("");
     function add(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; box.appendChild(e); return e; }
-    add("h2", "", C.h); add("p", o.sub, C.p);
-    var first = null;
+    var h = add("h2", "", C.h), p = add("p", o.sub, C.p), first = null, note, state = 0;   /* 0 не отправлена, 1 отправляется, 2 отправлена */
+    p.setAttribute("role", "status");
+    function send() {
+      if (state) return; state = 1;
+      o.send().then(function () { state = 2; dnAsk.add(); h.textContent = C.h2; p.textContent = C.p2; note.textContent = C.n2; }, function () { state = 0; p.textContent = C.e; });
+    }
     (o.via === "WhatsApp" || o.via === "Telegram" ? [o.via] : ["WhatsApp", "Telegram"]).forEach(function (v) {
       var a = add("a", o.cls, C.b + v); a.href = v === "WhatsApp" ? "https://wa.me/" + num + "?text=" + t : "https://t.me/+" + num + "?text=" + t;
-      a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "text-decoration:none;margin-top:16px"; first = first || a;
+      a.target = "_blank"; a.rel = "noopener"; a.style.cssText = "text-decoration:none;margin-top:16px"; a.addEventListener("click", send); first = first || a;
     });
-    add("p", o.sub, C.n).style.margin = "14px 0 0"; first.focus();
+    note = add("p", o.sub, C.n); note.style.margin = "14px 0 0"; first.focus();
   };
   window.dnPhone.load = function () { load().catch(function () {}); };
   function sent() { try { return JSON.parse(localStorage.getItem("dn_ask") || "[]").filter(function (t) { return t > Date.now() - 864e5; }); } catch (e) { return []; } }
